@@ -582,7 +582,8 @@ html.at-top .site-header{background:transparent;border-bottom-color:transparent;
 .hero-grid{grid-template-columns:minmax(0,1fr);max-width:none;min-height:clamp(560px,calc(100svh - 170px),840px)}
 .hero-copy,.hero .hero3d-stage{grid-area:1/1}
 .hero .hero3d-stage{height:auto;min-height:100%;background:radial-gradient(52% 60% at 68.5% 44%,rgba(62,61,52,.46) 0%,rgba(62,61,52,0) 72%)}
-#hero3d-canvas{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.08) 0,rgba(0,0,0,.4) 24%,#000 46%);mask-image:linear-gradient(90deg,rgba(0,0,0,.08) 0,rgba(0,0,0,.4) 24%,#000 46%)}
+.hero .hero3d-stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,17,16,.92) 0,rgba(16,17,16,.6) 24%,rgba(16,17,16,0) 46%)}
+.hero .hero3d-meta,.hero .h3d-tap,.h3d-print{z-index:2}
 .hero-copy{align-self:center;justify-self:start;box-sizing:content-box;width:min(46%,640px);padding:var(--s48) 0 132px max(20px,calc((100vw - 1340px)/2 + 20px));pointer-events:none}
 .hero-copy>*{pointer-events:auto}
 .hero-copy h1{font-size:clamp(2.75rem,5vw,4.6rem);line-height:.97;letter-spacing:-.048em}
@@ -608,20 +609,20 @@ html.at-top .site-header{background:transparent;border-bottom-color:transparent;
 .hero .h3d-pager{grid-column:1/-1;grid-row:1;justify-self:end;align-self:start}
 .hero .h3d-side .btn{grid-row:2}
 .hero .h3d-name{font-size:clamp(1.9rem,3vw,2.6rem)}
-.hero .h3d-side .btn{min-height:44px;padding:9px 16px;background:rgba(27,28,25,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero .h3d-side .btn{min-height:44px;padding:9px 16px;background:rgba(27,28,25,.9)}
 .hero .h3d-side .btn:hover{background:var(--raised)}
-.hero #h3d-open{background:rgba(27,28,25,.72);border-color:var(--accent-line);color:var(--accent)}
+.hero #h3d-open{background:rgba(27,28,25,.9);border-color:var(--accent-line);color:var(--accent)}
 .hero #h3d-open:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 /* die Bühne blendet weich ein, sobald das erste Modell geladen ist */
 .hero #hero3d-canvas{opacity:0;transition:opacity .8s ease}
 .hero .hero3d-stage.is-ready #hero3d-canvas{opacity:1}
 @media (prefers-reduced-motion:reduce){.hero #hero3d-canvas{transition:none}}
-.hero .h3d-tap{left:68.5%;top:22px}
+.hero .h3d-tap{left:68.5%;top:22px;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(27,28,25,.92)}
 .hero .h3d-dot:not([aria-current="true"])::before{background:#55564C}
 .hero3d-stage:not(.intro-done) .h3d-tap{opacity:0!important}
 .hero .hero3d-fallback{inset:8% max(20px,calc((100vw - 1340px)/2 + 20px)) auto auto;width:min(50%,700px);height:60%;padding:0;border-radius:var(--r-m)}
 /* Druckanzeige: die echte Druckzeit des BF1 läuft im Zeitraffer mit */
-.h3d-print{position:absolute;z-index:2;left:68.5%;top:22px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:9px 16px 10px;border:1px solid var(--line-2);border-radius:var(--r-s);background:rgba(27,28,25,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:var(--t12);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .4s;pointer-events:none;overflow:hidden}
+.h3d-print{position:absolute;z-index:2;left:68.5%;top:22px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:9px 16px 10px;border:1px solid var(--line-2);border-radius:var(--r-s);background:rgba(27,28,25,.92);font-size:var(--t12);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .4s;pointer-events:none;overflow:hidden}
 .h3d-print b{color:var(--ink);font-weight:600;min-width:6.4ch;text-align:right}
 .h3d-print .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:3px}
 .h3d-print .bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}
@@ -630,7 +631,7 @@ html.at-top .site-header{background:transparent;border-bottom-color:transparent;
 @media (max-width:1000px){
   .hero-grid{min-height:clamp(580px,calc(100svh - 104px),780px)}
   .hero .hero3d-stage{background:radial-gradient(80% 46% at 50% 56%,rgba(62,61,52,.5) 0%,rgba(62,61,52,0) 74%)}
-  #hero3d-canvas{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 0,#000 34%);mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 0,#000 34%)}
+  .hero .hero3d-stage::before{background:linear-gradient(180deg,rgba(16,17,16,.88) 0,rgba(16,17,16,0) 34%)}
   .hero-copy{align-self:start;width:auto;max-width:640px;box-sizing:border-box;padding:var(--s32) 20px 0}
   .hero-copy h1{font-size:clamp(2.3rem,7.4vw,3.6rem)}
   .hero .hero3d-meta{left:0;right:0;width:auto;max-width:680px;margin-inline:auto;padding:0 20px;bottom:20px}
@@ -1726,7 +1727,7 @@ function initHero3D(){
   try{renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){fallback();return}
   /* Auflösung gedeckelt: mehr sieht man kaum, kostet aber jeden Frame. Läuft es trotzdem nicht flüssig, nimmt die Bühne selbst Qualität zurück (siehe loop). */
   const coarse=!!(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches);
-  let pxr=Math.min(window.devicePixelRatio||1,coarse?1.5:1.75);renderer.setPixelRatio(pxr);
+  let pxr=Math.min(window.devicePixelRatio||1,coarse?1.5:1.75);const pxr0=pxr;renderer.setPixelRatio(pxr);
   renderer.outputEncoding=T.sRGBEncoding;
   /* weiches Licht mit Schlagschatten: Flügel und Leitwerk werfen Schatten auf den Rumpf, das gibt den weißen Teilen Form */
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;
@@ -1743,7 +1744,7 @@ function initHero3D(){
    bx(3.5,3.45,3.3,34,1,30,0,24,6);bx(2.4,2.6,3,2,16,34,-28,7,0);bx(1.5,1.3,1,34,10,2,6,5,-30);bx(.9,.9,.9,2,10,24,30,4,4);bx(.16,.16,.15,90,1,90,0,-14,0);
    scene.environment=pm.fromScene(es,.035).texture;pm.dispose()}
   const sun=new T.DirectionalLight(0xFFF2DE,.95);sun.position.set(-4,9,7);scene.add(sun);
-  sun.castShadow=true;sun.shadow.mapSize.set(coarse?1024:2048,coarse?1024:2048);{const c=sun.shadow.camera;c.left=c.bottom=-7;c.right=c.top=7;c.near=1;c.far=30;c.updateProjectionMatrix()}sun.shadow.bias=-.0005;sun.shadow.normalBias=.035;sun.shadow.radius=3;
+  sun.castShadow=true;sun.shadow.mapSize.set(coarse?1024:1536,coarse?1024:1536);{const c=sun.shadow.camera;c.left=c.bottom=-7;c.right=c.top=7;c.near=1;c.far=30;c.updateProjectionMatrix()}sun.shadow.bias=-.0005;sun.shadow.normalBias=.035;sun.shadow.radius=3;
   const fill=new T.DirectionalLight(0xC6D2E8,.16);fill.position.set(6,2,-7);scene.add(fill);
   const rim=new T.DirectionalLight(0xF4C61F,.5);rim.position.set(-7,2,-6);scene.add(rim);
 
@@ -1785,6 +1786,7 @@ function initHero3D(){
   function drawShadow(M,baseY){
     if(!SH.on||!M.plane||!M.plane.visible){shadow.visible=false;return}
     const p=M.plane.position,h=Math.max(0,p.y-baseY);
+    if((SH.n=(SH.n||0)+1)&1&&shadow.visible){shadow.position.y=baseY+.014;return}
     SH.cam.position.set(p.x,p.y+6,p.z);SH.cam.lookAt(p.x,p.y,p.z);SH.cam.updateMatrixWorld();
     const au=renderer.shadowMap.autoUpdate,fog=scene.fog;renderer.shadowMap.autoUpdate=false;scene.fog=null;scene.overrideMaterial=SH.sil;
     renderer.setRenderTarget(SH.rt[0]);renderer.clear();renderer.render(scene,SH.cam);
@@ -1805,7 +1807,7 @@ function initHero3D(){
     const m=new T.Mesh(new T.BoxGeometry(1,.07,1),new T.MeshStandardMaterial({map:t,color:0x8E8E8E,roughness:.86,metalness:0,envMapIntensity:.22,transparent:true}));
     m.receiveShadow=true;m.visible=false;m.layers.set(1);scene.add(m);return m})();
   /* Auftakt in zwei Phasen: 1 drucken (Schnittebene steigt, die oberste Schicht glüht), 2 abheben (Propeller läuft an, das Modell steigt in seine Flugbahn) */
-  const intro={ph:0,t:0,D:3.1,L:2.6,y0:0,y1:0,k:1,look:0,py:FLOOR,min:1404};
+  const intro={ph:0,t:0,D:3.1,L:3.1,y0:0,y1:0,k:1,look:0,py:FLOOR,min:1404};
   const hud=$('#h3d-print'),hudT=$('#h3d-print-t'),hudB=$('#h3d-print-b');
   const clamp=(v,m,lo)=>Math.max(lo===undefined?-m:lo,Math.min(m,v)), lerp=(a,b,k)=>a+(b-a)*k;
   const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
@@ -2070,7 +2072,7 @@ function initHero3D(){
     const en=M.entry||[0,0,0], ie=1-e;
     pl.position.set(P.x+ie*en[0],P.y+.35*(1-k)+ie*en[1],P.z+ie*en[2]);
     pl.rotation.set(P.roll*e,P.yaw,P.pitch);
-    if(iv<1){const s=iv*iv*(3-2*iv);      /* vom Druckbett in die Flugbahn: steigen, Nase kurz hoch, dann in die Kurve legen */
+    if(iv<1){const s=iv*iv*iv*(iv*(iv*6-15)+10);      /* vom Druckbett in die Flugbahn: steigen, Nase kurz hoch, dann in die Kurve legen */
       pl.position.set(pl.position.x*s,lerp(M.restY,pl.position.y,s),pl.position.z*s);pl.rotation.set(P.roll*e*s,P.yaw,P.pitch*s+.16*Math.sin(Math.PI*s))}
     if(M.exitT>=0){
       /* abfliegen: nach vorn beschleunigen und leicht steigen */
@@ -2102,18 +2104,19 @@ function initHero3D(){
     }
     if(leaving.length)leaving=leaving.filter(O=>O.plane.visible);
     const fw=new T.Vector3(Math.cos(M.plane.rotation.y),0,-Math.sin(M.plane.rotation.y));
-    const civ=M.iv===undefined?1:M.iv*M.iv*(3-2*M.iv);
+    const civ=M.iv===undefined?1:M.iv*M.iv*M.iv*(M.iv*(M.iv*6-15)+10);
     gridOff.x+=fw.x*dt*2.2*(1-k)*civ;gridOff.z+=fw.z*dt*2.2*(1-k)*civ;
     grid.position.x=-(((gridOff.x%1)+1)%1);grid.position.z=-(((gridOff.z%1)+1)%1);
     if(intro.ph===1){
-      intro.t+=dt;const u=Math.min(1,intro.t/intro.D),e=u<.08?u*u/.16:u>.92?1-(1-u)*(1-u)/.16:(u-.04)/.92;      /* gleichmäßig Schicht für Schicht, nur Anfang und Ende weich */
+      if(intro.go&&intro.primed>2)intro.t+=dt;else intro.primed++;      /* die Uhr läuft erst, wenn nichts mehr nachlädt */
+      const u=Math.min(1,intro.t/intro.D),e=u<.08?u*u/.16:u>.92?1-(1-u)*(1-u)/.16:(u-.04)/.92;      /* gleichmäßig Schicht für Schicht, nur Anfang und Ende weich */
       clip.constant=hot.uClipY.value=lerp(intro.y0,intro.y1,e);hot.uHot.value=Math.min(1,u*12);
-      if(hud){const min=Math.round(e*intro.min/5)*5;hudT.textContent=String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0')+' h';hudB.style.transform='scaleX('+e.toFixed(3)+')'}
+      if(hud){const min=Math.round(e*intro.min/5)*5;if(min!==intro.hm){intro.hm=min;hudT.textContent=String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0')+' h'}hudB.style.transform='scaleX('+e.toFixed(3)+')'}
       if(u>=1){intro.ph=2;intro.t=0;clip.constant=1e3;stage.classList.add('print-done')}
     }else if(intro.ph===2){
       intro.t+=dt;const M0=MODELS[0];
       hot.uHot.value=Math.max(0,1-intro.t/.7);      /* die letzte Schicht kühlt ab */
-      M0.spin=clamp((intro.t-.15)/1.1,1,0);M0.iv=clamp((intro.t-.75)/(intro.L-.75),1,0);
+      {const sp=clamp((intro.t-.1)/1.2,1,0);M0.spin=sp*sp*(3-2*sp)}M0.iv=clamp((intro.t-.7)/(intro.L-.7),1,0);
       plate.material.opacity=1-clamp((intro.t-.9)/.9,1,0);plate.position.y=intro.py-.5*ease(clamp((intro.t-.8)/1.2,1,0));
       if(intro.t>=intro.L)endIntro();
     }
@@ -2130,9 +2133,11 @@ function initHero3D(){
     renderer.render(scene,camera);
   }
 
+  let qStep=0;
   const VO={x:0,y:0,min:9.4,w:1,ex:.42};
   const size=()=>{
     const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+    {const lim=Math.max(1,Math.min(pxr0,Math.sqrt(2.1e6/(w*h))));if(qStep===0&&Math.abs(lim-pxr)>.01){pxr=lim;renderer.setPixelRatio(pxr)}}      /* nie mehr als gut zwei Millionen Bildpunkte */
     const wide=w>1000;VO.x=wide?.185:0;VO.y=wide?-.04:w<=760?.03:.11;VO.min=wide?8.8:9.4;VO.w=wide?.8:1;VO.ex=wide?.56:.42;      /* breit: das Modell bekommt gut die rechte Hälfte */
     renderer.setSize(w,h,false);camera.aspect=w/h;camera.setViewOffset(w,h,-VO.x*w,-VO.y*h,w,h);
   };
@@ -2148,10 +2153,14 @@ function initHero3D(){
     plate.scale.set(ms.x+.7,1,ms.z+.6);plate.rotation.y=p.yaw;plate.position.set(mc.x*c+mc.z*sn,intro.py,-mc.x*sn+mc.z*c);plate.material.opacity=1;plate.visible=true;
     pl.position.set(0,M.restY,0);pl.rotation.set(0,p.yaw,0);
     clip.constant=hot.uClipY.value=intro.y0;stage.classList.add('is-printing');
+    intro.go=false;intro.primed=0;renderer.compile(scene,camera);
+    const quiet=Promise.all([new Promise(r=>document.readyState==='complete'?r():window.addEventListener('load',r,{once:true})),document.fonts&&document.fonts.ready||0]);
+    Promise.race([quiet,new Promise(r=>setTimeout(r,1800))]).then(()=>{intro.go=true});
   }
   function endIntro(){
     if(!intro.ph)return;intro.ph=0;intro.k=1;clip.constant=1e3;hot.uHot.value=0;hot.uClipY.value=1e3;plate.visible=false;
     const M0=MODELS[0];M0.iv=1;M0.spin=1;stage.classList.remove('is-printing');stage.classList.add('print-done','intro-done');
+    if(intro.after){const f=intro.after;intro.after=null;f()}
   }
   const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hoverable=!window.matchMedia||window.matchMedia('(hover: hover)').matches;
@@ -2230,10 +2239,10 @@ function initHero3D(){
   let raf=0,last=null,onScreen=true;
   /* Flüssig vor schön: Dauern die Frames über längere Zeit zu lang, geht die Bühne stufenweise zurück:
      erst weniger Auflösung, dann ohne Schatten, zuletzt einfache Auflösung. */
-  let frames=0,slow=0,qStep=0;
+  let frames=0,slow=0,sdt=0;
   const loop=ts=>{
-    const raw=last===null?0:(ts-last)/1000,dt=Math.min(.05,raw);last=ts;
-    if(raw>0&&++frames>90&&qStep<3){
+    const raw=last===null?0:(ts-last)/1000;last=ts;sdt=raw===0?0:sdt===0?Math.min(.05,raw):sdt+(Math.min(.05,raw)-sdt)*.2;const dt=sdt;
+    if(raw>0&&!intro.ph&&++frames>90&&qStep<3){      /* während des Auftakts wird nicht umgeschaltet: das gäbe einen Ruck */
       slow=raw>.03?slow+1:Math.max(0,slow-.5);
       if(slow>30){slow=0;frames=30;qStep++;
         if(qStep===1){pxr=Math.min(pxr,1.25);renderer.setPixelRatio(pxr)}
@@ -2255,7 +2264,7 @@ function initHero3D(){
     const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:2500}):setTimeout(f,60);
     /* die anderen Modelle erst nach dem Druckmoment und einzeln nacheinander laden: so ruckelt der Auftakt nicht */
     const rest=async()=>{for(const M of MODELS.slice(1)){if(!M.plane)build(M);try{await M.ready;await new Promise(r=>idle(()=>{warm(M);r()}))}catch(e){}await new Promise(r=>setTimeout(r,700))}};
-    setTimeout(()=>idle(rest),4200);
+    if(reduce)setTimeout(()=>idle(rest),2500);else intro.after=()=>setTimeout(()=>idle(rest),1500);
     if(reduce){MODELS[0].introT=99;frame(0);return}
     frame(0);
     if(window.IntersectionObserver)new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;onScreen?play():pause()}).observe(stage);
