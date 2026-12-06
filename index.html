@@ -27,6 +27,8 @@ body{margin:0;background:#141414}img{max-width:100%}[hidden]{display:none!import
 </style>
 <title>LayerWing – RC-Flugzeuge zum 3D-Drucken | STL &amp; 3MF für Bambu Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="/data/bf1.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&display=swap">
 <style>
 /* 3D-Bühne mit dem BF1 */
@@ -570,6 +572,126 @@ table.data tfoot td{font-weight:700;border-bottom:0}
 }
 .sizes-row{align-items:flex-end}
 .size-cap{margin-top:12px}
+
+/* ===== Auffrischung =====
+   Auftakt: Die Bühne füllt den ganzen ersten Bildschirm. Das erste Modell entsteht Schicht für Schicht auf dem Druckbett und hebt ab.
+   Links steht, worum es geht; unter dem Modell sein Name und die Bedienung. */
+.site-header{transition:background-color .25s,border-color .25s}
+html.at-top .site-header{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero{background:var(--bg)}
+.hero-grid{grid-template-columns:minmax(0,1fr);max-width:none;min-height:clamp(560px,calc(100svh - 170px),840px)}
+.hero-copy,.hero .hero3d-stage{grid-area:1/1}
+.hero .hero3d-stage{height:auto;min-height:100%;background:radial-gradient(52% 60% at 68.5% 44%,rgba(62,61,52,.46) 0%,rgba(62,61,52,0) 72%)}
+#hero3d-canvas{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.08) 0,rgba(0,0,0,.4) 24%,#000 46%);mask-image:linear-gradient(90deg,rgba(0,0,0,.08) 0,rgba(0,0,0,.4) 24%,#000 46%)}
+.hero-copy{align-self:center;justify-self:start;box-sizing:content-box;width:min(46%,640px);padding:var(--s48) 0 132px max(20px,calc((100vw - 1340px)/2 + 20px));pointer-events:none}
+.hero-copy>*{pointer-events:auto}
+.hero-copy h1{font-size:clamp(2.75rem,5vw,4.6rem);line-height:.97;letter-spacing:-.048em}
+.hero-copy h1 .ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.hero-copy h1 .ln>span{display:block}
+.hero-sub{font-size:clamp(1.0625rem,1.45vw,1.3125rem);max-width:33ch}
+.ctas .btn{min-height:52px;padding:12px 26px}
+.btn{transition:background-color .15s,border-color .15s,color .15s,transform .12s}
+.btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy h1 .ln>span{animation:lw-rise .95s cubic-bezier(.2,.75,.2,1) both}
+  .hero-copy h1 .ln:nth-child(2)>span{animation-delay:.09s}
+  .hero-sub{animation:lw-in .7s ease .38s both}
+  .ctas{animation:lw-in .7s ease .5s both}
+}
+@keyframes lw-rise{from{transform:translateY(112%)}to{transform:none}}
+@keyframes lw-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* Name und Bedienung unter dem Modell */
+.hero .hero3d-meta{left:auto;right:max(20px,calc((100vw - 1340px)/2 + 20px));width:min(47%,640px);bottom:28px;padding:0;display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:14px 10px;align-items:end}
+.hero .h3d-text{grid-column:1/-1;grid-row:1}
+.hero .h3d-name{padding-right:236px}
+.hero .h3d-side{display:contents}
+.hero .h3d-pager{grid-column:1/-1;grid-row:1;justify-self:end;align-self:start}
+.hero .h3d-side .btn{grid-row:2}
+.hero .h3d-name{font-size:clamp(1.9rem,3vw,2.6rem)}
+.hero .h3d-side .btn{min-height:44px;padding:9px 16px;background:rgba(27,28,25,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero .h3d-side .btn:hover{background:var(--raised)}
+.hero #h3d-open{background:rgba(27,28,25,.72);border-color:var(--accent-line);color:var(--accent)}
+.hero #h3d-open:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* die Bühne blendet weich ein, sobald das erste Modell geladen ist */
+.hero #hero3d-canvas{opacity:0;transition:opacity .8s ease}
+.hero .hero3d-stage.is-ready #hero3d-canvas{opacity:1}
+@media (prefers-reduced-motion:reduce){.hero #hero3d-canvas{transition:none}}
+.hero .h3d-tap{left:68.5%;top:22px}
+.hero .h3d-dot:not([aria-current="true"])::before{background:#55564C}
+.hero3d-stage:not(.intro-done) .h3d-tap{opacity:0!important}
+.hero .hero3d-fallback{inset:8% max(20px,calc((100vw - 1340px)/2 + 20px)) auto auto;width:min(50%,700px);height:60%;padding:0;border-radius:var(--r-m)}
+/* Druckanzeige: die echte Druckzeit des BF1 läuft im Zeitraffer mit */
+.h3d-print{position:absolute;z-index:2;left:68.5%;top:22px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:9px 16px 10px;border:1px solid var(--line-2);border-radius:var(--r-s);background:rgba(27,28,25,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:var(--t12);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .4s;pointer-events:none;overflow:hidden}
+.h3d-print b{color:var(--ink);font-weight:600;min-width:6.4ch;text-align:right}
+.h3d-print .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:3px}
+.h3d-print .bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}
+.h3d-print .bar i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.hero3d-stage.is-printing:not(.print-done) .h3d-print{opacity:1}
+@media (max-width:1000px){
+  .hero-grid{min-height:clamp(580px,calc(100svh - 104px),780px)}
+  .hero .hero3d-stage{background:radial-gradient(80% 46% at 50% 56%,rgba(62,61,52,.5) 0%,rgba(62,61,52,0) 74%)}
+  #hero3d-canvas{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 0,#000 34%);mask-image:linear-gradient(180deg,rgba(0,0,0,.12) 0,#000 34%)}
+  .hero-copy{align-self:start;width:auto;max-width:640px;box-sizing:border-box;padding:var(--s32) 20px 0}
+  .hero-copy h1{font-size:clamp(2.3rem,7.4vw,3.6rem)}
+  .hero .hero3d-meta{left:0;right:0;width:auto;max-width:680px;margin-inline:auto;padding:0 20px;bottom:20px}
+  .hero .h3d-tap,.h3d-print{left:50%;top:auto;bottom:178px}
+  .hero .hero3d-fallback{inset:30% 0 auto 0;width:100%;height:40%;border-radius:0}
+}
+@media (max-width:760px){
+  .hero-grid{min-height:clamp(560px,calc(100svh - 96px),720px)}
+  .hero-copy{padding:18px 20px 0;gap:12px}
+  .hero-copy h1{font-size:clamp(2.25rem,10.4vw,2.9rem);line-height:.98}
+  .hero-sub{font-size:var(--t14);line-height:1.45;max-width:36ch}
+  .ctas{display:none}
+  .hero .hero3d-stage{display:block;overflow:hidden}
+  .hero #hero3d-canvas{position:absolute;inset:0;height:100%}
+  .hero .hero3d-meta{position:absolute;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;bottom:16px}
+  .hero .h3d-name{font-size:1.75rem;min-height:44px;display:flex;align-items:center;padding-right:104px}
+  .hero .h3d-sub{margin-top:0}
+  .hero .h3d-side{display:contents}
+  .hero .h3d-pager{grid-column:1/-1;grid-row:1;justify-self:end;gap:8px}
+  .hero .h3d-dots{display:none}
+  .hero .h3d-side .btn{width:100%;min-height:46px}
+  .hero .h3d-ex{display:none}
+  .hero #h3d-open{grid-column:1;grid-row:2;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .hero .h3d-fly{grid-column:2;grid-row:2;display:inline-flex}
+  .hero .h3d-tap,.h3d-print{bottom:164px}
+  .facts{margin-top:0}
+}
+@media (max-width:760px) and (max-height:680px){.hero-sub{display:none}}
+
+/* Überschriften kräftiger */
+h2{font-size:clamp(2rem,3.9vw,3.1rem);line-height:1.03;letter-spacing:-.036em}
+.sec-head p.intro{font-size:clamp(1.0625rem,1.3vw,1.1875rem)}
+/* Menü: der Abschnitt, in dem man gerade ist */
+.nav a{position:relative}
+.nav a[aria-current="true"]{color:var(--ink)}
+.nav a[aria-current="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--accent)}
+/* Flugspiel: Film aus dem Spiel, darunter alle Plätze zum direkten Losfliegen */
+@media (min-width:901px){.fly-in{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+.fly-shot video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0d0d0d}
+.fly-sets{display:grid;gap:var(--s32);margin-top:var(--s72)}
+.fly-sets h3{font-size:var(--t16);margin:0 0 12px}
+.fly-places{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.fly-places a{display:block;height:100%;text-decoration:none;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--bg);transition:border-color .2s}
+.fly-places img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--raised);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.fly-places b{display:block;padding:11px 14px 0;font-size:var(--t14);font-weight:600}
+.fly-places small{display:block;padding:2px 14px 13px;font-size:var(--t12);line-height:1.4;color:var(--muted)}
+.fly-places a:hover{border-color:var(--accent-line)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.fly-places a:hover img{transform:scale(1.05)}}
+@media (max-width:900px){
+  .fly-sets{margin-top:var(--s48);gap:var(--s24)}
+  .fly-places{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(168px,44%);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:2px 20px 10px;scroll-padding-inline:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .fly-places::-webkit-scrollbar{display:none}
+  .fly-places li{scroll-snap-align:start}
+}
+/* Handy: Modellkarten nebeneinander zum Wischen, die nächste Karte schaut am Rand heraus */
+@media (max-width:760px){
+  .types{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:2px 20px 12px;scroll-padding-inline:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .types::-webkit-scrollbar{display:none}
+  .type{flex:0 0 min(84%,340px);scroll-snap-align:start}
+  .types .empty{flex:1 0 100%}
+}
 </style>
 
 </head>
@@ -603,7 +725,7 @@ table.data tfoot td{font-weight:700;border-bottom:0}
   <section class="hero" aria-labelledby="hero-h">
     <div class="hero-grid">
       <div class="hero-copy">
-        <h1 id="hero-h">RC‑Flugzeuge zum 3D‑Drucken</h1>
+        <h1 id="hero-h"><span class="ln"><span>RC‑Flugzeuge</span></span> <span class="ln"><span>zum 3D‑Drucken</span></span></h1>
         <p class="hero-sub">Jedes Modell kommt als fertiges Bambu-Studio-Projekt mit allen Platten, Druckprofilen und Bauanleitung.</p>
         <div class="ctas">
           <a class="btn btn-primary" href="#modelle">Modelle ansehen</a>
@@ -613,6 +735,7 @@ table.data tfoot td{font-weight:700;border-bottom:0}
       <div class="hero3d-stage" id="hero3d" role="group" aria-label="BF1, C-160, Buschflugzeug, F2 und VL3 im Flug als 3D-Modelle aus der Konstruktion. Die Pfeile wechseln das Modell, ein Klick zerlegt es in seine Druckteile.">
         <canvas id="hero3d-canvas" aria-hidden="true"></canvas>
         <div class="h3d-tap" id="h3d-tap" aria-hidden="true"><span class="h3d-tap-ico"><svg viewBox="0 0 24 24"><path d="M10 13V4.5a1.75 1.75 0 0 1 3.5 0V11"/><path d="M13.5 10.5v-1a1.75 1.75 0 0 1 3.5 0V11.5"/><path d="M17 11a1.75 1.75 0 0 1 3.5 0v3.5a7 7 0 0 1-7 7h-1.3c-2.2 0-3.8-.8-5.2-2.3l-3.3-3.6a1.8 1.8 0 0 1 2.6-2.5L10 15.6"/></svg><i></i></span><span class="h3d-tap-txt"><span class="m">Aufs Modell klicken</span><span class="t">Aufs Modell tippen</span> – es zerlegt sich in seine Teile</span></div>
+        <div class="h3d-print" id="h3d-print" aria-hidden="true"><span class="dot"></span>Druckzeit <b id="h3d-print-t">00:00 h</b> von 23:24 h<span class="bar"><i id="h3d-print-b"></i></span></div>
         <div class="hero3d-meta">
           <div class="h3d-text" id="h3d-text" aria-live="polite"><p class="h3d-name" id="h3d-name">BF1<span class="h3d-new">Neu</span></p><p class="h3d-sub" id="h3d-sub">Hochdecker mit V-Leitwerk, 748 mm Spannweite</p></div>
           <div class="h3d-side">
@@ -655,21 +778,20 @@ table.data tfoot td{font-weight:700;border-bottom:0}
     <div class="wrap">
       <div class="fly-in">
         <a class="fly-shot" href="/fliegen.html" aria-label="Flugspiel starten">
-          <img src="images/fliegen/flugspiel-bf1-raps-1280.webp" srcset="images/fliegen/flugspiel-bf1-raps-720.webp 720w, images/fliegen/flugspiel-bf1-raps-1280.webp 1280w" sizes="(max-width:900px) 92vw, 640px" width="1280" height="720" alt="Bild aus dem Flugspiel: der BF1 fliegt im Abendlicht tief über ein blühendes Rapsfeld auf die Sonne zu, links eine Koppel mit Kühen, vorn ein Tor des Rundkurses, unten die Instrumente" decoding="async">
+          <video id="fly-vid" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="/images/fliegen/flugspiel-film.webp" width="960" height="540" aria-label="Szenen aus dem Flugspiel: der BF1 im Tiefflug über den Feldern, die CL-215T wirft Wasser über einem Waldbrand ab, die C-160 setzt Fahrzeuge am Fallschirm ab, die F2 schießt auf eine Zielscheibe">
+            <source src="/images/fliegen/flugspiel-film.mp4" type="video/mp4">
+          </video>
           <span class="fly-play ico-fly" aria-hidden="true">Spiel starten</span>
         </a>
         <div class="fly-txt">
           <h2 id="fly-h">Flieg die Modelle, bevor du sie druckst</h2>
-          <p>Alle fünf Flugzeuge fliegen im Spiel so, wie sie gebaut sind: der BF1 gutmütig, die F2 schnell, die C-160 mit Heckklappe, die VL3 als flotter Tiefdecker. Geflogen wird über Rapsfeldern, im Alpental, an der Küste, in der Wüste oder vom Flugzeugträger. Dazu fünf Einsätze: mit der CL-215T einen Waldbrand löschen, mit dem Buschflugzeug Fracht auf drei Almen bringen, mit der C-160 Fahrzeuge am Fallschirm über einer Wüstenstation absetzen, eine Punktlandung auf die Marke und mit der F2 Zielschießen rund um den Flugzeugträger. Auf dem Rundkurs warten zwölf Tore, eine Stoppuhr und die Bestenliste.</p>
-          <ul class="fly-models" aria-label="Modell direkt fliegen">
-            <li><a href="/fliegen.html?modell=bf1">BF1</a></li>
-            <li><a href="/fliegen.html?modell=busch">Buschflugzeug</a></li>
-            <li><a href="/fliegen.html?modell=f2">F2</a></li>
-            <li><a href="/fliegen.html?modell=c160">C-160</a></li>
-            <li><a href="/fliegen.html?modell=vl3">VL3</a></li>
-          </ul>
+          <p>Jedes Flugzeug fliegt im Spiel so, wie es gebaut ist: der BF1 gutmütig, die F2 schnell, die C-160 mit Heckklappe. Zehn Plätze, fünf davon mit Auftrag, dazu ein Rundkurs mit zwölf Toren, Stoppuhr und Bestenliste.</p>
           <div class="fly-go"><a class="btn btn-primary ico-fly" href="/fliegen.html">Jetzt fliegen</a><small>Kostenlos und ohne Anmeldung. Am PC mit Tastatur oder Controller, am Handy mit zwei Knüppeln.</small></div>
         </div>
+      </div>
+      <div class="fly-sets">
+        <div><h3 id="fly-e">Einsätze</h3><ul class="fly-places" aria-labelledby="fly-e"><li><a href="/fliegen.html?platz=waldbrand&amp;los=1"><img src="/images/plaetze/waldbrand.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><b>Waldbrand</b><small>Mit der CL-215T Wasser schöpfen und löschen</small></a></li><li><a href="/fliegen.html?platz=fracht&amp;los=1"><img src="/images/plaetze/fracht.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><b>Bergfracht</b><small>Mit dem Buschflugzeug auf drei Almen landen</small></a></li><li><a href="/fliegen.html?platz=abwurf&amp;los=1"><img src="/images/plaetze/abwurf.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><b>Abwurf</b><small>Mit der C-160 Fahrzeuge am Fallschirm absetzen</small></a></li><li><a href="/fliegen.html?platz=landung&amp;los=1"><img src="/images/plaetze/landung.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><b>Punktlandung</b><small>Genau auf der gelben Marke aufsetzen</small></a></li><li><a href="/fliegen.html?platz=ziele&amp;los=1"><img src="/images/plaetze/ziele.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><b>Zielschießen</b><small>Mit der F2 acht Ziele am Träger treffen</small></a></li></ul></div>
+        <div><h3 id="fly-p">Freies Fliegen</h3><ul class="fly-places" aria-labelledby="fly-p"><li><a href="/fliegen.html?platz=felder&amp;los=1"><img src="/images/plaetze/felder.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><b>Felder</b><small>Raps, Wiesen und Hecken</small></a></li><li><a href="/fliegen.html?platz=alpen&amp;los=1"><img src="/images/plaetze/alpen.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><b>Alpental</b><small>Tal mit See, Wald und Fels</small></a></li><li><a href="/fliegen.html?platz=kueste&amp;los=1"><img src="/images/plaetze/kueste.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><b>Küste</b><small>Strand, Meer, Inseln und ein Leuchtturm</small></a></li><li><a href="/fliegen.html?platz=wueste&amp;los=1"><img src="/images/plaetze/wueste.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><b>Wüste</b><small>Tafelberge, Sand und Kakteen</small></a></li><li><a href="/fliegen.html?platz=traeger&amp;los=1"><img src="/images/plaetze/traeger.webp" width="400" height="225" alt="" loading="lazy" decoding="async"><b>Flugzeugträger</b><small>Start und Landung auf dem Deck</small></a></li></ul></div>
       </div>
     </div>
   </section>
@@ -978,7 +1100,7 @@ table.data tfoot td{font-weight:700;border-bottom:0}
 </div>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/vendor/three.min.js"></script>
 <script>
 (function(){
 const PRINTERS=[
@@ -1583,6 +1705,15 @@ function drawFoil(){
 
 /* 3D-Bühne: BF1, Buschflugzeug und F2 aus den echten Fusion-Netzen fliegen Kurven. Pfeile (oder Wischen) wechseln das Modell.
    Ein Klick (oder Tippen) zerlegt das Modell in seine Druckteile. */
+{const r=document.documentElement,f=()=>r.classList.toggle('at-top',window.scrollY<8);f();window.addEventListener('scroll',f,{passive:true})}
+{const v=$('#fly-vid');
+ if(v&&window.IntersectionObserver&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)&&!(navigator.connection&&navigator.connection.saveData))
+  new IntersectionObserver(es=>{if(es[0].isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()},{rootMargin:'120px'}).observe(v)}
+/* Menü markiert den Abschnitt, der gerade im Bild ist */
+{const links=[...document.querySelectorAll('.nav a[href^="#"]')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+ if(window.IntersectionObserver){const seen=new Set(),io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id);
+   let cur=null;for(const id of map.keys())if(seen.has(id))cur=id;links.forEach(a=>a.getAttribute('href')==='#'+cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))},{rootMargin:'-45% 0px -50% 0px'});
+  for(const id of map.keys()){const el=document.getElementById(id);if(el)io.observe(el)}}}
 function initHero3D(){
   const stage=$('#hero3d'), canvas=$('#hero3d-canvas');
   if(!stage||!canvas)return;
@@ -1598,19 +1729,26 @@ function initHero3D(){
   let pxr=Math.min(window.devicePixelRatio||1,coarse?1.5:1.75);renderer.setPixelRatio(pxr);
   renderer.outputEncoding=T.sRGBEncoding;
   /* weiches Licht mit Schlagschatten: Flügel und Leitwerk werfen Schatten auf den Rumpf, das gibt den weißen Teilen Form */
-  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
   const scene=new T.Scene();
   scene.fog=new T.Fog(0x141513,13,40);
   const camera=new T.PerspectiveCamera(30,1,.1,140);
-  scene.add(new T.HemisphereLight(0xF2F2EE,0x26261F,.62));
-  const sun=new T.DirectionalLight(0xFFF8EC,1.15);sun.position.set(-4,9,7);scene.add(sun);
-  sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);{const c=sun.shadow.camera;c.left=c.bottom=-7;c.right=c.top=7;c.near=1;c.far=30;c.updateProjectionMatrix()}sun.shadow.bias=-.0005;sun.shadow.normalBias=.035;sun.shadow.radius=3;
-  const fill=new T.DirectionalLight(0xD6D6D6,.3);fill.position.set(6,2,-7);scene.add(fill);
-  const rim=new T.DirectionalLight(0xF4C61F,.35);rim.position.set(-7,2,-6);scene.add(rim);
+  camera.layers.enable(1);      /* Ebene 1: Boden, Raster, Lichtfleck, Propellerscheiben. Die Schattenkamera sieht nur Ebene 0, also nur die Flieger */
+  scene.add(new T.HemisphereLight(0xE9EDF2,0x23221C,.2));
+  /* Studiolicht als Umgebung: große Lichtfläche von oben, ein kühler Streifen von links, ein warmer hinten, sonst dunkel.
+     Rundungen bekommen so einen Verlauf, Motor und Gestänge spiegeln */
+  {const pm=new T.PMREMGenerator(renderer),es=new T.Scene(),bx=(r,g,b,w,h,d,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(r,g,b)}));m.position.set(x,y,z);es.add(m)};
+   es.add(new T.Mesh(new T.SphereGeometry(60,24,12),new T.MeshBasicMaterial({color:0x101113,side:T.BackSide})));
+   bx(3.5,3.45,3.3,34,1,30,0,24,6);bx(2.4,2.6,3,2,16,34,-28,7,0);bx(1.5,1.3,1,34,10,2,6,5,-30);bx(.9,.9,.9,2,10,24,30,4,4);bx(.16,.16,.15,90,1,90,0,-14,0);
+   scene.environment=pm.fromScene(es,.035).texture;pm.dispose()}
+  const sun=new T.DirectionalLight(0xFFF2DE,.95);sun.position.set(-4,9,7);scene.add(sun);
+  sun.castShadow=true;sun.shadow.mapSize.set(coarse?1024:2048,coarse?1024:2048);{const c=sun.shadow.camera;c.left=c.bottom=-7;c.right=c.top=7;c.near=1;c.far=30;c.updateProjectionMatrix()}sun.shadow.bias=-.0005;sun.shadow.normalBias=.035;sun.shadow.radius=3;
+  const fill=new T.DirectionalLight(0xC6D2E8,.16);fill.position.set(6,2,-7);scene.add(fill);
+  const rim=new T.DirectionalLight(0xF4C61F,.5);rim.position.set(-7,2,-6);scene.add(rim);
 
-  const matPart=new T.MeshStandardMaterial({color:0xD2D2D2,roughness:.66,metalness:0,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
-  const matCtl=new T.MeshStandardMaterial({color:new T.Color(0xBF9B17).convertSRGBToLinear(),roughness:.55,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+  const matPart=new T.MeshStandardMaterial({color:0xD4D3CF,roughness:.56,metalness:0,envMapIntensity:.8,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+  const matCtl=new T.MeshStandardMaterial({color:new T.Color(0xBF9B17).convertSRGBToLinear(),roughness:.48,envMapIntensity:.8,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
   const matMotor=new T.MeshStandardMaterial({color:0xBDBDBD,roughness:.32,metalness:.75});
   const matDark=new T.MeshStandardMaterial({color:0x2A2A2A,roughness:.5,metalness:.1,side:T.DoubleSide});
   const matEdge=new T.LineBasicMaterial({color:0x4A4A4A,transparent:true,opacity:.5});
@@ -1621,14 +1759,54 @@ function initHero3D(){
      Eine waagerechte Schnittebene wandert durch den Flieger, darunter leuchtet die aktuelle Schicht in Signalgelb. */
   renderer.localClippingEnabled=true;
   const clip=new T.Plane(new T.Vector3(0,-1,0),1e3);
-  [matPart,matCtl,matMotor,matDark,matEdge,matServo,matArm,matRod].forEach(m=>{m.clippingPlanes=[clip]});
-  const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,128,8,128,128,128);
-    g.addColorStop(0,'rgba(244,198,31,.55)');g.addColorStop(.55,'rgba(244,198,31,.16)');g.addColorStop(1,'rgba(244,198,31,0)');x.fillStyle=g;x.fillRect(0,0,256,256);
-    x.globalCompositeOperation='destination-in';x.fillStyle=x.createPattern((()=>{const p=document.createElement('canvas');p.width=4;p.height=6;const q=p.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,4,4);return p})(),'repeat');x.fillRect(0,0,256,256);
-    return new T.CanvasTexture(c)})();
-  const glow=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:glowTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,opacity:0}));
-  glow.rotation.x=-Math.PI/2;glow.visible=false;scene.add(glow);
-  const print={t:-1,y0:0,y1:0,D:2.3};
+  [matPart,matCtl,matMotor,matDark,matEdge,matServo,matArm,matRod].forEach(m=>{m.clippingPlanes=[clip];m.clipShadows=true});
+  /* die oberste, gerade gedruckte Schicht glüht: knapp unter der Schnittebene geht die Farbe in heißes Gelborange über */
+  const hot={uClipY:{value:1e3},uHot:{value:0}};
+  [matPart,matCtl,matMotor,matDark,matServo,matArm,matRod].forEach(m=>{m.onBeforeCompile=sh=>{sh.uniforms.uClipY=hot.uClipY;sh.uniforms.uHot=hot.uHot;
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vWY;').replace('#include <project_vertex>','#include <project_vertex>\nvWY=(modelMatrix*vec4(transformed,1.0)).y;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vWY;uniform float uClipY;uniform float uHot;')
+      .replace('#include <tonemapping_fragment>','{float h=1.0-smoothstep(0.0,0.1,uClipY-vWY);h*=h;gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(vec3(1.0,0.3,0.015),vec3(1.0,0.66,0.08),h)*(0.95+0.75*h),min(1.0,h*1.25)*uHot);}\n#include <tonemapping_fragment>')}});
+  const FLOOR=-1.9;
+  /* Lichtfleck auf dem Boden: darin wird der Schatten des Fliegers sichtbar */
+  const pool=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,128,4,128,128,128);
+    g.addColorStop(0,'rgba(255,246,226,.26)');g.addColorStop(.35,'rgba(255,246,226,.13)');g.addColorStop(.7,'rgba(255,246,226,.03)');g.addColorStop(1,'rgba(255,246,226,0)');x.fillStyle=g;x.fillRect(0,0,256,256);
+    const m=new T.Mesh(new T.PlaneGeometry(30,30),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false,fog:false}));m.rotation.x=-Math.PI/2;m.position.y=FLOOR-.012;m.layers.set(1);m.renderOrder=-3;scene.add(m);return m})();
+  /* Schatten am Boden: der Flieger wird von oben als Schattenriss in eine kleine Textur gezeichnet, weichgezeichnet und auf den Boden gelegt.
+     Je höher er fliegt, desto weicher und blasser der Schatten */
+  const SH={on:true,span:10,rt:[0,1].map(()=>new T.WebGLRenderTarget(256,256)),cam:new T.OrthographicCamera(-5,5,5,-5,.1,14),
+    sil:new T.MeshBasicMaterial({color:0x000000,side:T.DoubleSide,clippingPlanes:[clip]}),scene:new T.Scene(),flat:new T.Camera()};
+  SH.cam.up.set(0,0,-1);
+  SH.blur=new T.ShaderMaterial({uniforms:{t:{value:null},d:{value:new T.Vector2()}},depthTest:false,depthWrite:false,
+    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
+    fragmentShader:'uniform sampler2D t;uniform vec2 d;varying vec2 v;void main(){float a=texture2D(t,v).a*0.1964;a+=(texture2D(t,v+d*1.4118).a+texture2D(t,v-d*1.4118).a)*0.2969;a+=(texture2D(t,v+d*3.2941).a+texture2D(t,v-d*3.2941).a)*0.0945;a+=(texture2D(t,v+d*5.1765).a+texture2D(t,v-d*5.1765).a)*0.0103;gl_FragColor=vec4(0.0,0.0,0.0,a);}'});
+  SH.scene.add(new T.Mesh(new T.PlaneGeometry(2,2),SH.blur));
+  const shadow=new T.Mesh(new T.PlaneGeometry(SH.span,SH.span),new T.MeshBasicMaterial({map:SH.rt[0].texture,transparent:true,opacity:.6,depthWrite:false,fog:false}));
+  shadow.rotation.x=-Math.PI/2;shadow.layers.set(1);shadow.renderOrder=-1;scene.add(shadow);
+  function drawShadow(M,baseY){
+    if(!SH.on||!M.plane||!M.plane.visible){shadow.visible=false;return}
+    const p=M.plane.position,h=Math.max(0,p.y-baseY);
+    SH.cam.position.set(p.x,p.y+6,p.z);SH.cam.lookAt(p.x,p.y,p.z);SH.cam.updateMatrixWorld();
+    const au=renderer.shadowMap.autoUpdate,fog=scene.fog;renderer.shadowMap.autoUpdate=false;scene.fog=null;scene.overrideMaterial=SH.sil;
+    renderer.setRenderTarget(SH.rt[0]);renderer.clear();renderer.render(scene,SH.cam);
+    scene.overrideMaterial=null;scene.fog=fog;renderer.shadowMap.autoUpdate=au;
+    const r=(1.1+h*1.15)/256;
+    for(let i=0;i<2;i++){SH.blur.uniforms.t.value=SH.rt[0].texture;SH.blur.uniforms.d.value.set(r,0);renderer.setRenderTarget(SH.rt[1]);renderer.render(SH.scene,SH.flat);
+      SH.blur.uniforms.t.value=SH.rt[1].texture;SH.blur.uniforms.d.value.set(0,r);renderer.setRenderTarget(SH.rt[0]);renderer.render(SH.scene,SH.flat)}
+    renderer.setRenderTarget(null);
+    shadow.visible=true;shadow.position.set(p.x,baseY+.014,p.z);shadow.material.opacity=.7/(1+h*.22);
+  }
+  /* Druckbett: dunkle, fein gekörnte Platte mit Raster und gelben Eckmarken. Darauf entsteht das erste Modell, nach dem Abheben verschwindet sie */
+  const plate=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#2A2B2B';x.fillRect(0,0,512,512);
+    for(let i=0;i<9000;i++){x.fillStyle=Math.random()<.5?'rgba(255,255,255,.035)':'rgba(0,0,0,.09)';x.fillRect(Math.random()*512,Math.random()*512,1.5,1.5)}
+    x.strokeStyle='rgba(255,255,255,.07)';x.lineWidth=1;for(let i=1;i<8;i++){x.beginPath();x.moveTo(i*64,10);x.lineTo(i*64,502);x.moveTo(10,i*64);x.lineTo(502,i*64);x.stroke()}
+    x.strokeStyle='rgba(255,255,255,.16)';x.lineWidth=2;x.strokeRect(9,9,494,494);
+    x.strokeStyle='#F4C61F';x.lineWidth=5;for(const [a,b] of [[22,22],[490,22],[22,490],[490,490]]){const sx=a<256?1:-1,sy=b<256?1:-1;x.beginPath();x.moveTo(a+sx*34,b);x.lineTo(a,b);x.lineTo(a,b+sy*34);x.stroke()}
+    const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;
+    const m=new T.Mesh(new T.BoxGeometry(1,.07,1),new T.MeshStandardMaterial({map:t,color:0x8E8E8E,roughness:.86,metalness:0,envMapIntensity:.22,transparent:true}));
+    m.receiveShadow=true;m.visible=false;m.layers.set(1);scene.add(m);return m})();
+  /* Auftakt in zwei Phasen: 1 drucken (Schnittebene steigt, die oberste Schicht glüht), 2 abheben (Propeller läuft an, das Modell steigt in seine Flugbahn) */
+  const intro={ph:0,t:0,D:3.1,L:2.6,y0:0,y1:0,k:1,look:0,py:FLOOR,min:1404};
+  const hud=$('#h3d-print'),hudT=$('#h3d-print-t'),hudB=$('#h3d-print-b');
   const clamp=(v,m,lo)=>Math.max(lo===undefined?-m:lo,Math.min(m,v)), lerp=(a,b,k)=>a+(b-a)*k;
   const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
   const qa=new T.Quaternion();
@@ -1646,7 +1824,7 @@ function initHero3D(){
       const h=new T.Group();h.rotation.x=i*2*Math.PI/N;h.add(b);prop.add(h);
     }
     const disc=new T.Mesh(new T.CircleGeometry(r-2*f,48),new T.MeshBasicMaterial({color:0xE6E6E6,transparent:true,opacity:.07,depthWrite:false,side:T.DoubleSide}));
-    disc.rotation.y=Math.PI/2;disc.position.x=x;
+    disc.rotation.y=Math.PI/2;disc.position.x=x;disc.layers.set(1);
     const g=new T.Group();g.add(prop);g.add(disc);
     return {group:g,prop,disc};
   }
@@ -1697,7 +1875,7 @@ function initHero3D(){
 
   const C5=Math.cos(5*Math.PI/180), S5=Math.sin(5*Math.PI/180);
   const MODELS=[
-    {id:'bf1',name:'BF1',badge:'Neu',sub:'Hochdecker mit V-Leitwerk, 748 mm Spannweite',data:()=>fetch('data/bf1.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),
+    {id:'bf1',name:'BF1',badge:'Neu',sub:'Hochdecker mit V-Leitwerk, 748 mm Spannweite',data:()=>fetch('/data/bf1.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),
      S:.0082,pivot:[153,35],camW:8.6,
      OFF:{Rumpf_vorne:[0,0,0,0],Motor_A2212:[-75,0,0,.04],Prop:[-150,0,0,0],Haube:[0,0,85,0],
       Rumpf_hinten_VLeitwerk:[105,0,0,.08],Ruder_rechts:[165,38,32,.16],Ruder_links:[165,-38,32,.16],
@@ -1868,7 +2046,7 @@ function initHero3D(){
   }
 
   /* Boden als Raster, das unter dem Flieger durchläuft */
-  const grid=new T.GridHelper(90,90,0x282924,0x1B1C19);grid.position.y=-3.2;scene.add(grid);
+  const grid=new T.GridHelper(90,90,0x2E2F29,0x1F201C);grid.position.y=FLOOR;grid.layers.set(1);grid.renderOrder=-2;scene.add(grid);
   const gridOff={x:0,z:0};
 
   /* Flugbahn: ruhige Kurven, Querlage folgt der Kurve */
@@ -1882,7 +2060,8 @@ function initHero3D(){
   function entryFrom(yaw,d){return [-Math.cos(yaw)*d,-.25,Math.sin(yaw)*d]}
   function frameModel(M,dt){
     const k=ease(M.ex);
-    M.ft+=dt*(1-k);M.introT+=dt;
+    const iv=M.iv===undefined?1:M.iv,spin=M.spin===undefined?1:M.spin;      /* iv: 0 steht auf dem Druckbett, 1 fliegt */
+    M.ft+=dt*(1-k)*iv;M.introT+=dt;
     const p=base(M.ft), q=base(M.ft+.08);
     const intro=Math.min(1,M.introT/2.6), e=1-Math.pow(1-intro,3);
     const P={};for(const key in SHOW)P[key]=lerp(p[key],SHOW[key],k);
@@ -1891,6 +2070,8 @@ function initHero3D(){
     const en=M.entry||[0,0,0], ie=1-e;
     pl.position.set(P.x+ie*en[0],P.y+.35*(1-k)+ie*en[1],P.z+ie*en[2]);
     pl.rotation.set(P.roll*e,P.yaw,P.pitch);
+    if(iv<1){const s=iv*iv*(3-2*iv);      /* vom Druckbett in die Flugbahn: steigen, Nase kurz hoch, dann in die Kurve legen */
+      pl.position.set(pl.position.x*s,lerp(M.restY,pl.position.y,s),pl.position.z*s);pl.rotation.set(P.roll*e*s,P.yaw,P.pitch*s+.16*Math.sin(Math.PI*s))}
     if(M.exitT>=0){
       /* abfliegen: nach vorn beschleunigen und leicht steigen */
       M.exitT+=dt;const s=M.exitT*M.exitT*9;
@@ -1904,8 +2085,8 @@ function initHero3D(){
       pt.obj.position.set(pt.off[0]*kk,pt.off[1]*kk,pt.off[2]*kk);
     }
     updateLinks(M);
-    M.propSpin.rotation.x+=dt*34*(1-k);
-    M.disc.material.opacity=.07*(1-k);
+    M.propSpin.rotation.x+=dt*34*(1-k)*spin;
+    M.disc.material.opacity=.07*(1-k)*spin;
     return k;
   }
 
@@ -1921,36 +2102,62 @@ function initHero3D(){
     }
     if(leaving.length)leaving=leaving.filter(O=>O.plane.visible);
     const fw=new T.Vector3(Math.cos(M.plane.rotation.y),0,-Math.sin(M.plane.rotation.y));
-    gridOff.x+=fw.x*dt*2.2*(1-k);gridOff.z+=fw.z*dt*2.2*(1-k);
+    const civ=M.iv===undefined?1:M.iv*M.iv*(3-2*M.iv);
+    gridOff.x+=fw.x*dt*2.2*(1-k)*civ;gridOff.z+=fw.z*dt*2.2*(1-k)*civ;
     grid.position.x=-(((gridOff.x%1)+1)%1);grid.position.z=-(((gridOff.z%1)+1)%1);
-    if(print.t>=0){
-      if(print.t===0){M.plane.updateMatrixWorld(true);const bb=new T.Box3().setFromObject(M.model),sz=bb.getSize(new T.Vector3());print.y0=bb.min.y-.02;print.y1=bb.max.y+.02;glow.scale.set(Math.max(sz.x,sz.z)*1.5,Math.max(sz.x,sz.z)*1.5,1);glow.visible=true}
-      print.t+=dt;const u=Math.min(1,print.t/print.D),e=u*u*(3-2*u);
-      clip.constant=lerp(print.y0,print.y1,e);glow.position.set(M.plane.position.x,clip.constant,M.plane.position.z);glow.material.opacity=Math.min(1,u*8)*(1-Math.pow(u,6));
-      M.disc.visible=u>=1;
-      if(u>=1){print.t=-1;clip.constant=1e3;glow.visible=false}
+    if(intro.ph===1){
+      intro.t+=dt;const u=Math.min(1,intro.t/intro.D),e=u<.08?u*u/.16:u>.92?1-(1-u)*(1-u)/.16:(u-.04)/.92;      /* gleichmäßig Schicht für Schicht, nur Anfang und Ende weich */
+      clip.constant=hot.uClipY.value=lerp(intro.y0,intro.y1,e);hot.uHot.value=Math.min(1,u*12);
+      if(hud){const min=Math.round(e*intro.min/5)*5;hudT.textContent=String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0')+' h';hudB.style.transform='scaleX('+e.toFixed(3)+')'}
+      if(u>=1){intro.ph=2;intro.t=0;clip.constant=1e3;stage.classList.add('print-done')}
+    }else if(intro.ph===2){
+      intro.t+=dt;const M0=MODELS[0];
+      hot.uHot.value=Math.max(0,1-intro.t/.7);      /* die letzte Schicht kühlt ab */
+      M0.spin=clamp((intro.t-.15)/1.1,1,0);M0.iv=clamp((intro.t-.75)/(intro.L-.75),1,0);
+      plate.material.opacity=1-clamp((intro.t-.9)/.9,1,0);plate.position.y=intro.py-.5*ease(clamp((intro.t-.8)/1.2,1,0));
+      if(intro.t>=intro.L)endIntro();
     }
     orbit+=(orbitTarget-orbit)*.08;tilt+=(tiltTarget-tilt)*.08;camW+=(M.camW-camW)*.05;
-    const narrow=camera.aspect<1.3?lerp(.72,1,clamp((camera.aspect-.8)/.5,1,0)):1;   /* schmale Bühne am Handy: näher ran, sonst wirkt das Modell verloren */
-    const dist=Math.max(narrow<1?6.4:9.4,camW*narrow/(2*Math.tan(15*Math.PI/180)*camera.aspect))*(1+.42*k), a=orbit, el=.42+tilt+.08*k;   /* Kamera hängt nicht an der Mausposition: kein Zucken beim Rein- und Rausfahren */
-    camera.position.set(Math.sin(a)*dist*Math.cos(el),Math.sin(el)*dist+.4,Math.cos(a)*dist*Math.cos(el));
-    camera.lookAt(0,-.1-.05*k,0);
+    const narrow=camera.aspect<1.3?lerp(.68,1,clamp((camera.aspect-.8)/.5,1,0)):1;   /* schmale Bühne am Handy: näher ran, sonst wirkt das Modell verloren */
+    const ck=1-civ;      /* 1 beim Drucken: Kamera näher, tiefer, leicht seitlich; fährt beim Abheben in die Flugansicht zurück */
+    const dist=Math.max(narrow<1?6.4:VO.min,camW*narrow/(2*Math.tan(15*Math.PI/180)*camera.aspect*VO.w))*(1+VO.ex*k)*(1+.1*ck), a=orbit+.42*ck*(1-.6*intro.k), el=.46+tilt+.08*k-.05*ck;   /* Kamera hängt nicht an der Mausposition: kein Zucken beim Rein- und Rausfahren */
+    const ly=lerp(-.1-.05*k,intro.look,ck);
+    camera.position.set(Math.sin(a)*dist*Math.cos(el),Math.sin(el)*dist+.4+ly,Math.cos(a)*dist*Math.cos(el));
+    camera.lookAt(0,ly,0);
+    if(intro.ph)intro.k=Math.min(1,intro.k+dt/(intro.D+intro.L));
+    drawShadow(M,plate.visible&&plate.material.opacity>.5?intro.py+.036:FLOOR);
     scene.fog.near=dist+2;scene.fog.far=dist+27;
     renderer.render(scene,camera);
   }
 
+  const VO={x:0,y:0,min:9.4,w:1,ex:.42};
   const size=()=>{
     const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+    const wide=w>1000;VO.x=wide?.185:0;VO.y=wide?-.04:w<=760?.03:.11;VO.min=wide?8.8:9.4;VO.w=wide?.8:1;VO.ex=wide?.56:.42;      /* breit: das Modell bekommt gut die rechte Hälfte */
+    renderer.setSize(w,h,false);camera.aspect=w/h;camera.setViewOffset(w,h,-VO.x*w,-VO.y*h,w,h);
   };
   size();
   if(window.ResizeObserver)new ResizeObserver(size).observe(canvas);else window.addEventListener('resize',size);
 
+  function startIntro(M){
+    /* Maße ohne Luftschraube und in Längsrichtung gemessen: daraus Auflagehöhe, Druckhöhe und Größe der Platte */
+    const pl=M.plane,p=base(M.ft),bb=new T.Box3(),top=FLOOR+.07;pl.position.set(0,0,0);pl.rotation.set(0,0,0);pl.updateMatrixWorld(true);
+    M.parts.slice(1).forEach(pt=>bb.expandByObject(pt.obj));const ms=bb.getSize(new T.Vector3()),mc=bb.getCenter(new T.Vector3()),c=Math.cos(p.yaw),sn=Math.sin(p.yaw);
+    M.propSpin.rotation.x=0;M.restY=top-bb.min.y+.004;M.iv=0;M.spin=0;M.introT=99;
+    intro.ph=1;intro.t=0;intro.k=0;intro.py=FLOOR+.035;intro.y0=top-.03;intro.y1=M.restY+bb.max.y+.04;intro.look=M.restY+(bb.max.y+bb.min.y)/2+.2;intro.min=M.printMin||1404;
+    plate.scale.set(ms.x+.7,1,ms.z+.6);plate.rotation.y=p.yaw;plate.position.set(mc.x*c+mc.z*sn,intro.py,-mc.x*sn+mc.z*c);plate.material.opacity=1;plate.visible=true;
+    pl.position.set(0,M.restY,0);pl.rotation.set(0,p.yaw,0);
+    clip.constant=hot.uClipY.value=intro.y0;stage.classList.add('is-printing');
+  }
+  function endIntro(){
+    if(!intro.ph)return;intro.ph=0;intro.k=1;clip.constant=1e3;hot.uHot.value=0;hot.uClipY.value=1e3;plate.visible=false;
+    const M0=MODELS[0];M0.iv=1;M0.spin=1;stage.classList.remove('is-printing');stage.classList.add('print-done','intro-done');
+  }
   const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hoverable=!window.matchMedia||window.matchMedia('(hover: hover)').matches;
   const exBtn=$('#h3d-ex');
   const setEx=on=>{exTarget=on?1:0;stage.classList.toggle('is-open',on);if(on)stage.classList.add('tap-done');if(exBtn){exBtn.textContent=on?'Zusammenbauen':'In Teile zerlegen';exBtn.setAttribute('aria-pressed',on?'true':'false')}if(reduce){MODELS[cur].ex=exTarget;frame(0)}};
-  if(exBtn)exBtn.addEventListener('click',()=>setEx(exTarget<.5));
+  if(exBtn)exBtn.addEventListener('click',()=>{endIntro();setEx(exTarget<.5)});
 
   /* Text, Punkte und Datenblatt-Knopf zum aktiven Modell */
   if(dotsEl)dotsEl.innerHTML=MODELS.map((M,i)=>`<button type="button" class="h3d-dot" data-i="${i}" aria-label="${M.name} zeigen"></button>`).join('');
@@ -1984,6 +2191,7 @@ function initHero3D(){
     i=(i+MODELS.length)%MODELS.length;if(i===cur)return;
     const old=MODELS[cur], M=MODELS[i];
     if(!M.plane)build(M);
+    endIntro();M.iv=1;M.spin=1;
     cur=i;syncMeta(true);setEx(false);
     leaving=leaving.filter(O=>O!==M);if(M.plane)M.plane.visible=false;
     old.exitT=0;if(reduce||!old.plane||!old.plane.visible){if(old.plane)old.plane.visible=false}else if(!leaving.includes(old))leaving.push(old);
@@ -2016,7 +2224,7 @@ function initHero3D(){
   };
   canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
   /* Zerlegen nur auf Klick oder Tippen, nicht beim Überfahren: die Ansicht bleibt ruhig, egal wo die Maus ist */
-  canvas.addEventListener('click',()=>{if(moved<8)setEx(exTarget<.5)});
+  canvas.addEventListener('click',()=>{if(moved<8&&!intro.ph)setEx(exTarget<.5)});
   if(!hoverable)stage.classList.add('is-touch');
 
   let raf=0,last=null,onScreen=true;
@@ -2029,7 +2237,7 @@ function initHero3D(){
       slow=raw>.03?slow+1:Math.max(0,slow-.5);
       if(slow>30){slow=0;frames=30;qStep++;
         if(qStep===1){pxr=Math.min(pxr,1.25);renderer.setPixelRatio(pxr)}
-        else if(qStep===2){renderer.shadowMap.enabled=false;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}
+        else if(qStep===2){SH.on=false;renderer.shadowMap.enabled=false;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}
         else{pxr=1;renderer.setPixelRatio(1)}
         size()}
     }
@@ -2042,7 +2250,7 @@ function initHero3D(){
   MODELS[0].ready.then(()=>{
     MODELS[0].entry=reduce?entryFrom(base(MODELS[0].ft).yaw,9):[0,0,0];   /* das erste Modell wird an Ort und Stelle gedruckt */
     MODELS[0].plane.visible=true;
-    stage.classList.add('is-ready');if(!reduce){clip.constant=-1e3;print.t=0}
+    stage.classList.add('is-ready');if(!reduce)startIntro(MODELS[0]);else stage.classList.add('print-done','intro-done');
     /* die anderen Modelle im Leerlauf entpacken und nacheinander vorwärmen */
     const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:2500}):setTimeout(f,60);
     /* die anderen Modelle erst nach dem Druckmoment und einzeln nacheinander laden: so ruckelt der Auftakt nicht */
