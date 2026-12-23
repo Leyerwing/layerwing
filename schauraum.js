@@ -60,7 +60,9 @@ vec3 CustomToneMapping(vec3 c){
        .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
         {float qs=vMod.y+vMod.z;vec2 q=vec2(vMod.x+qs,vMod.x-qs)/uG,d=abs(fract(q)-0.5)*uG,w=fwidth(q)*uG;d=uG*0.5-d;vec2 l=1.0-smoothstep(vec2(0.7),vec2(1.5)+w,d);
          float g=1.0-0.74*max(l.x,l.y)*(1.0-smoothstep(6.0,18.0,max(w.x,w.y)));vec3 S=normalize((viewMatrix*vec4(uS,0.0)).xyz);float b=max(dot(-normal,S),0.0);
-         ${heck?'g*=smoothstep(14.0,24.0,abs(vMod.y))*step(372.0,vMod.x);':''}reflectedLight.directDiffuse+=sqrt(diffuseColor.rgb)*diffuseColor.rgb*vec3(1.0,0.84,0.6)*uL*(b*uD*g+0.004*g);}`)};m.customProgramCacheKey=()=>heck?'heck':'duenn'}
+         ${heck?'g*=smoothstep(14.0,24.0,abs(vMod.y))*step(372.0,vMod.x);':''}reflectedLight.directDiffuse+=sqrt(diffuseColor.rgb)*diffuseColor.rgb*vec3(1.0,0.84,0.6)*uL*(b*uD*g+0.004*g);reflectedLight.directSpecular*=0.1;}`)};m.customProgramCacheKey=()=>heck?'heck':'duenn'}
+    /* gedrucktes PLA glänzt durch die Schichtlinien nur schwach, sonst wäscht die tiefe Sonne kräftige Farben aus */
+    else if(!m.metalness){m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.directSpecular*=0.1;')};m.customProgramCacheKey=()=>'matt'}
     return m};
   const M_={rumpf:std({color:0xD6D6CF}),haut:std({color:0xD6D6CF},42),heck:std({color:0xD6D6CF},-28),ruder:std({color:0xF08F04},28),motor:std({color:0x1b1b1d,roughness:.34,metalness:.8}),dunkel:std({color:0x101012,roughness:.4}),servo:std({color:0x0a1a3c,roughness:.42}),arm:std({color:0xd8d8d8,roughness:.5}),draht:std({color:0x9a9da2,roughness:.3,metalness:.9}),
     kante:new T.LineBasicMaterial({color:0x000000,transparent:true,opacity:.17})};
@@ -248,17 +250,20 @@ vec3 CustomToneMapping(vec3 c){
     /* Kamera: folgt der Kurve, dazu die Hand des Besuchers mit etwas Schwung */
     if(!zug){orbitZ+=vo*dt;vo*=Math.exp(-dt*3.2)}
     orbit+=(orbitZ-orbit)*(1-Math.exp(-dt*12));tilt+=(tiltZ-tilt)*(1-Math.exp(-dt*12));
-    const a=yaw+BASIS+orbit,el=clamp(START.t+tilt+.62*k,-.5,1.25),asp=camera.aspect,weit=Math.max(M.gr.z,M.gr.x*.9),f=Math.tan(camera.fov*Math.PI/360),d0=weit*(.5+.08*k)/(f*Math.min(asp*.97,1.42))+M.gr.x*.25,d=d0*(1+.16*k);
+    const a=yaw+BASIS+orbit,el=clamp(START.t+tilt+(.62-Math.max(0,START.t)*.85)*k,-.5,1.25),asp=camera.aspect,weit=Math.max(M.gr.z,M.gr.x*(asp<1.1?1.12:1)),f=Math.tan(camera.fov*Math.PI/360),d0=weit*(.5+.08*k)/(f*Math.min(asp*.97,1.42))+M.gr.x*.25,d=d0*(1+(asp<1.1?.16:.24)*k);
     dKam=dKam&&dt?dKam+(d-dKam)*(1-Math.exp(-dt*6)):d;
     camera.position.set(Math.sin(a)*Math.cos(el)*dKam,Math.sin(el)*dKam,Math.cos(a)*Math.cos(el)*dKam);camera.lookAt(0,.05+.42*k,0);auf.intensity=.55*k;
+    if(kv!==k){kv=k;blick()}
     sun.position.copy(U.uS.value).multiplyScalar(14);
     renderer.render(scene,camera);
   }
   /* Blick anfangs gegen die Sonne: Nase 138 Grad neben der Sonne, Kamera ihr gegenüber */
   let BASIS=0;
   const aufstellen=O=>{START.t=cur.id==='f2'?.52:-.10;START.o=cur.id==='f2'?.9:.14;const as=Math.atan2(O.sun[0],O.sun[2]);yaw=as+138*Math.PI/180-Math.PI/2;BASIS=as+Math.PI+START.o-yaw};
-  let pxr=1,stufe=0;
-  const size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;pxr=Math.min(window.devicePixelRatio||1,coarse?1.6:2,Math.sqrt(2.3e6/(w*h)))*[1,.8,.8,.62][stufe];renderer.setPixelRatio(pxr);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<620?34:30;camera.setViewOffset(w,h,0,h*(w<620?.045:.02),w,h);if(cur&&!raf)frame(0)};
+  let pxr=1,stufe=0,kv=0;
+  /* unten liegt am Rechner die Leiste über dem Bild: das zerlegte Modell rückt dafür höher */
+  const blick=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;camera.setViewOffset(w,h,0,h*(w<620?.045:.02+.05*kv),w,h)};
+  const size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;pxr=Math.min(window.devicePixelRatio||1,coarse?1.6:2,Math.sqrt(2.3e6/(w*h)))*[1,.8,.8,.62][stufe];renderer.setPixelRatio(pxr);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<620?34:30;blick();if(cur&&!raf)frame(0)};
   if(window.ResizeObserver)new ResizeObserver(size).observe(canvas);else window.addEventListener('resize',size);
 
   /* ---- Hand anlegen: ziehen dreht, beim zerlegten Modell sagt ein Teil seinen Namen ---- */
