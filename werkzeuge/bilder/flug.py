@@ -12,13 +12,13 @@ def weich(t):t=max(0,min(1,t));return t*t*(3-2*t)
 def wackel(t,p):return math.sin(t*2.1+p)*.5+math.sin(t*3.7+p*2.3)*.3+math.sin(t*6.3+p*1.7)*.12
 cam=None
 for i in nr:
-    t=i/FPS;u=i/(N-1);ca=mix(177,200,u)+wackel(t,.4)*.25;ce=mix(-9,-4,weich(u));cd=mix(16.5,14.2,weich(u))
+    t=i/FPS;u=i/(N-1);ca=mix(177,200,u)+wackel(t,.4)*.25;ce=mix(-9,-4,weich(u));cd=mix(16.5,15.0 if hoch else 14.2,weich(u))
     roll=mix(46,24,weich((u-.18)/.82))+wackel(t,2)*1.6;pitch=mix(3,8,weich(u))+wackel(t,1)*.5
     lage(w,r(138,pitch),math.radians(roll));ruder(T,mix(-.02,.2,weich((u-.12)/.35))*(1-weich((u-.7)/.3))+wackel(t,3)*.02,.06+.05*weich(u)+wackel(t,4)*.015)
     D.rotation_euler=(-t*2*math.pi*1.7,0,0)
     if cam:bpy.data.objects.remove(cam)
     p=r(ca,ce,cd);mm=42
-    if hoch: off,el,mm=(mix(1.4,2.6,u),-ce-4.6,36.5)
+    if hoch: off,el,mm=(mix(1.4,-1.9,u),-ce-4.6,36.5) # schwenkt mit, damit das Flugzeug im schmalen Bild ganz bleibt
     else: off,el=(mix(6.6,5.0,u),-ce-mix(3.2,2.4,u))
     cam=kamera(p,p+r(ca-180+off+wackel(t,5)*.12,el+wackel(t,6)*.12,10),mm)
     if hoch:cam.data.sensor_fit='VERTICAL';cam.data.sensor_height=30
