@@ -134,12 +134,12 @@ def dunkel(s,rgb=(.012,.013,.016)):
 class Bahn:
     def __init__(k,q,W):k.q=np.vstack([q,q[:1]]);k.s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(k.q,axis=0),axis=1))];k.L=k.s[-1];k.W=W
     def __call__(k,d,h):d%=k.L;return Vector(k.W(np.array([[np.interp(d,k.s,k.q[:,i]) for i in (0,1)]]),h)[0])
-def duesenszene(kamera_,start,umlauf,n,mm,blende,hk=72.,exp=.85,anker=None):
-    s=leer();film(s,exp);s.cycles.transmission_bounces=6;s.cycles.max_bounces=8;s.cycles.diffuse_bounces=4;dunkel(s);W=filament('pla',WEISS_,.3);H=filament('heiss',WEISS_,.3,True);R=filament('rippe',WEISS_,.42)
+def duesenszene(kamera_,start,umlauf,n,mm,blende,hk=72.,exp=.85,anker=None,hoch=36.,fps=30,matt=.42,lage_={}):
+    s=leer();film(s,exp);s.cycles.transmission_bounces=6;s.cycles.max_bounces=8;s.cycles.diffuse_bounces=4;dunkel(s);W=filament('pla',WEISS_,.3,**lage_);H=filament('heiss',WEISS_,.3,True);R=filament('rippe',WEISS_,.42)
     WR=Lage(188,46);q=bahnteil('Fluegel_rechts',125.,hk,WR,W,R,aussen=H);bahnteil('Fluegel_Mitte',-125.,hk,Lage(178,100),W,R);bahnteil('Fluegel_links',-125.,hk,Lage(194,158),W,R,-1,False)
-    bpy.ops.mesh.primitive_plane_add(size=9,location=(0,.4,0));bpy.context.object.data.materials.append(stoff('platte',(.018,.018,.019),.42));kopf=druckkopf();g=glimmen();werklicht();funkeln(s);B=Bahn(q,WR);K=Kam(s,mm,blende);D=H.node_tree.nodes['DUESE'].outputs[0];H.node_tree.nodes['LAENGE'].outputs[0].default_value=B.L
+    bpy.ops.mesh.primitive_plane_add(size=9,location=(0,.4,0));bpy.context.object.data.materials.append(stoff('platte',(.018,.018,.019),matt));kopf=druckkopf();g=glimmen();werklicht();funkeln(s);B=Bahn(q,WR);K=Kam(s,mm,blende,hoch);D=H.node_tree.nodes['DUESE'].outputs[0];H.node_tree.nodes['LAENGE'].outputs[0].default_value=B.L
     def setz(i):
-        d=(start+i/n*umlauf)*B.L;kopf.location=B(d,hk);g.location=B(d-2,hk+1.4);D.default_value=d%B.L;kamera_(K,i/(n-1),i/30,kopf.location)
+        d=(start+i/n*umlauf)*B.L;kopf.location=B(d,hk);g.location=B(d-2,hk+1.4);D.default_value=d%B.L;kamera_(K,i/(n-1),i/fps,kopf.location)
     return s,setz,dict(beweg=[kopf,g],blende=.5,schwelle=.035,anker={k:Vector(WR(np.array([v[:2]]),v[2])[0]) for k,v in (anker or {}).items()})
 @einstellung
 def duese():

@@ -32,7 +32,7 @@ def bf1():
     a=lade(Q+'out/e_buehne/0000.png');webp(klein(a,1200,750),'foto/bf1-1200.webp');webp(a,'foto/bf1.webp',86)
 def foto():
     for m in ('busch','f2','c160','vl3'):
-        d=TMP+'foto_'+m;subprocess.run([BP,(E('LW_PY') or HIER)+'entwickeln.py',Q+'out/foto_'+m,d,'0','foto','png16'],env=dict(os.environ,CPU='1'),check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);a=lade(d+'/0000.png');webp(a,f'foto/{m}.webp');webp(klein(a,1200,750),f'foto/{m}-1200.webp')
+        d=TMP+'foto_'+m;subprocess.run([BP,(E('LW_PY') or HIER)+'entwickeln.py',Q+'out/fs_'+m,d,'0','foto','png16'],env=dict(os.environ,CPU='1'),check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);a=lade(d+'/0000.png');webp(a,f'foto/{m}.webp');webp(klein(a,1200,750),f'foto/{m}-1200.webp')
 def kacheln():
     for p in sorted(glob.glob(Q+'out/kacheln/*.jpg')):
         n=os.path.basename(p)[:-4];a=lade(p);webp(klein(a,960,540),f'plaetze/{n}-960.webp',80);webp(klein(a,480,270),f'plaetze/{n}.webp',80)

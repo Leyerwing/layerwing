@@ -14,6 +14,8 @@ STUFEN={
  'flug':dict(exp=.30,look='AgX - Medium High Contrast',gluehen=.34,schwelle=1.0,gr=.8,warm=(1.035,1.,.95)),
  'foto':dict(exp=-.06,look='AgX - Medium High Contrast',gluehen=.12,schwelle=1.4,gr=.6,warm=(1.03,1.,.96)),
  'werk':dict(exp=.62,look='AgX - Medium High Contrast',gluehen=.22,schwelle=1.6,gr=.6),
+ 'duese':dict(exp=.22,look='AgX - High Contrast',gluehen=.42,schwelle=1.1,gr=.7,warm=(1.02,1.,.97)),
+ 'duese2':dict(exp=.40,look='AgX - Very High Contrast',gluehen=.42,schwelle=1.1,gr=.7,warm=(1.02,1.,.97)),
  'tisch':dict(exp=.25,look='AgX - Medium High Contrast',gluehen=0),
  'b':dict(exp=.45,look='AgX - Punchy',gluehen=.5,schwelle=.9,gr=.85,saett=1.0),
  'c':dict(exp=.35,look='AgX - Medium High Contrast',gluehen=.6,schwelle=.7,gr=.9,saett=1.16),
