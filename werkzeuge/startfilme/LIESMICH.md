@@ -5,8 +5,8 @@ Jeder Film hat 60 gerechnete Bilder je Sekunde und liegt so groß vor, dass er a
 
 | Datei in `images/film` | Szene | Bilder | Inhalt |
 | --- | --- | --- | --- |
-| `auftakt-…` | `auftakt_quer` | 600 + 72 | BF1 im Gegenlicht, Schleife von 10 s |
-| `auftakt-hoch-…` | `auftakt_hoch` | 600 + 72 | dasselbe im Hochformat für Handys |
+| `auftakt-…` | `auftakt_quer`, `kopf_druck_q`, `kopf_bau_q` | 312, 252, 254 | drei Szenen: der BF1 fliegt im Gegenlicht, die Düse druckt den Flügel, die Teile finden zusammen. Umlauf 764 Bilder |
+| `auftakt-hoch-…` | `auftakt_hoch`, `kopf_druck_h`, `kopf_bau_h` | 312, 252, 254 | dasselbe im Hochformat für Handys |
 | `buehne-…` | `buehne_bf1` | 480 + 72 | BF1 im Fotolicht, Schleife von 8 s |
 | `fluegel-…` | `fluegel_waechst` | 348 | der Außenflügel wächst auf der Platte |
 | `bauen-…` | `bau_breit` | 330 | die Teile finden zusammen |
@@ -26,7 +26,9 @@ Gerechnet wurde unter Windows mit Blender 5.3 und einer RTX 5070, je Bild etwa z
 
 1. `schlange.py` arbeitet `schlange.json` ab: rechnet jede Szene mit `lauf.py` und macht Platz, sobald ein Spiel läuft. Das Ergebnis sind EXR-Dateien, Licht und Farbe bleiben also änderbar.
 2. `seitenfilm.py <name>` entwickelt sie mit `entwickeln.py` (Glühen, Kontrast, Farbe) und schreibt mit `kodieren.py` die Größen aus `filme.json`.
-   Bei Schleifen wird Bild 600 + i in Bild i übergeblendet, und der Film ist eine halbe Sekunde länger als sein Umlauf. Diese Zeit braucht die Webseite, um ohne Ruck auf den zweiten Abspieler zu wechseln.
+   Stehen dort `szenen`, hängt `blenden.py` sie mit kurzen Überblendungen aneinander, die letzte geht in den Anfang der ersten über.
+   Wann das Bild oben auf der Seite dunkel ist, steht als `nacht` bei den Filmen in `index.html`. Dann wechselt die Kopfzeile auf helle Schrift.
+   Bei Schleifen wird das Ende in den Anfang übergeblendet, und der Film ist eine halbe Sekunde länger als sein Umlauf. Diese Zeit braucht die Webseite, um ohne Ruck auf den zweiten Abspieler zu wechseln.
 3. `bilder.py <name>` macht daraus die Standbilder und die kleinen Filme der Druckplatten.
 4. `mobil.sh spiel,fluegel,buehne,schluss` schneidet aus den großen Filmen die Fassungen fürs Handy (`…-mobil-1296.mp4`): derselbe Ausschnitt, den das Handy zeigt, bei halber Dateigröße.
 5. `seitenprobe.py chrome 2545 1300 1 0` geht im echten Browser alle Filme durch: welche Datei, wie groß, wie gleichmäßig. `seitenprobe.py edge 390 844 3 1` macht dasselbe in Handygröße.

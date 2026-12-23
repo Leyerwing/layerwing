@@ -2,8 +2,8 @@
 from szenen import *
 import landschaft as LS
 import modell as MO
-def abend(kraft=30,exp=.15,glut=.54,hoch_=5.2,himmel_=.10,wolken=1.,baeume=True,farbe=(1,.66,.36),mm=50,hoch=36,boden=11.,dreh_=0.,wer='bf1'):
-    s=leer();sun=LS.abendhimmel(s,hoch_,himmel_,wolken,dreh_=dreh_);film(s,exp,'AgX - Medium High Contrast');c=s.cycles;c.max_bounces=4;c.diffuse_bounces=2;c.glossy_bounces=2;c.transmission_bounces=4;c.transparent_max_bounces=8;vor=set(bpy.data.objects);e=LS.landschaft(s,baeume);land=set(bpy.data.objects)-vor;w,k,T=bf1(stoffe(glut)) if wer=='bf1' else MO.modell(wer,glut);D=scheibe(76,k,T) if wer=='bf1' else None
+def abend(kraft=30,exp=.15,glut=.54,hoch_=5.2,himmel_=.10,wolken=1.,baeume=True,farbe=(1,.66,.36),mm=50,hoch=36,boden=11.,dreh_=0.,wer='bf1',schleife=None):
+    s=leer();sun=LS.abendhimmel(s,hoch_,himmel_,wolken,dreh_=dreh_);film(s,exp,'AgX - Medium High Contrast');c=s.cycles;c.max_bounces=4;c.diffuse_bounces=2;c.glossy_bounces=2;c.transmission_bounces=4;c.transparent_max_bounces=8;vor=set(bpy.data.objects);e=__import__('landschaft_s').landschaft_s(s,schleife) if schleife else LS.landschaft(s,baeume);land=set(bpy.data.objects)-vor;w,k,T=bf1(stoffe(glut)) if wer=='bf1' else MO.modell(wer,glut);D=scheibe(76,k,T) if wer=='bf1' else None
     # zwei Sonnen aus derselben Richtung: eine für das Flugzeug, eine schwächere für die Landschaft
     flug=set(bpy.data.objects)-vor-land;c1=bpy.data.collections.new('nurFlug');c2=bpy.data.collections.new('nurLand')
     for o in flug:
@@ -26,17 +26,18 @@ def schleife(S,T):
     return f
 import numpy as np
 TA=10.      # Länge der Schleife in Sekunden
-def auftakt_(quer,fps=60,ueber=72,bahn=None,flug=126,mm=None,TA=TA,basis=0.,**k):
+def auftakt_(quer,fps=60,ueber=72,bahn=None,flug=126,mm=None,TA=TA,basis=0.,tempo=15.,land=None,**k):
     """Auftakt: der BF1 schwingt durch den Abendhimmel, die Kamera fliegt mit. Geschlossene Schleife, nur die Landschaft zieht weiter"""
+    if land:k['schleife']=__import__('landschaft_s').Schleife(flug,tempo*TA,**land)
     s,r,w,kk,T,D,K,e=abend(mm=mm or (25.5 if quer else 27.),hoch=20.25 if quer else 36.,**k);N=int(TA*fps)+ueber
     #          Zeit  rechts  hoch  Abstand  Richtung  Nase  Rollen  Kamera: Seite, Höhe
     if bahn:B=schleife(bahn,TA)
     elif quer:B=schleife([(0.,3.95,.90,14.0,137,4,37,1.2,-2.7),(1.9,3.5,1.00,13.2,133,7,41,.2,-2.4),(3.7,2.9,1.20,12.9,125,9,29,-1.2,-2.1),(5.4,2.85,1.30,13.8,121,4,16,-1.8,-2.1),(7.1,3.75,1.25,15.0,127,-1,19,-.9,-2.5),(8.6,4.35,1.00,15.0,135,0,29,.6,-2.8)],TA)
     else:B=schleife([(0.,.15,2.5,16.4,137,4,43,0.,-1.6),(1.9,0.,2.7,15.6,133,7,49,-.6,-1.4),(3.7,-.5,2.9,15.2,125,9,34,-1.6,-1.1),(5.4,-.6,2.8,16.2,121,4,20,-2.0,-1.1),(7.1,.1,2.4,17.8,127,-1,23,-1.2,-1.4),(8.6,.4,2.2,17.6,135,0,34,-.3,-1.7)],TA)
-    v=Vector(r(flug+basis,0))*15.
+    v=Vector(r(flug+basis,0))*tempo;FE=bpy.data.objects.get('Ferne')
     def setz(i):
         t=i/fps;X,Y,A,ri,na,ro,ks,kh=B(t);ri+=basis;ks+=basis;bl=r(ks+math.sin(t*2*math.pi/TA*3+1)*.10,kh+math.sin(t*2*math.pi/TA*4)*.08,1);re=bl.cross(Vector((0,0,1))).normalized();ob=re.cross(bl);c=v*(t-TA*.5);p=c+bl*A+re*X+ob*Y
-        w.location=p;lage(w,r(ri,na+math.sin(t*2*math.pi/TA*5)*.5),math.radians(ro+math.sin(t*2*math.pi/TA*4+.6)*1.4));d=.02;ro2=B(t+d)[5];rate=(ro2-ro)/d;ruder(T,max(-.32,min(.32,rate*.010))+math.sin(t*2*math.pi/TA*7)*.015,.05+max(-.12,min(.16,(B(t+d)[4]-na)/d*.012)));D.rotation_euler=(-t*2*math.pi*2,0,0);K(c,c+bl*10)
+        FE and setattr(FE,'location',(c.x,c.y,0));w.location=p;lage(w,r(ri,na+math.sin(t*2*math.pi/TA*5)*.5),math.radians(ro+math.sin(t*2*math.pi/TA*4+.6)*1.4));d=.02;ro2=B(t+d)[5];rate=(ro2-ro)/d;ruder(T,max(-.32,min(.32,rate*.010))+math.sin(t*2*math.pi/TA*7)*.015,.05+max(-.12,min(.16,(B(t+d)[4]-na)/d*.012)));D.rotation_euler=(-t*2*math.pi*2,0,0);K(c,c+bl*10)
     return s,setz,dict(n=N,schwelle=.03)
 @einstellung
 def auftakt_quer():return auftakt_(True)
@@ -52,10 +53,26 @@ WI=float(__import__('os').environ.get('WINKEL','112'));FOTO=dict(dreh_=WI,kraft=
 def buehne_bf1():
     """Bühne: der BF1 im Fotolicht, Sonne schräg hinter der Kamera. Schleife von 8 s, 16:10"""
     return auftakt_(True,flug=150,TA=8.,mm=40,basis=WI,bahn=[(0.,.0,.15,14.2,148,3,-14,0.,-15.),(1.6,-.2,.05,13.6,143,5,-24,1.6,-16.),(3.1,.1,-.05,13.8,150,3,-10,2.4,-16.4),(4.7,.3,.0,14.6,158,0,6,1.4,-15.4),(6.3,.2,.15,14.9,156,0,0,-.4,-14.6)],**FOTO)
+def BUEHNE_LAND():return dict(saat=int(__import__('os').environ.get('SAAT','16')),fluss=[(150.,46.,9.)])
+@einstellung
+def buehne_s():
+    """Bühne ohne sichtbaren Übergang: die Landschaft wiederholt sich nach genau einem Umlauf"""
+    return auftakt_(True,flug=150,TA=8.,mm=40,basis=WI,tempo=30.,land=BUEHNE_LAND(),bahn=[(0.,.0,.15,14.2,148,3,-14,0.,-15.),(1.6,-.2,.05,13.6,143,5,-24,1.6,-16.),(3.1,.1,-.05,13.8,150,3,-10,2.4,-16.4),(4.7,.3,.0,14.6,158,0,6,1.4,-15.4),(6.3,.2,.15,14.9,156,0,0,-.4,-14.6)],**FOTO)
+def saat_(n):return int(__import__('os').environ.get('SAAT',n))
+@einstellung
+def auftakt_s():
+    """Auftakt quer über der Landschaft, die sich wiederholt"""
+    return auftakt_(True,tempo=25.,land=dict(saat=saat_(31),fluss=[(175.,50.,9.)],kamm=(1500.,46.)))
+@einstellung
+def auftakt_sh():return auftakt_(False,tempo=25.,land=dict(saat=saat_(31),fluss=[(175.,50.,9.)],kamm=(1500.,46.)))
+@einstellung
+def schluss_s():
+    """Schlussbild über dem Fluss, der Sonne entgegen"""
+    return auftakt_(True,flug=40,TA=8.,mm=27,tempo=25.,land=dict(saat=saat_(11),fluss=[(215.,50.,9.)],kamm=(1500.,46.)),bahn=[(0.,2.2,-.15,11.2,26,3,20,-2.,-7.2),(1.6,2.6,.05,10.9,33,5,29,-1.4,-6.9),(3.1,2.8,.10,11.2,28,3,10,-1.0,-6.6),(4.7,2.4,-.10,11.9,15,1,-13,-1.6,-7.0),(6.2,1.9,-.25,11.9,14,2,-7,-2.3,-7.4)])
 FOTOS={'busch':(150,5,-16,25.,-14.,60),'f2':(146,6,-26,21.5,-13.,58),'c160':(148,4,-15,29.,-13.5,60),'vl3':(150,5,-17,25.,-13.,60),'bf1':(148,3,-16,15.5,-15.,58)}
 def foto_(wer,hk=36*10/16):
     """Standbild eines Modells in derselben Landschaft und im selben Licht wie die Bühne"""
-    ri,na,ro,A,kh,mm=FOTOS[wer];s,r,w,k,T,D,K,e=abend(mm=mm,hoch=hk,wer=wer,**FOTO);X={'busch':(0,-.35),'f2':(0,-.1),'c160':(0,-.3),'vl3':(0,-.1),'bf1':(0,0)}[wer]
+    ri,na,ro,A,kh,mm=FOTOS[wer];s,r,w,k,T,D,K,e=abend(mm=mm,hoch=hk,wer=wer,schleife=__import__('landschaft_s').Schleife(150,240.,**BUEHNE_LAND()),**FOTO);X={'busch':(0,-.35),'f2':(0,-.1),'c160':(0,-.3),'vl3':(0,-.1),'bf1':(0,0)}[wer]
     def setz(i):
         bl=r(WI,kh);re=bl.cross(Vector((0,0,1))).normalized();ob=re.cross(bl);w.location=bl*A+re*X[0]+ob*X[1];lage(w,r(WI+ri,na),math.radians(ro));MO.stellung(wer,T,.07,.07,.02,.4 if wer=='c160' else 0);K(Vector((0,0,0)),bl*10)
     return s,setz,{}
@@ -89,9 +106,26 @@ def fluegel_waechst(N=348):
     top=Q[hs[-1]][0]
     def P_(x,z,h=HKF):return Vector(WR(np.array([[x,z]]),h)[0])
     return s,setz,dict(n=N,schwelle=.06,format='exr',top=top,P=P_)
+def kopf_druck_(quer,N=252):
+    """Auftakt, zweite Szene: die Düse druckt den Flügel. Flügel rechts, links bleibt Platz für die Schrift; hochkant oben"""
+    def kam(K,u,t,p):
+        e=weich(u)
+        if quer:o=Vector((mix(-1.62,-1.28,e),mix(-2.06,-2.28,e),mix(2.24,2.02,e)));z=Vector((mix(-1.02,-.92,e),.10,mix(.60,.62,e)))
+        else:o=Vector((mix(-1.02,-.72,e),mix(-2.05,-2.12,e),mix(1.95,1.84,e)));z=Vector((mix(-.46,-.30,e),.02,mix(.26,.29,e)))
+        K(o,z,fokus=(p-o).length)
+    return duesenszene(kam,.90,.40,N,(50 if quer else 44),5.,hoch=20.25 if quer else 36.,fps=60,matt=.62,lage_=dict(tiefe=float(__import__('os').environ.get('TIEFE','.018')),schicht=float(__import__('os').environ.get('SCHICHT','.8'))))
 @einstellung
-def bau_breit(N=330):
-    """Die Teile des BF1 finden über der Schneidematte zusammen, dann hebt er ab. Querformat"""
+def kopf_druck_q():return kopf_druck_(True)
+@einstellung
+def kopf_druck_h():return kopf_druck_(False)
+@einstellung
+def kopf_bau_q():return bau_(254,1.3,Vector((-4.55,.15,0)),42,20.25,1.20)
+@einstellung
+def kopf_bau_h():return bau_(254,1.3,Vector((.05,-2.6,0)),42,36.)
+@einstellung
+def bau_breit(N=330):return bau_(N)
+def bau_(N=330,tempo=1.,schub=Vector((0,0,0)),mm=42,hoch=20.25,weit=1.):
+    """Die Teile des BF1 finden über der Schneidematte zusammen, dann hebt er ab"""
     s=leer();studio(s,.05,.25,'AgX - Medium High Contrast');s.render.film_transparent=False;s.world.node_tree.nodes['Background'].inputs[0].default_value=(.6,.7,1,1);s.cycles.max_bounces=5;s.cycles.diffuse_bounces=3
     M=dict(weiss=pla('w',(.86,.86,.84),.02,.38,None),gelb=pla('g',(.93,.52,.012),.02,.38,None),motor=stoff('motor',(.05,.05,.055),.3,.85),dunkel=stoff('dunkel',(.02,.02,.022),.32),servo=stoff('servo',(.015,.05,.2),.4));M['rumpf']=M['weiss'];M['innen']=M['weiss'];w,k,T=bf1(M);T['Prop'].rotation_mode='XYZ'
     m=matte();bpy.ops.mesh.primitive_plane_add(size=60,location=(0,0,-1.0));bpy.context.object.data.materials.append(m)
@@ -100,12 +134,12 @@ def bau_breit(N=330):
     Q={}
     for n,o in T.items():
         c=sum((Vector(q) for q in o.bound_box),Vector())/8;q=bpy.data.objects.new('H_'+n,None);s.collection.objects.link(q);q.parent=k;q.location=o.location+c;o.parent=q;o.location=o.location-q.location;Q[n]=(q,q.location.copy())
-    K=Kam(s,42,0,20.25)
+    K=Kam(s,mm,0,hoch)
     def setz(i):
-        t=i/60
+        t=i/60*tempo
         for n,(q,o0) in Q.items():(dx,dy,dz),dr,a=V[n];e=1-weich5((t/3.5-a*.62)/(1-.62*.54));q.location=o0+Vector((dx,dy,dz))*SK*e;q.rotation_euler=(0,0,math.radians(dr)*e)
         h=weich5((t-3.45)/2.0);w.location=(0,0,1.9*h);w.rotation_mode='XYZ';w.rotation_euler=(math.radians(-7*h),math.radians(5*h),math.radians(118-4.2*t));T['Prop'].rotation_euler=(.4+max(0,t-3.3)**2*12,0,0)
-        z=Vector((mix(.25,.0,weich(t/5.5)),mix(.42,.62,weich(t/5.5)),0));K(z+Vector((0,-8.4,mix(17.8,17.2,weich(t/5.5)))),z)
+        z=Vector((mix(.25,.0,weich(t/5.5)),mix(.42,.62,weich(t/5.5)),0))+schub;K(z+Vector((0,-8.4,mix(17.8,17.2,weich(t/5.5))))*weit,z)
     return s,setz,dict(n=N,format='exr',schwelle=.05)
 def platte_(nr,N=150):
     """Eine Druckplatte, auf der die Teile von unten nach oben wachsen. Quadrat, durchsichtiger Grund"""
