@@ -1,4 +1,4 @@
-"""Alle Filme der Startseite im echten Browser: welche Datei, wie groß, wie gleichmäßig.  seitenprobe.py browser breite hoehe dpr mobil [sekunden]"""
+"""Alle Filme der Startseite im echten Browser: welche Datei, wie groß, wie gleichmäßig.  seitenprobe.py browser breite hoehe dpr mobil [sekunden] [#film,#film-buehne,...]"""
 import sys,os,time,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from browser import *
 wer,b,h,d,m=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),sys.argv[5]=='1';sek=float(sys.argv[6]) if len(sys.argv)>6 else 6.
@@ -7,7 +7,7 @@ if wer=='chrome':os.path.exists=lambda p:False if 'msedge' in str(p) else ec(p)
 br=Browser(b,h,d,m);os.path.exists=ec;br.geh('index.html',.3)
 print(wer,b,h,d,'mobil' if m else '',br.js("navigator.userAgent").split(') ')[-1][:60])
 br.js("(()=>{const s=document.createElement('style');s.textContent='html{scroll-behavior:auto!important}';document.head.appendChild(s)})()")
-for w in ('#film','#film-buehne','#film-fluegel','#film-bauen','#film-spiel','#film-schluss'):
+for w in (sys.argv[7].split(',') if len(sys.argv)>7 else ('#film','#film-buehne','#film-fluegel','#film-bauen','#film-spiel','#film-schluss')):
     br.js("(()=>{const r=document.querySelector('%s').getBoundingClientRect();scrollTo(0,Math.max(0,r.top+scrollY-Math.max(0,(innerHeight-r.height)/2)))})()"%w)
     for _ in range(80):
         if br.js("!!document.querySelector('%s video.oben')"%w):break

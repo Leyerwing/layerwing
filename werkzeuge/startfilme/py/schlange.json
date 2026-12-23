@@ -90,23 +90,13 @@
 "f": "alpha"
 },
 {
-"n": "foto_bf1",
-"b": 2400,
-"h": 1500,
-"s": 320,
-"von": 0,
-"bis": 0,
-"aus": "foto_bf1",
-"f": "exr"
-},
-{
 "n": "foto_busch",
 "b": 2400,
 "h": 1500,
 "s": 320,
 "von": 0,
 "bis": 0,
-"aus": "foto_busch",
+"aus": "fs_busch",
 "f": "exr"
 },
 {
@@ -116,7 +106,7 @@
 "s": 320,
 "von": 0,
 "bis": 0,
-"aus": "foto_f2",
+"aus": "fs_f2",
 "f": "exr"
 },
 {
@@ -126,7 +116,7 @@
 "s": 320,
 "von": 0,
 "bis": 0,
-"aus": "foto_c160",
+"aus": "fs_c160",
 "f": "exr"
 },
 {
@@ -136,7 +126,7 @@
 "s": 320,
 "von": 0,
 "bis": 0,
-"aus": "foto_vl3",
+"aus": "fs_vl3",
 "f": "exr"
 },
 {
@@ -290,23 +280,23 @@
 "f": "alpha"
 },
 {
-"n": "schluss_breit",
+"n": "schluss_s",
 "b": 2560,
 "h": 1440,
 "s": 128,
 "von": 0,
-"bis": 551,
-"aus": "se",
+"bis": 479,
+"aus": "ss",
 "f": "exr"
 },
 {
-"n": "buehne_bf1",
+"n": "buehne_s",
 "b": 1920,
 "h": 1200,
 "s": 128,
 "von": 0,
-"bis": 551,
-"aus": "bu",
+"bis": 479,
+"aus": "bs",
 "f": "exr"
 },
 {
@@ -323,10 +313,10 @@
 "n": "kopf_druck_q",
 "b": 2560,
 "h": 1440,
-"s": 80,
+"s": 64,
 "von": 0,
 "bis": 251,
-"aus": "kdq",
+"aus": "kdql",
 "f": "exr"
 },
 {
@@ -346,7 +336,7 @@
 "s": 48,
 "von": 0,
 "bis": 251,
-"aus": "kdh",
+"aus": "kdhl",
 "f": "exr"
 },
 {
