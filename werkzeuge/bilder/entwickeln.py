@@ -1,4 +1,5 @@
-"""Fertige Bilder für die Seite: Kontrast, Farbe, Schein um helle Stellen, dann WebP in passenden Größen.
+"""Übrige Bilder der Seite: Auslage, Seitenansicht, Draufsichten und der Flügel auf der Platte. Kontrast, Farbe, dann WebP in passenden Größen.
+Filme, Fotos, Druckplatten und Datenblattbilder kommen aus werkzeuge/startfilme.
 Nimmt fertig/…, solange es das gibt, sonst die kleine Probe"""
 import cv2,numpy as np,os,sys
 from PIL import Image
@@ -22,18 +23,6 @@ def raus(a,ziel,q=82,w=None,alpha=None):
     if w and w!=im.width:im=im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
     im.save(ziel,quality=q,method=6,use_sharp_yuv=True,**({'alpha_quality':90} if alpha is not None else {}));return im.size,os.path.getsize(ziel)//1024
 def alles():
-    G={'bf1':dict(hub=.03,kon=.42,sat=1.16),'busch':dict(hub=.03,kon=.42,sat=1.14),'f2':dict(hub=.02,kon=.40,sat=1.16),'c160':dict(hub=.035,kon=.45,sat=1.12),'vl3':dict(hub=.03,kon=.42,sat=1.14)}
-    for m,g in G.items():
-        a,q=lade(f'fertig/{m}.png',f'f-probe2/{m}.png')
-        if a is None:continue
-        b=grad(a,**g)
-        if b.shape[1]<1800:b=cv2.resize(b,(1800,1125),interpolation=cv2.INTER_CUBIC)
-        print(m,q,raus(b,R+f'foto/{m}.webp',91),raus(b,R+f'foto/{m}-900.webp',88,900))
-    a,q=lade('fertig/0007.jpg','b-probe3/0031.jpg')
-    b=grad(a,hub=.0,kon=.34,sat=1.05,schein=.16,schwelle=225);b=cv2.resize(b,(2000,1125),interpolation=cv2.INTER_CUBIC) if b.shape[1]!=2000 else b;print('fluegel',q,raus(b,R+'foto/fluegel.webp',90),raus(b,R+'foto/fluegel-1100.webp',86,1100))
-    a,q=lade('fertig/ende.png','o-probe/ende.png');b=grad(a,hub=-.01,kon=.36,sat=1.14,schein=.35);b=cv2.resize(b,(2000,1100),interpolation=cv2.INTER_CUBIC) if b.shape[1]!=2000 else b;print('ende',q,raus(b,R+'foto/ende.webp',90),raus(b,R+'foto/ende-1100.webp',86,1100))
-    for i in range(1,6):
-        a,q=lade(f'fertig/platte-{i}.png',f'p-probe3/platte-{i}.png');print('platte',i,q,raus(a,R+f'platten/platte-{i}.webp',84))
     a,q=lade('fertig/fluegel-iso.png','o-probe/fluegel-iso.png');print('iso',q,raus(a,R+'platten/fluegel-iso.webp',84))
     for n,w in (('gedruckt',1780),('gekauft',1040)):
         a,q=lade(f'fertig/{n}.png',f'k-probe/{n}.png');print(n,q,raus(a,R+f'auslage/{n}.webp',84))

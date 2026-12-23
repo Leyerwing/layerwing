@@ -25,14 +25,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/images/film/auftakt.webp" media="(min-width:761px), (orientation:landscape)" fetchpriority="high">
-<link rel="preload" as="image" href="/images/film/auftakt-hoch.webp" media="(max-width:760px) and (orientation:portrait)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/images/film/auftakt-1600.avif 1600w, /images/film/auftakt-2560.avif 2560w" imagesizes="max(100vw, calc(178vh - 100px))" media="(min-aspect-ratio:1001/1000)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="/images/film/auftakt-hoch-1296.avif" media="(max-aspect-ratio:1/1)" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.layerwing.de/#org", "name": "LayerWing", "url": "https://www.layerwing.de/", "logo": "https://www.layerwing.de/icon-512.png", "email": "info@layerwing.de", "sameAs": ["https://www.instagram.com/layerwing/"], "founder": {"@type": "Person", "name": "Fabio Bertram"}}, {"@type": "WebSite", "@id": "https://www.layerwing.de/#web", "url": "https://www.layerwing.de/", "name": "LayerWing", "inLanguage": "de-DE", "publisher": {"@id": "https://www.layerwing.de/#org"}}, {"@type": "Product", "name": "BF1 – RC-Flugzeug zum 3D-Drucken", "sku": "LW-07", "category": "3D-Druckdateien für RC-Flugzeuge", "description": "Steckbarer Elektro-Hochdecker mit V-Leitwerk zum 3D-Drucken. 748 mm Spannweite, 730 g Abfluggewicht, 20 Teile auf 5 Platten, rund 23,5 Stunden Druckzeit. Druckdateien als 3MF für Bambu Studio und STL, mit Bauanleitung (28 Seiten).", "brand": {"@type": "Brand", "name": "LayerWing"}, "additionalProperty": [{"@type": "PropertyValue", "name": "Spannweite", "value": "748 mm"}, {"@type": "PropertyValue", "name": "Abfluggewicht", "value": "730 g"}, {"@type": "PropertyValue", "name": "Material", "value": "Bambu PLA Tough+"}, {"@type": "PropertyValue", "name": "Dateiformate", "value": "3MF, STL, PDF"}], "offers": {"@type": "Offer", "price": "14.90", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": "https://www.layerwing.de/", "seller": {"@id": "https://www.layerwing.de/#org"}}, "image": ["https://www.layerwing.de/images/foto/bf1.webp", "https://www.layerwing.de/og.jpg"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kann man ein RC-Flugzeug mit dem 3D-Drucker drucken?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Rumpf, Flügel, Leitwerk und Ruder des BF1 kommen komplett aus dem Drucker: 20 verschiedene Teile auf fünf Platten, rund 23,5 Stunden Druckzeit auf einem Bambu Lab P1S. Das fertige Flugzeug hat 748 mm Spannweite und wiegt flugfertig 730 g. Die Außenflügel werden mit gedruckten Holmverbindern fest verklebt, Flügel und Haube rasten ohne Werkzeug ein."}}, {"@type": "Question", "name": "Fliegt ein 3D-gedrucktes Flugzeug wirklich?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Der BF1 wird aus der Hand gestartet, der glatte Rumpf ist für die Bauchlandung ausgelegt. Wichtig ist der Schwerpunkt: 40 mm hinter der Nasenleiste. Schwerpunkt und Ruderausschläge stehen in der Bauanleitung."}}, {"@type": "Question", "name": "Bekomme ich ein gedrucktes Flugzeug?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Du kaufst ausschließlich die digitale Druckdatei. Gedruckt wird auf deinem eigenen Drucker."}}, {"@type": "Question", "name": "Welches Filament brauche ich?", "acceptedAnswer": {"@type": "Answer", "text": "Der BF1 wird komplett aus Bambu PLA Tough+ gedruckt, insgesamt rund 515 g. Flügel, Querruder und Leitwerk haben nur eine Wand und eine Gitterfüllung, das hält sie leicht und trotzdem steif. Der F2 braucht rund 875 g, das Buschflugzeug rund 1,76 kg, die C-160 rund 0,96 kg, die VL3 rund 510 g. Lagere das Filament trocken, feuchtes PLA macht die dünnen Wände rau."}}, {"@type": "Question", "name": "Was brauche ich außer dem Drucker?", "acceptedAnswer": {"@type": "Answer", "text": "Für den BF1: einen Motor A2212 mit 2450 KV, einen 40-A-Regler mit BEC, einen 3S-Akku mit 1300 mAh, vier 9-g-Micro-Servos, eine 6×4-Zoll-Luftschraube und einen 4-Kanal-Empfänger mit V-Leitwerk-Mischer im Sender. Dazu kommen Federstahldraht, Scharnierstifte und Kleber. Die vollständige Einkaufsliste steht im Datenblatt und in der Bauanleitung."}}, {"@type": "Question", "name": "Was kostet ein 3D-gedrucktes RC-Flugzeug?", "acceptedAnswer": {"@type": "Answer", "text": "Die Druckdatei für den BF1 kostet 14,90 €, der F2 kostet 24,90 € und das Buschflugzeug 29,90 €. Beim BF1 kommen rund 515 g PLA Tough+ und die Elektronik: Motor, Regler, Akku, vier Servos, Luftschraube und Empfänger. Die genaue Liste steht in der Bauanleitung."}}, {"@type": "Question", "name": "Wie lange dauert der Druck?", "acceptedAnswer": {"@type": "Answer", "text": "Der BF1 braucht auf einem Bambu Lab P1S fünf Druckplatten und rund 23,5 Stunden. Du kannst die Platten einzeln über mehrere Tage drucken."}}, {"@type": "Question", "name": "STL oder 3MF: welche Datei brauche ich?", "acceptedAnswer": {"@type": "Answer", "text": "Mit einem Bambu-Lab-Drucker öffnest du die 3MF-Datei in Bambu Studio. Sie enthält alle Platten mit Wänden, Füllung, Stützen, Brim und Lochkompensation pro Teil. Die STL-Dateien liegen ebenfalls bei, schon in Druckausrichtung. Damit druckst du auch mit Prusa-, Creality- oder anderen Druckern, stellst Temperatur und Flow dann aber selbst ein."}}, {"@type": "Question", "name": "Welche 3D-Drucker eignen sich?", "acceptedAnswer": {"@type": "Answer", "text": "Die Profile sind für Bambu Lab A1, P1, X1 und H2D mit 0,4-mm-Düse abgestimmt. Der BF1 braucht 256 × 256 mm Bauraum und 250 mm Höhe. Mit den STL-Dateien druckst du auch auf anderen Druckern."}}, {"@type": "Question", "name": "Funktioniert das auch mit Prusa oder Creality?", "acceptedAnswer": {"@type": "Answer", "text": "Die Geometrie lässt sich in jedem Slicer öffnen. Die Profile sind aber nur für Bambu-Lab-Drucker abgestimmt, auf anderen Druckern stellst du Temperatur und Flow selbst ein."}}, {"@type": "Question", "name": "Brauche ich ein AMS?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Alle Modelle werden komplett aus einem Filament gedruckt, du brauchst nur eine Spule im Drucker. Bei der C-160 legst du für die Ruderplatte eine gelbe Spule ein."}}, {"@type": "Question", "name": "Darf ich gedruckte Modelle verkaufen?", "acceptedAnswer": {"@type": "Answer", "text": "Die Standardlizenz gilt für den privaten Gebrauch. Weitergeben oder Weiterverkaufen der Dateien ist nicht erlaubt. Für den Verkauf gedruckter Modelle gibt es auf Anfrage eine gewerbliche Lizenz."}}]}]}</script>
 <style>
 [hidden]{display:none!important}
 /* LayerWing Startseite
-   Idee: vom Druckbett in den Abendhimmel. Oben fliegt der BF1 im Gegenlicht, darunter liegt er in Platten und Teilen auf dem Tisch:
-   Jede Station sieht aus wie beim Bauen. Die Bilder sind aus den echten Netzen der Konstruktion gerechnet.
+   Idee: vom Druckbett in den Abendhimmel. Oben fliegt der BF1 über das Land, darunter wächst er auf der Platte, setzt sich zusammen und fliegt am Ende davon.
+   Jede Station ist ein kurzer Film aus den echten Netzen der Konstruktion, in der Auflösung des Bildschirms.
    Hell ist, wo man auswählt und kauft. Dunkel ist die Werkstatt. Gelb ist nur, wo man etwas tun kann. */
 @font-face{font-family:"DM Sans";font-style:normal;font-display:swap;font-weight:100 1000;src:url(/fonts/dm-sans-latin-opsz-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"DM Sans";font-style:normal;font-display:swap;font-weight:100 1000;src:url(/fonts/dm-sans-latin-ext-opsz-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -80,7 +80,7 @@ p{margin:0;text-wrap:pretty}
 
 /* Kopf */
 .site-header{position:sticky;top:0;z-index:20;height:calc(var(--kopf) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);margin-bottom:calc(-1*var(--kopf) - env(safe-area-inset-top,0px));background:rgba(19,20,18,.97);color:var(--ink);transition:background-color .25s}
-html.at-top .site-header{background:transparent}
+html.at-top:not(.recht):not(.menue-offen) .site-header{background:transparent;color:#171814;--fokus:#171814}
 .site-header .wrap{display:flex;align-items:center;gap:8px 20px;height:var(--kopf)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:var(--t20);letter-spacing:-.025em}
 .logo svg{flex:none;width:32px;height:auto}
@@ -89,10 +89,14 @@ html.at-top .site-header{background:transparent}
 .nav a[aria-current="true"]{color:var(--ink)}
 .nav a[aria-current="true"]::after{content:"";position:absolute;left:13px;right:13px;bottom:3px;height:2px;background:var(--accent)}
 @media (hover:hover){.nav a:hover{color:var(--ink)}}
+@media (min-width:901px){html.at-top:not(.recht) .nav a{color:rgba(23,24,20,.86)}html.at-top:not(.recht) .nav a[aria-current="true"]{color:#171814}html.at-top:not(.recht) .nav a[aria-current="true"]::after{background:#171814}}
+@media (min-width:901px) and (hover:hover){html.at-top:not(.recht) .nav a:hover{color:#000}}
 .kopf-tat{display:flex;gap:8px}
 .kopf-tat .btn{min-height:40px;padding:8px 15px}
 .kopf-tat .btn:not(.btn-primary){border-color:rgba(243,242,236,.4)}
-html.at-top .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);color:var(--ink)}
+html.at-top:not(.recht):not(.menue-offen) .kopf-tat .btn{background:transparent;border-color:rgba(23,24,20,.5);color:#171814}
+@media (hover:hover){html.at-top:not(.recht):not(.menue-offen) .kopf-tat .btn:hover{background:rgba(23,24,20,.1);border-color:#171814}}
+html.recht .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);color:var(--ink)}
 .menue{display:none;flex:none;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;position:relative}
 .menue i{position:absolute;left:11px;right:11px;height:2px;background:currentColor;transition:transform .22s cubic-bezier(.2,.7,.2,1),top .22s cubic-bezier(.2,.7,.2,1)}
 .menue i:first-child{top:17px}.menue i:last-child{top:25px}
@@ -114,32 +118,48 @@ html.at-top .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);
 @media (max-width:368px){.kopf-tat .btn::before{display:none}}
 @media (max-width:340px){.site-header .logo svg{display:none}}
 
-/* 1 Auftakt */
-.auftakt{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(560px,calc(100svh - 56px),1000px);padding-top:var(--kopf);background:#20211d;overflow:hidden}
-.film{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
-@media (min-width:1500px){.film img,.film video{transform:scale(1.05);transform-origin:0 38%}}
-.film video{opacity:0;transition:opacity .35s}
-.film video.laeuft{opacity:1}
-.auftakt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(14,14,12,.74) 0,rgba(14,14,12,.5) 28%,rgba(14,14,12,0) 58%),linear-gradient(0deg,rgba(14,14,12,.62) 0,rgba(14,14,12,0) 42%),linear-gradient(180deg,rgba(14,14,12,.42) 0,rgba(14,14,12,0) 130px)}
-.auftakt-text{padding-block:48px 30px}
-.auftakt h1{font-size:clamp(3rem,6.9vw,7.1rem);line-height:.94;letter-spacing:-.034em;font-weight:680}
-.auftakt h1 span{display:block}
-.auftakt-text p{margin-top:clamp(18px,2vw,28px);font-size:clamp(1.0625rem,1.5vw,1.375rem);line-height:1.45;max-width:27.5em;color:rgba(243,242,236,.92)}
-.auftakt .knoepfe{margin-top:clamp(22px,2.4vw,34px)}
-.auftakt .btn:not(.btn-primary){border-color:rgba(243,242,236,.5)}
-.auftakt-fuss{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:22px;font-size:var(--t12);color:rgba(243,242,236,.74)}
-.auftakt-fuss p{max-width:52ch}
+/* Filme: unten ein Standbild, darüber der Film, beide in der Auflösung des Bildschirms */
+.film{position:absolute;inset:0;overflow:hidden}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--px,50%) var(--py,50%)}
+.film video{opacity:0;transition:opacity .13s linear;pointer-events:none}
+.film video.oben{opacity:1}
+.tafel .film video{transition:opacity .5s ease}
+/* Auf Bildschirmen mit genau dieser Breite fehlen dem Film nur die paar Punkte der Bildlaufleiste: dann den Rand abschneiden, statt jeden Bildpunkt neu zu verrechnen */
+@media (min-width:2400px) and (max-width:2560px) and (max-resolution:1.05dppx){.film.breit img,.film.breit video{inset:auto;left:calc(50% - 1280px);top:calc((100% - 1440px)*var(--fy,.5));width:2560px;height:1440px}}
+@media (min-width:1800px) and (max-width:1920px) and (max-resolution:1.05dppx){.film.breit img,.film.breit video{inset:auto;left:calc(50% - 960px);top:calc((100% - 1080px)*var(--fy,.5));width:1920px;height:1080px}}
 .halt{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 2px;border:0;background:none;color:rgba(243,242,236,.86);font-size:var(--t12);font-weight:500}
 .halt i{width:11px;height:12px;border-inline:4px solid currentColor}
 .halt[aria-pressed="true"] i{width:0;height:0;border-inline:0;border-left:11px solid currentColor;border-block:7px solid transparent}
+.halt.klein,.nochmal{position:absolute;z-index:3;right:clamp(10px,1.6vw,26px);bottom:clamp(10px,1.6vw,26px);display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;background:rgba(19,20,18,.72);color:#F3F2EC}
+.halt.klein[hidden]{display:none!important}
+.halt.klein[aria-pressed="true"] i{margin-left:3px}
+.nochmal{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.nochmal svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.film-an.steht~.nochmal{opacity:1;visibility:visible;transition:opacity .3s .5s}
+@media (hover:hover){.halt.klein:hover,.nochmal:hover{background:#131412}}
+
+/* 1 Auftakt */
+.auftakt{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(560px,calc(100svh - 56px),1180px);padding-top:var(--kopf);background:linear-gradient(180deg,#a9b1bb 0,#d9cdbe 26%,#b48f6c 38%,#4b4429 60%,#2b2a22 100%);overflow:hidden}
+.auftakt .film{z-index:-2;--px:58%;--py:24%;--fy:.24}
+.auftakt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(98% 88% at 0 100%,rgba(16,14,10,.82) 0,rgba(16,14,10,.58) 40%,rgba(16,14,10,0) 74%),linear-gradient(0deg,rgba(16,14,10,.5) 0,rgba(16,14,10,0) 30%)}
+.auftakt-text{padding-block:48px 30px}
+.auftakt h1{font-size:clamp(3rem,6.9vw,7.6rem);line-height:.94;letter-spacing:-.034em;font-weight:680}
+.auftakt h1 span{display:block}
+.auftakt-text p{margin-top:clamp(18px,2vw,28px);font-size:clamp(1.0625rem,1.5vw,1.375rem);line-height:1.45;max-width:27.5em;color:rgba(243,242,236,.94)}
+.auftakt .knoepfe{margin-top:clamp(22px,2.4vw,34px)}
+.auftakt .btn:not(.btn-primary){border-color:rgba(243,242,236,.5)}
+.auftakt-fuss{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:22px;font-size:var(--t12);color:rgba(243,242,236,.8)}
+.auftakt-fuss p{max-width:52ch}
 @media (prefers-reduced-motion:no-preference){.auftakt h1 span{animation:hoch .9s cubic-bezier(.2,.7,.2,1) both}.auftakt h1 span+span{animation-delay:.1s}.auftakt-text p,.auftakt .knoepfe{animation:ein .7s ease .34s both}}
 @keyframes hoch{from{opacity:0;transform:translateY(.34em)}to{opacity:1;transform:none}}
 @keyframes ein{from{opacity:0}to{opacity:1}}
-@media (max-width:760px) and (orientation:portrait){
+@media (max-aspect-ratio:1/1){
+  .auftakt{min-height:min(calc(100svh - 40px),1180px)}
+  .auftakt .film{--px:50%;--py:34%}
+  .auftakt::before{background:linear-gradient(0deg,rgba(16,14,10,.9) 0,rgba(16,14,10,.74) 34%,rgba(16,14,10,0) 60%)}
+}
+@media (max-width:760px) and (max-aspect-ratio:1/1){
   .auftakt{min-height:min(calc(100svh - 40px),820px)}
-  .film img,.film video{object-position:50% 62%}
-  .auftakt::before{background:linear-gradient(0deg,rgba(14,14,12,.88) 0,rgba(14,14,12,.72) 34%,rgba(14,14,12,0) 62%),linear-gradient(180deg,rgba(14,14,12,.4) 0,rgba(14,14,12,0) 110px)}
   .auftakt-text{padding-block:0 18px}
   .auftakt h1{font-size:clamp(2.3rem,12.1vw,4rem)}
   .auftakt-text p{font-size:var(--t16)}
@@ -148,10 +168,9 @@ html.at-top .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);
   .auftakt .lang{display:none}.auftakt .kurz{display:inline}
   .auftakt-fuss{padding-bottom:12px}
   .auftakt-fuss p{display:none}
-  .halt{position:absolute;right:16px;top:calc(var(--kopf) + 6px)}
-  .halt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .halt{width:44px;height:44px;justify-content:center;isolation:isolate}
-  .halt::before{content:"";position:absolute;inset:5px;z-index:-1;border-radius:50%;background:rgba(19,20,18,.42)}
+  .auftakt .halt{position:absolute;right:16px;top:calc(var(--kopf) + 6px);width:44px;height:44px;justify-content:center;isolation:isolate}
+  .auftakt .halt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .auftakt .halt::before{content:"";position:absolute;inset:5px;z-index:-1;border-radius:50%;background:rgba(19,20,18,.5)}
 }
 @media (max-width:340px){.auftakt .knoepfe .btn::before{display:none}}
 @media (max-height:520px) and (orientation:landscape){
@@ -169,9 +188,11 @@ html.at-top .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);
 .kopfzeile h2{max-width:12em}
 @media (max-width:900px){.kopfzeile{grid-template-columns:minmax(0,1fr)}}
 .halle{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,400px);column-gap:clamp(28px,3.6vw,56px);align-items:stretch;padding-right:max(20px,calc((100vw - 1400px)/2 + 40px))}
-.buehne{position:relative;min-height:clamp(460px,46vw,720px);background:#3b4128;overflow:hidden;border-radius:0 var(--r-m) var(--r-m) 0;isolation:isolate;color:#F3F2EC;--ink:#F3F2EC;--fokus:#F4C61F}
-.buehne img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
-.buehne img.an{opacity:1;visibility:visible;transition:opacity .45s ease}
+.buehne{position:relative;min-height:clamp(460px,46vw,860px);background:#3b4128;overflow:hidden;border-radius:0 var(--r-m) var(--r-m) 0;isolation:isolate;color:#F3F2EC;--ink:#F3F2EC;--fokus:#F4C61F}
+#fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+#fotos img.an{opacity:1;visibility:visible;transition:opacity .45s ease}
+#film-buehne{opacity:0;transition:opacity .45s ease}#film-buehne.film-an.gezeigt{opacity:1}
+.buehne .halt.klein{bottom:auto;top:clamp(10px,1.6vw,22px)}.buehne.raum .halt.klein,.buehne:not(.bf1) .halt.klein{display:none}
 #schau3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;touch-action:pan-y;cursor:grab;transition:opacity .45s ease,visibility 0s .45s}
 #schau3d.zieht{cursor:grabbing}
 .buehne.raum #schau3d{opacity:1;visibility:visible;transition:opacity .45s ease}
@@ -268,31 +289,64 @@ html.at-top .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);
 .seiten img:nth-child(3){left:25%;top:15%;transform:rotate(-1deg)}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.seiten:hover img:nth-child(1){transform:translateX(-5%) rotate(-10deg)}.seiten:hover img:nth-child(2){transform:translateX(5%) rotate(9deg)}}
 .seiten span{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:2;background:rgba(19,20,18,.95)}
+/* die Seiten fächern sich auf, während der Abschnitt hereinrollt */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .seiten img{animation:faecher linear both;animation-timeline:view();animation-range:entry 20% cover 46%}
+  .seiten img:nth-child(1){--w:34% 5%;--d:6deg}.seiten img:nth-child(2){--w:-34% 9%;--d:-6deg}.seiten img:nth-child(3){--w:0 3%;--d:0deg}
+  @keyframes faecher{from{translate:var(--w);rotate:var(--d)}to{translate:0 0;rotate:0deg}}}}
 @media (max-width:860px){.dateien{grid-template-columns:minmax(0,1fr)}.seiten{max-width:460px;margin-inline:auto;width:100%}}
-/* Druckwochenende: 28 Stunden auf einer Achse */
+/* Druckwochenende: 28 Stunden auf einer Achse. Die Uhr läuft einmal von selbst, danach zieht man sie */
 .zeit{margin-top:clamp(30px,4vw,56px)}
+.uhr-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.uhr-kopf output{font-size:clamp(1.7rem,3vw,2.6rem);font-weight:650;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.uhr-kopf .btn{min-width:11.4em}
+.uhr-kopf .btn::before{content:"";width:0;height:0;border-left:10px solid currentColor;border-block:6px solid transparent}
+.uhr-kopf .btn[aria-pressed="true"]::before{width:10px;height:11px;border-block:0;border-left:3.5px solid currentColor;border-right:3.5px solid currentColor}
 .zeit ol{list-style:none;margin:0;padding:0}
-.zeit li img{display:block;height:auto}
+.uhr-feld{position:relative}
+.zeit .pl{position:relative;display:block;aspect-ratio:1}
+.zeit .pl img,.zeit .pl video{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
+.zeit .pl video{opacity:0;mix-blend-mode:lighten}
+.zeit li.film-an .pl video{opacity:1}.zeit li.film-an .pl img{visibility:hidden}
+/* Deckkraft an Bild und Film, nicht am Rahmen: sonst wirkt 'lighten' nur innerhalb des Rahmens */
+.zeit li.wartet .pl img,.zeit li.wartet.film-an .pl video{opacity:.42}
+.bahn{position:absolute;left:0;right:0;top:0;height:10px;background:#33342c;overflow:hidden}
+.bahn i{display:block;height:100%;background:var(--accent);transform-origin:0 50%}
 .zeit b{display:block;font-weight:650;color:var(--ink);letter-spacing:-.01em}
 .zeit li span{display:block;font-size:var(--t12);line-height:1.4;color:var(--muted)}
 .zeit li .dauer{font-size:var(--t14);font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.uhr-r{display:block;width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:grab;touch-action:pan-y}
+.uhr-r:active{cursor:grabbing}
+.uhr-r::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--w,100%),#55564b var(--w,100%))}
+.uhr-r::-moz-range-track{height:3px;border-radius:2px;background:#55564b}
+.uhr-r::-moz-range-progress{height:3px;border-radius:2px;background:var(--accent)}
+.uhr-r::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50%;background:#F3F2EC;border:0;box-shadow:0 0 0 5px var(--bg)}
+.uhr-r::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#F3F2EC;border:0;box-shadow:0 0 0 5px var(--bg)}
+.uhr-r:focus-visible{outline-offset:-4px}
 @media (min-width:1000px){
-  .zeit ol{position:relative;height:clamp(470px,39vw,560px);--h:calc(100%/27.6)}
-  .zeit ol::before{content:"";position:absolute;left:calc(var(--h)*12);width:calc(var(--h)*12);top:8%;bottom:0;background:linear-gradient(90deg,rgba(45,54,92,0),rgba(45,54,92,.55) 28%,rgba(45,54,92,.55) 72%,rgba(45,54,92,0));-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
-  .zeit li{position:absolute;bottom:56px;left:calc(var(--h)*var(--a));width:calc(var(--h)*var(--d) - 4px);padding-top:12px;border-top:10px solid var(--accent)}
-  .zeit li>div{min-height:104px;padding-right:8px}
+  .zeit ol{position:relative;height:clamp(410px,33vw,560px);--h:calc(100%/27.6)}
+  .zeit ol::before{content:"";position:absolute;left:calc(var(--h)*12);width:calc(var(--h)*12);top:4%;bottom:0;background:linear-gradient(90deg,rgba(45,54,92,0),rgba(45,54,92,.55) 28%,rgba(45,54,92,.55) 72%,rgba(45,54,92,0));-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
+  .zeit li{position:absolute;bottom:14px;left:calc(var(--h)*var(--a));width:calc(var(--h)*var(--d) - 4px);padding-top:22px}
+  .zeit li>.txt{min-height:104px;padding-right:8px}
   .zeit li .uz{white-space:nowrap}
-  .zeit li img{position:absolute;left:50%;bottom:calc(100% + 4px);width:clamp(190px,16.6vw,250px);max-width:none;transform:translateX(-50%)}
-  .zeit li.uhr{position:absolute;left:0;right:0;bottom:0;width:auto;height:40px;padding:0;border:0;border-top:1px solid var(--line-2);font-size:var(--t12);color:var(--muted);font-variant-numeric:tabular-nums}
-  .zeit .uhr i{position:absolute;left:calc(var(--h)*var(--a));top:0;padding-top:10px;font-style:normal;white-space:nowrap;transform:translateX(-50%)}
-  .zeit .uhr i::before{content:"";position:absolute;left:50%;top:0;height:6px;border-left:1px solid var(--line-2)}
-  .zeit .uhr i:first-child{transform:none}.zeit .uhr i:first-child::before{left:0}
-  .zeit .uhr i:last-child{transform:translateX(-100%)}.zeit .uhr i:last-child::before{left:100%}
+  .zeit li .pl{position:absolute;left:50%;bottom:calc(100% + 2px);--pb:clamp(200px,18vw,300px);width:var(--pb);margin-left:calc(var(--pb)/-2)}
+  .zeiger{position:absolute;z-index:2;left:0;top:6%;bottom:0;width:0;border-left:1.5px solid rgba(243,242,236,.75);pointer-events:none;will-change:transform}
+  .uhr-achse{position:relative;height:74px}
+  .uhr-r{position:absolute;left:-13px;top:-21px;width:calc(100%*27.117/27.6 + 26px)}
+  .uhr-achse i{position:absolute;left:calc(100%/27.6*var(--a));top:12px;padding-top:9px;font-style:normal;font-size:var(--t12);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;transform:translateX(-50%)}
+  .uhr-achse i::before{content:"";position:absolute;left:50%;top:0;height:6px;border-left:1px solid var(--line-2)}
+  .uhr-achse i:first-of-type{transform:none}.uhr-achse i:first-of-type::before{left:0}
+  .uhr-achse i:last-of-type{transform:translateX(-100%)}.uhr-achse i:last-of-type::before{left:100%}
 }
 @media (max-width:999px){
-  .zeit li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 18px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-  .zeit li img{width:140px;max-width:none;margin:-14px 0 -8px -20px}
-  .zeit li.uhr{display:none}
+  .zeit{display:flex;flex-direction:column}
+  .uhr-achse{order:-1;margin:6px 0 2px}.uhr-kopf{order:-2}
+  .uhr-achse i,.zeiger{display:none}
+  .uhr-kopf{flex-wrap:nowrap;gap:12px}.uhr-kopf output{font-size:clamp(1.15rem,5.7vw,2rem);white-space:nowrap}
+  .uhr-kopf .btn{min-width:0;padding-inline:14px}
+  .zeit li{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 18px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .zeit li .pl{width:140px;margin:-14px 0 -8px -20px}
+  .bahn{top:auto;bottom:-1px;height:2px;background:none}
 }
 .zeit .uz{font-variant-numeric:tabular-nums}
 .zeit .dauer i{margin-left:10px;font-style:normal;font-weight:400;color:var(--muted)}
@@ -300,35 +354,45 @@ html.at-top .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);
 .summe b{color:var(--ink);font-weight:650;font-size:var(--t20);letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:block}
 .summe label{display:block}
 .summe input{width:72px;margin:0 3px;padding:3px 8px;border:1px solid var(--line-2);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
-/* Blick in den Flügel */
-.innen{position:relative;margin:clamp(64px,8vw,120px) 0 0;isolation:isolate}
+/* Film über die ganze Breite: gezeigt wird, was auf den Bildschirm passt, die Beschriftung sitzt auf dem vollen 16:9-Bild */
+.tafel{--hoehe:min(56.25vw,calc(100svh - var(--kopf)));position:relative;margin:0;isolation:isolate}
+.tafel-bild{position:relative;overflow:hidden;height:var(--hoehe);background:#171715}
+.b169{position:absolute;left:0;right:0;top:calc((var(--hoehe) - 56.25vw)/2);height:56.25vw}
+@supports (animation-timeline:view()){@media (min-width:1000px) and (prefers-reduced-motion:no-preference){
+  .auf{animation:auf linear both;animation-timeline:view();animation-range:entry 0% entry 96%}
+  @keyframes auf{from{transform:scale(.9)}to{transform:none}}}}
+.innen{margin:clamp(64px,8vw,120px) 0 0}
 .innen-kopf{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 64px;align-items:end;padding-bottom:clamp(20px,2.6vw,40px)}
 .innen h3{font-size:clamp(1.9rem,3.8vw,3.3rem);letter-spacing:-.026em;line-height:1.04;max-width:12em}
 .innen-kopf p{color:var(--muted);font-size:clamp(1rem,1.2vw,1.125rem);max-width:46ch}
-.innen-rahmen{position:relative}
-.innen-bild{position:relative;overflow:hidden;background:#1a1a19}
-.innen-bild>div{position:relative}
-.innen-bild img{display:block;width:100%;height:auto}
 .pin{display:none}
 .zeig{list-style:none;margin:0;padding:0;counter-reset:z}
 .zeig li{font-size:var(--t14);line-height:1.35;color:#F3F2EC;counter-increment:z}
 .zeig b{display:block;font-weight:650}
 @media (min-width:1000px){
-  .zeig li{position:absolute;left:var(--x);top:var(--y);width:max-content;max-width:min(25ch,15.4vw);padding:9px 13px;border-radius:8px;background:rgba(19,20,18,.92);transform:translate(-50%,-100%)}
-  .zeig li::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:calc(var(--l)*.5625vw);background:var(--accent)}
-  .zeig li::before{content:"";position:absolute;left:calc(50% - 4px);top:calc(100% + var(--l)*.5625vw - 4px);width:9px;height:9px;border-radius:50%;background:var(--accent)}
-  .zeig li.auf{transform:translate(-50%,0);max-width:min(29ch,24vw)}
-  .zeig li.auf::after{top:auto;bottom:100%}.zeig li.auf::before{top:auto;bottom:calc(100% + var(--l)*.5625vw - 4px)}
+  .zeig{position:absolute;z-index:2;left:0;right:0;bottom:0;height:var(--hoehe);overflow:hidden;pointer-events:none}
+  .zeig li{position:absolute;left:var(--x);top:calc(var(--y)*.5625vw + (var(--hoehe) - 56.25vw)/2);width:max-content;max-width:min(25ch,14.6vw);padding:9px 13px;border-radius:8px;background:rgba(19,20,18,.92);transform:translate(-50%,-100%);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--n)*.13s)}
+  .zeig li::after{content:"";position:absolute;left:calc(50% + var(--v,0)*1vw);top:100%;width:1.5px;height:calc(var(--l)*.5625vw);background:var(--accent)}
+  .zeig li::before{content:"";position:absolute;left:calc(50% + var(--v,0)*1vw - 4px);top:calc(100% + var(--l)*.5625vw - 4px);width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .zeig li.auf-{transform:translate(-50%,0);max-width:min(29ch,24vw)}
+  .zeig li.auf-::after{top:auto;bottom:100%}.zeig li.auf-::before{top:auto;bottom:calc(100% + var(--l)*.5625vw - 4px)}
+  .tafel.dreht .zeig li{opacity:0;transform:translate(-50%,calc(-100% + 10px));transition-duration:.12s;transition-delay:0s}
+  .tafel.dreht .zeig li.auf-{transform:translate(-50%,-10px)}
 }
 @media (max-width:999px){
+  .tafel{--hoehe:75vw}
+  .b169{top:0;height:100%;left:-9%;right:auto;width:133.34%}
   .innen-kopf{grid-template-columns:minmax(0,1fr)}
-  .innen-bild>div{width:128%;margin-left:-6%}
-  .pin{position:absolute;left:var(--x);top:var(--y);display:grid;place-items:center;width:24px;height:24px;margin:-12px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:var(--t12);font-weight:700;font-style:normal}
+  .pin{position:absolute;z-index:2;left:var(--x);top:var(--y);display:grid;place-items:center;width:24px;height:24px;margin:-12px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:var(--t12);font-weight:700;font-style:normal;transition:opacity .3s}
+  .tafel.dreht .pin{opacity:0}
   .zeig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 24px;padding:20px 20px 0}
   .zeig li{position:relative;padding-left:36px;color:var(--muted)}
   .zeig li::before{content:counter(z);position:absolute;left:0;top:1px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:var(--t12);font-weight:700}
   .zeig b{color:var(--ink)}
 }
+.bau{margin-top:clamp(28px,3.6vw,52px)}
+.bau+.wrap .auslage{margin-top:clamp(36px,4.4vw,72px)}
+@media (max-width:999px){.bau .b169{left:-17%}}
 /* Auslage: Weiß kommt aus dem Drucker */
 .auslage{display:grid;grid-template-columns:890fr 520fr;gap:clamp(18px,2.4vw,40px);margin-top:clamp(28px,3.6vw,52px)}
 .auslage figure{margin:0;min-width:0}
@@ -359,13 +423,14 @@ html.at-top .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);
 /* 4 Flugspiel */
 .spiel{margin-top:var(--s120);background:var(--bg)}
 .kino{position:relative;display:block;isolation:isolate;overflow:hidden;text-decoration:none;color:#F3F2EC;background:#0d0d0d}
-.kino video{display:block;width:100%;height:clamp(440px,56.25vw,calc(100svh - 40px));object-fit:cover}
-.kino::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(0deg,rgba(12,12,10,.86) 0,rgba(12,12,10,.42) 34%,rgba(12,12,10,0) 62%)}
-.kino-text{position:absolute;left:0;right:0;bottom:clamp(26px,4vw,60px);z-index:1}
-.kino-text h2{max-width:11em;font-size:clamp(2.2rem,5.4vw,5rem)}
-.kino-text p{margin-top:16px;max-width:52ch;font-size:clamp(1rem,1.25vw,1.1875rem);color:rgba(243,242,236,.9)}
-.kino-text .knoepfe{margin-top:24px;align-items:center;gap:12px 20px}
-.kino-text small{font-size:var(--t12);color:rgba(243,242,236,.8);max-width:36ch;line-height:1.4}
+.kino-bild{position:relative;height:clamp(440px,56.25vw,calc(100svh - var(--kopf)));overflow:hidden}
+.kino-bild::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(12,12,10,.92) 0,rgba(12,12,10,.62) 17%,rgba(12,12,10,.24) 30%,rgba(12,12,10,0) 44%)}
+.kino-text{position:absolute;left:0;right:0;bottom:clamp(24px,2.6vw,42px);z-index:2}
+.kino-text .wrap{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:end;gap:0 clamp(28px,4vw,64px)}
+.kino-text h2{max-width:10.3em;font-size:clamp(2.2rem,3.4vw,3.5rem)}
+.kino-text p{max-width:46ch;font-size:clamp(1rem,1.2vw,1.1875rem);line-height:1.5;color:rgba(243,242,236,.92)}
+.kino-text .knoepfe{margin:0;flex-direction:column;align-items:stretch;gap:12px}
+.kino-text small{font-size:var(--t12);color:rgba(243,242,236,.86);max-width:31ch;line-height:1.4}
 .plaetze{padding-block:clamp(36px,4.4vw,64px) var(--s120);display:grid;gap:clamp(28px,3.4vw,48px)}
 .plaetze>div{min-width:0}
 .plaetze h3{font-size:var(--t20);letter-spacing:-.02em;margin-bottom:14px}
@@ -376,12 +441,12 @@ html.at-top .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);
 .plaetze b{display:block;font-size:var(--t16);font-weight:650;letter-spacing:-.015em;color:#F3F2EC}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.plaetze a:hover img{transform:scale(1.045)}}
 @media (max-width:900px){
-  .kino video{height:min(112vw,66svh)}
   .plaetze ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(190px,46%);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .plaetze ul::-webkit-scrollbar{display:none}
   .plaetze li{scroll-snap-align:start}
 }
-@media (max-width:760px){.kino video{height:auto;aspect-ratio:16/10}.kino::after{display:none}.kino-text{position:static;padding-top:24px}.kino-text h2{font-size:clamp(2.1rem,9.4vw,3rem)}.kino .btn{width:100%}}
+@media (max-width:1100px){.kino{background:none}.kino-bild{height:auto;aspect-ratio:16/9}.kino-bild::after{display:none}.kino-text{position:static;padding-top:28px}.kino-text .wrap{grid-template-columns:minmax(0,1fr);gap:0}.kino-text h2{max-width:11em;font-size:clamp(2.1rem,5.6vw,3.4rem)}.kino-text p{margin-top:16px;max-width:56ch}.kino-text .knoepfe{margin-top:24px;flex-direction:row;align-items:center;gap:12px 20px}}
+@media (max-width:760px){.kino-text small{max-width:none}.kino-bild{aspect-ratio:16/10}.kino-text h2{font-size:clamp(2.1rem,9.4vw,3rem)}.kino .btn{width:100%}}
 
 /* 5 Drucker */
 .wahl-drucker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,88px);align-items:center}
@@ -421,16 +486,15 @@ html.at-top .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);
 @media (max-width:900px){.fragen{grid-template-columns:minmax(0,1fr)}.fragen-kopf{position:static}.faq p{padding-right:0}}
 
 /* 7 Abschluss */
-.ende{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(520px,56vw,860px);background:#20211d;overflow:hidden}
-.ende img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-@media (min-width:761px){.ende img{transform:scale(1.13);transform-origin:0 62%}}
-.ende::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(14,14,12,.8) 0,rgba(14,14,12,.3) 42%,rgba(14,14,12,0) 70%)}
+.ende{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:min(56.25vw,calc(100svh - var(--kopf)));background:#2b2a22;overflow:hidden}
+.ende .film{z-index:-2;--px:66%;--py:34%;--fy:.34}
+.ende::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(90% 90% at 0 100%,rgba(16,14,10,.84) 0,rgba(16,14,10,.55) 42%,rgba(16,14,10,0) 76%)}
 .ende .wrap{padding-block:48px clamp(40px,5vw,80px)}
 .ende h2{font-size:clamp(2.5rem,6vw,5.8rem)}
 .ende p{margin-top:14px;font-size:clamp(1.0625rem,1.4vw,1.25rem);color:rgba(243,242,236,.92);max-width:40em}
 .ende .knoepfe{margin-top:26px}
 .ende .btn:not(.btn-primary){border-color:rgba(243,242,236,.55)}
-@media (max-width:760px){.ende{display:block;min-height:0;background:var(--bg)}.ende img{position:static;aspect-ratio:1/1;height:auto}.ende::before{display:none}.ende .wrap{padding-block:26px 48px}.ende .knoepfe .btn{width:100%}}
+@media (max-width:760px){.ende{display:block;min-height:0;background:var(--bg)}.ende .film{position:relative;inset:auto;aspect-ratio:1/1;height:auto;--px:97%}.ende .halt.klein{bottom:auto;top:calc(100vw - 56px)}.ende::before{display:none}.ende .wrap{padding-block:26px 48px}.ende .knoepfe .btn{width:100%}}
 
 /* Fuß */
 .site-footer{background:#131412;padding-block:clamp(44px,5vw,72px) calc(28px + env(safe-area-inset-bottom,0px));font-size:var(--t14);color:var(--muted)}
@@ -476,10 +540,8 @@ html.at-top .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);
 .modal-sec h4:first-child{margin-top:0}
 .views{border-bottom:1px solid var(--line)}
 .g-main,.sheet{position:relative}
-.sheet{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#262626}
+.sheet{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#1B1C19}
 .sheet img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;cursor:zoom-in}
-.sheet.hell-blatt{background:#E9E8E3}
-.sheet.hell-blatt img{padding:16px}
 .sheet figcaption{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:10px 14px;background:var(--surface);border-top:1px solid var(--line);font-size:var(--t12);color:var(--muted)}
 .sheet figcaption .mono{color:var(--ink);font-weight:600}
 .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));column-gap:var(--s32);margin:0;border-top:1px solid var(--line)}
@@ -511,7 +573,7 @@ html.at-top .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);
 .close-x{position:sticky;float:right;top:12px;margin:12px 12px -56px 0;width:44px;height:44px;border-radius:50%;border:0;background:rgba(19,20,18,.92);color:#F3F2EC;font-size:28px;font-weight:400;line-height:1;display:grid;place-items:center;z-index:3}
 @media (hover:hover){.close-x:hover{background:var(--accent);color:var(--accent-ink)}}
 .modal-top{background:linear-gradient(90deg,#1A1B18 53.4%,transparent 53.4%)}
-.gallery{display:flex;flex-direction:column;align-self:start;min-width:0;background:#1A1B18}
+.gallery{display:flex;flex-direction:column;align-self:start;min-width:0;background:#1B1C19}
 .g-main{display:grid;place-items:center;aspect-ratio:1.12;color:#E6E6E6;overflow:hidden}
 .g-main img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 .g-main img.voll{object-fit:cover}
@@ -529,7 +591,7 @@ html.at-top .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);
 .fil-calc output{color:var(--ink);font-weight:650}
 .plate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .pcard{margin:0;border-radius:8px;overflow:hidden;background:var(--raised)}
-.pcard img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#262626}
+.pcard img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#262626}
 .pcard figcaption{display:flex;flex-direction:column;gap:2px;padding:9px 11px 11px;font-size:var(--t12);color:var(--muted);line-height:1.35}
 .pcard figcaption b{color:var(--ink);font-weight:650}
 .pcard .mono{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -615,10 +677,12 @@ html.lb-open{overflow:hidden}
 
 <main id="top">
   <section class="auftakt" aria-labelledby="hero-h">
-    <div class="film" id="film">
+    <div class="film breit" id="film">
       <picture>
-        <source media="(max-width:760px) and (orientation:portrait)" srcset="/images/film/auftakt-hoch.webp" width="720" height="1280">
-        <img src="/images/film/auftakt.webp" width="1600" height="900" alt="Der BF1 fliegt im Abendlicht. Die Sonne scheint durch die gedruckten Flügel, das Gitter im Inneren ist zu sehen." fetchpriority="high">
+        <source media="(max-aspect-ratio:1/1)" type="image/avif" srcset="/images/film/auftakt-hoch-1296.avif" width="1296" height="2304">
+        <source media="(max-aspect-ratio:1/1)" srcset="/images/film/auftakt-hoch-1080.webp" width="1080" height="1920">
+        <source type="image/avif" srcset="/images/film/auftakt-1600.avif 1600w, /images/film/auftakt-2560.avif 2560w" sizes="max(100vw, calc(178vh - 100px))">
+        <img src="/images/film/auftakt-1920.webp" width="2560" height="1440" alt="Der BF1 fliegt in Schräglage über Seen, Felder und Wälder im Abendlicht. Die Sonne scheint durch die gedruckten Flügel, das Gitter im Inneren ist zu sehen." fetchpriority="high">
       </picture>
     </div>
     <div class="wrap auftakt-text">
@@ -631,7 +695,7 @@ html.lb-open{overflow:hidden}
     </div>
     <div class="wrap auftakt-fuss">
       <p>Der BF1 gegen die Sonne: Die Flügelhaut ist eine einzige Druckbahn dick, deshalb sieht man innen das Gitter.</p>
-      <button class="halt" type="button" id="film-halt" aria-pressed="false" hidden><i aria-hidden="true"></i><span>Film anhalten</span></button>
+      <button class="halt" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i><span>Film anhalten</span></button>
     </div>
   </section>
 
@@ -648,13 +712,15 @@ html.lb-open{overflow:hidden}
       <div class="buehne" id="buehne">
         <div class="b-laedt" aria-hidden="true"></div>
         <div id="fotos"></div>
+        <div class="film" id="film-buehne" aria-hidden="true"></div>
+        <button class="halt klein" type="button" aria-label="Film anhalten" hidden><i aria-hidden="true"></i></button>
         <canvas id="schau3d" role="img" aria-label="3D-Ansicht des Modells. Ziehen dreht es."></canvas>
         <p class="b-teil" id="teil" aria-hidden="true"></p>
         <button class="btn b-start" type="button" id="b-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>In 3D drehen und zerlegen</span></button>
         <div class="b-leiste" id="b-leiste">
           <label>Zerlegen <input type="range" id="zerlegen" min="0" max="100" value="0" aria-label="Modell in seine Druckteile zerlegen"></label>
           <div class="farben"><div class="wahl" role="group" aria-label="Welches Teil einfärben"><button type="button" data-was="0" aria-pressed="true">Zelle</button><button type="button" data-was="1" aria-pressed="false">Ruder</button></div><div class="punkte" id="punkte" role="group" aria-label="Filamentfarbe"></div></div>
-          <button class="b-foto" type="button" id="b-foto">Zurück zum Foto</button>
+          <button class="b-foto" type="button" id="b-foto">3D schließen</button>
         </div>
       </div>
       <div id="blaetter"></div>
@@ -686,8 +752,10 @@ html.lb-open{overflow:hidden}
 
     <div class="wrap station" id="drucken">
       <div class="st-kopf"><span class="nr" aria-hidden="true">2</span><div><h3>Ein Wochenende drucken</h3><p>So geht es zum Beispiel auf: Samstag um 8 startet die erste Platte, die langen Flügel laufen über Nacht, und Sonntag um 11 liegen alle Teile auf dem Tisch.</p></div></div>
-      <div class="zeit">
-        <ol id="platten"></ol>
+      <div class="zeit" id="uhr">
+        <div class="uhr-kopf"><output id="uhr-t" for="uhr-r">Sonntag, 11:07 Uhr</output><button class="btn" type="button" id="uhr-los" aria-pressed="false"><span>Uhr laufen lassen</span></button></div>
+        <div class="uhr-feld"><ol id="platten"></ol><i class="zeiger" id="zeiger" aria-hidden="true"></i></div>
+        <div class="uhr-achse" id="uhr-achse"><input class="uhr-r" type="range" id="uhr-r" min="0" max="27.12" step="0.01" value="27.12" aria-label="Uhrzeit am Druckwochenende"></div>
         <div class="summe">
           <div><b id="s-zeit"></b>reine Druckzeit auf einem P1S</div>
           <div><b id="s-gramm"></b>Bambu PLA Tough+, eine Spule reicht</div>
@@ -696,22 +764,31 @@ html.lb-open{overflow:hidden}
       </div>
     </div>
 
-    <figure class="innen" aria-labelledby="innen-h">
-      <div class="wrap innen-kopf"><h3 id="innen-h">Deshalb wiegt er flugfertig nur 730 g</h3><p>Der Außenflügel auf halber Höhe, während er gedruckt wird. Er steht auf der Wurzel und besteht fast nur aus Luft: eine Wand, zwei Prozent Füllung.</p></div>
-      <div class="innen-rahmen"><div class="innen-bild"><div>
-        <img src="/images/foto/fluegel.webp" srcset="/images/foto/fluegel-1100.webp 1100w, /images/foto/fluegel.webp 2000w" sizes="(max-width:999px) 128vw, 100vw" width="2000" height="1125" alt="Der Außenflügel des BF1 beim Druck, von oben hineingesehen: dünne Außenwand, schräge Gitterstege, Kabelkanal und die Tasche für den Holmverbinder. Rechts fährt die Düse die Außenwand ab." loading="lazy" decoding="async">
-        <i class="pin" style="--x:16.5%;--y:40%" aria-hidden="true">1</i><i class="pin" style="--x:33.5%;--y:43.5%" aria-hidden="true">2</i><i class="pin" style="--x:63.5%;--y:42%" aria-hidden="true">3</i><i class="pin" style="--x:46%;--y:51%" aria-hidden="true">4</i>
+    <figure class="tafel innen" aria-labelledby="innen-h">
+      <div class="wrap innen-kopf"><h3 id="innen-h">Deshalb wiegt er flugfertig nur 730 g</h3><p>Der Außenflügel im Druck, gut 80 mm hoch. Er steht auf der Wurzel und besteht fast nur aus Luft: eine Wand, zwei Prozent Füllung.</p></div>
+      <div class="tafel-bild auf"><div class="b169">
+        <div class="film breit steht" id="film-fluegel"><img src="/images/film/fluegel-2560.webp" srcset="/images/film/fluegel-1280.webp 1280w, /images/film/fluegel-2560.webp 2560w" sizes="(max-width:999px) 134vw, 100vw" width="2560" height="1440" alt="Der Außenflügel des BF1 auf der Druckplatte, von oben hineingesehen: dünne Außenwand, schräge Gitterstege, Kabelkanal und die Tasche für den Holmverbinder. Rechts steht die Düse an der Hinterkante." loading="lazy" decoding="async"></div>
+        <button class="nochmal" type="button" aria-label="Noch einmal abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.4-5.3M5 4v4.6h4.6"/></svg></button>
+        <i class="pin" style="--x:27.7%;--y:44%" aria-hidden="true">1</i><i class="pin" style="--x:37%;--y:44%" aria-hidden="true">2</i><i class="pin" style="--x:56.5%;--y:41%" aria-hidden="true">3</i><i class="pin" style="--x:47%;--y:63%" aria-hidden="true">4</i>
       </div></div>
       <ul class="zeig">
-        <li style="--x:16.5%;--y:23%;--l:17"><b>Kabelkanal</b>Der Stecker vom Servo passt hindurch.</li>
-        <li style="--x:33.5%;--y:23%;--l:20.5"><b>Tasche für den Holm</b>Hier klebst du den Holmverbinder ein.</li>
-        <li style="--x:63.5%;--y:23%;--l:19"><b>Gitter</b>Schräge Stege machen den Flügel verdrehsteif.</li>
-        <li class="auf" style="--x:46%;--y:66%;--l:15"><b>Außenwand</b>Eine einzige Bahn aus der <span class="nw">0,4-mm-Düse</span>.</li>
-      </ul></div>
+        <li style="--x:22.6%;--y:32;--l:11.4;--v:5;--n:0"><b>Kabelkanal</b>Der Stecker vom Servo passt hindurch.</li>
+        <li style="--x:39.4%;--y:32;--l:11.6;--v:-2.4;--n:1"><b>Tasche für den Holm</b>Hier klebst du den Holmverbinder ein.</li>
+        <li style="--x:56.2%;--y:32;--l:8.4;--v:.3;--n:2"><b>Gitter</b>Schräge Stege machen den Flügel verdrehsteif.</li>
+        <li class="auf-" style="--x:47%;--y:73;--l:10;--n:3"><b>Außenwand</b>Eine einzige Bahn aus der <span class="nw">0,4-mm-Düse</span>.</li>
+      </ul>
     </figure>
 
     <div class="wrap station" id="bauen">
       <div class="st-kopf"><span class="nr" aria-hidden="true">3</span><div><h3>Zusammenbauen</h3><p>Alles Weiße kommt aus deinem Drucker. Antrieb, Akku und Kleinteile kaufst du dazu, es sind gängige Standardteile. Flügel und Haube rasten ohne Werkzeug ein.</p></div></div>
+    </div>
+    <figure class="tafel bau">
+      <div class="tafel-bild auf"><div class="b169">
+        <div class="film breit steht" id="film-bauen"><img src="/images/film/bauen-2560.webp" srcset="/images/film/bauen-1280.webp 1280w, /images/film/bauen-2560.webp 2560w" sizes="(max-width:999px) 134vw, 100vw" width="2560" height="1440" alt="Der fertige BF1 von oben über einer Schneidematte: weiße Flügel und weißer Rumpf, gelbe Querruder und Ruder am V-Leitwerk." loading="lazy" decoding="async"></div>
+        <button class="nochmal" type="button" aria-label="Noch einmal abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.4-5.3M5 4v4.6h4.6"/></svg></button>
+      </div></div>
+    </figure>
+    <div class="wrap">
       <div class="auslage">
         <figure>
           <figcaption><b>Aus dem Drucker</b><span>20 verschiedene Teile, 515 g</span></figcaption>
@@ -749,9 +826,8 @@ html.lb-open{overflow:hidden}
 
   <section class="spiel" id="fliegen" aria-labelledby="fly-h">
     <div class="kino">
-      <video id="fly-vid" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback poster="/images/fliegen/flugspiel-film.webp" width="960" height="540" aria-label="Szenen aus dem Flugspiel: der BF1 im Abendlicht am Vereinsheim, die F2 startet vom Flugzeugträger, Tiefflug über Raps und zwischen Felsen im Meer, das Buschflugzeug landet an einer Almhütte, die CL-215T löscht einen Waldbrand, die C-160 setzt Fahrzeuge am Fallschirm ab, die F2 trifft eine Zielscheibe">
-        <source src="/images/fliegen/flugspiel-film.mp4" type="video/mp4">
-      </video>
+      <div class="kino-bild auf"><div class="film breit" id="film-spiel" role="img" aria-label="Szenen aus dem Flugspiel: der BF1 im Abendlicht am Vereinsheim, Tiefflug zwischen Felsen im Meer, die CL-215T löscht einen Waldbrand, die F2 startet vom Flugzeugträger, die C-160 setzt Fahrzeuge am Fallschirm ab, der BF1 über dem Raps"><img src="/images/film/spiel-1920.webp" srcset="/images/film/spiel-960.webp 960w, /images/film/spiel-1920.webp 1920w, /images/film/spiel-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async"></div>
+      <button class="halt klein" type="button" aria-label="Film anhalten" hidden><i aria-hidden="true"></i></button></div>
       <div class="kino-text"><div class="wrap">
         <h2 id="fly-h">Flieg die Modelle, bevor du sie druckst</h2>
         <p>Im Flugspiel fliegt jedes Modell so, wie es gebaut ist: der BF1 gutmütig, die F2 schnell, die C-160 mit Heckklappe. Zehn Plätze, fünf davon mit Auftrag.</p>
@@ -760,18 +836,18 @@ html.lb-open{overflow:hidden}
     </div>
     <div class="wrap plaetze">
       <div><h3 id="fly-e">Mit Auftrag</h3><ul aria-labelledby="fly-e">
-        <li><a href="/fliegen.html?platz=waldbrand&amp;los=1"><img src="/images/plaetze/waldbrand.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Waldbrand</b>Wasser schöpfen und löschen</span></a></li>
-        <li><a href="/fliegen.html?platz=fracht&amp;los=1"><img src="/images/plaetze/fracht.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Bergfracht</b>Auf drei Almen landen</span></a></li>
-        <li><a href="/fliegen.html?platz=abwurf&amp;los=1"><img src="/images/plaetze/abwurf.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Abwurf</b>Fahrzeuge am Fallschirm absetzen</span></a></li>
-        <li><a href="/fliegen.html?platz=landung&amp;los=1"><img src="/images/plaetze/landung.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Punktlandung</b>Auf der gelben Marke aufsetzen</span></a></li>
-        <li><a href="/fliegen.html?platz=ziele&amp;los=1"><img src="/images/plaetze/ziele.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Zielschießen</b>Acht Ziele am Träger treffen</span></a></li>
+        <li><a href="/fliegen.html?platz=waldbrand&amp;los=1"><img src="/images/plaetze/waldbrand.webp" srcset="/images/plaetze/waldbrand.webp 480w, /images/plaetze/waldbrand-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Waldbrand</b>Wasser schöpfen und löschen</span></a></li>
+        <li><a href="/fliegen.html?platz=fracht&amp;los=1"><img src="/images/plaetze/fracht.webp" srcset="/images/plaetze/fracht.webp 480w, /images/plaetze/fracht-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Bergfracht</b>Auf drei Almen landen</span></a></li>
+        <li><a href="/fliegen.html?platz=abwurf&amp;los=1"><img src="/images/plaetze/abwurf.webp" srcset="/images/plaetze/abwurf.webp 480w, /images/plaetze/abwurf-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Abwurf</b>Fahrzeuge am Fallschirm absetzen</span></a></li>
+        <li><a href="/fliegen.html?platz=landung&amp;los=1"><img src="/images/plaetze/landung.webp" srcset="/images/plaetze/landung.webp 480w, /images/plaetze/landung-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Punktlandung</b>Auf der gelben Marke aufsetzen</span></a></li>
+        <li><a href="/fliegen.html?platz=ziele&amp;los=1"><img src="/images/plaetze/ziele.webp" srcset="/images/plaetze/ziele.webp 480w, /images/plaetze/ziele-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Zielschießen</b>Acht Ziele am Träger treffen</span></a></li>
       </ul></div>
       <div><h3 id="fly-p">Einfach fliegen</h3><ul aria-labelledby="fly-p">
-        <li><a href="/fliegen.html?platz=felder&amp;los=1"><img src="/images/plaetze/felder.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Felder</b>Raps, Wiesen und Hecken</span></a></li>
-        <li><a href="/fliegen.html?platz=alpen&amp;los=1"><img src="/images/plaetze/alpen.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Alpental</b>Tal mit See, Wald und Fels</span></a></li>
-        <li><a href="/fliegen.html?platz=kueste&amp;los=1"><img src="/images/plaetze/kueste.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Küste</b>Strand, Inseln, Leuchtturm</span></a></li>
-        <li><a href="/fliegen.html?platz=wueste&amp;los=1"><img src="/images/plaetze/wueste.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Wüste</b>Tafelberge, Sand und Kakteen</span></a></li>
-        <li><a href="/fliegen.html?platz=traeger&amp;los=1"><img src="/images/plaetze/traeger.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Flugzeugträger</b>Start und Landung auf dem Deck</span></a></li>
+        <li><a href="/fliegen.html?platz=felder&amp;los=1"><img src="/images/plaetze/felder.webp" srcset="/images/plaetze/felder.webp 480w, /images/plaetze/felder-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Felder</b>Raps, Wiesen und Hecken</span></a></li>
+        <li><a href="/fliegen.html?platz=alpen&amp;los=1"><img src="/images/plaetze/alpen.webp" srcset="/images/plaetze/alpen.webp 480w, /images/plaetze/alpen-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Alpental</b>Tal mit See, Wald und Fels</span></a></li>
+        <li><a href="/fliegen.html?platz=kueste&amp;los=1"><img src="/images/plaetze/kueste.webp" srcset="/images/plaetze/kueste.webp 480w, /images/plaetze/kueste-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Küste</b>Strand, Inseln, Leuchtturm</span></a></li>
+        <li><a href="/fliegen.html?platz=wueste&amp;los=1"><img src="/images/plaetze/wueste.webp" srcset="/images/plaetze/wueste.webp 480w, /images/plaetze/wueste-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Wüste</b>Tafelberge, Sand und Kakteen</span></a></li>
+        <li><a href="/fliegen.html?platz=traeger&amp;los=1"><img src="/images/plaetze/traeger.webp" srcset="/images/plaetze/traeger.webp 480w, /images/plaetze/traeger-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Flugzeugträger</b>Start und Landung auf dem Deck</span></a></li>
       </ul></div>
     </div>
   </section>
@@ -820,7 +896,8 @@ html.lb-open{overflow:hidden}
   </section>
 
   <section class="ende" aria-labelledby="ende-h">
-    <img src="/images/foto/ende.webp" srcset="/images/foto/ende-1100.webp 1100w, /images/foto/ende.webp 2000w" sizes="100vw" width="2000" height="1100" alt="Der BF1 fliegt in den Sonnenuntergang" loading="lazy" decoding="async">
+    <div class="film breit" id="film-schluss"><img src="/images/film/schluss-1920.webp" srcset="/images/film/schluss-1280.webp 1280w, /images/film/schluss-1920.webp 1920w, /images/film/schluss-2560.webp 2560w" sizes="(max-width:760px) 178vw, 100vw" width="2560" height="1440" alt="Der BF1 fliegt über dem Seenland der Abendsonne entgegen" loading="lazy" decoding="async"></div>
+    <button class="halt klein" type="button" aria-label="Film anhalten" hidden><i aria-hidden="true"></i></button>
     <div class="wrap">
       <h2 id="ende-h">Fang mit dem BF1 an</h2>
       <p>Datei laden, erste Platte starten. Oder flieg ihn vorher eine Runde im Browser.</p>
@@ -1096,7 +1173,7 @@ const PRODUCTS=[
    motor:'SunnySky X3525 · 880 KV',esc:'60 A',akku:'4S 2200 mAh',servos:'4 × Servo 9 g mit Metallgetriebe',prop:'APC 12 × 6"',cg:'55 mm hinter Nasenleiste (50–58 mm), Akku ganz vorne, ggf. 30–40 g Blei in die Nase',profile:'NACA 4412, Tiefe 196 mm',
    desc:'Kantiger Hochdecker im Stil der Buschflieger, komplett aus PLA Tough+ gedruckt und in Fusion 360 konstruiert. Der kräftige 4S-Antrieb sitzt außen auf der Nasenplatte, Akku und Elektronik erreichst du über zwei Klappen mit Rastzunge und Magneten. Das gefederte Fahrwerk mit Profilreifen, die Klickachsen und die Flügelstreben sind gedruckt und werden ohne Werkzeug angeklipst. Der Flügel mit 1,25 m Spannweite besteht aus fünf Teilen: einem besonders stabilen Mittelteil mit acht vollen Rippen, dicken Holmhülsen und einem Ø-8-Kohlestab als Verstärkung im Hauptholm, dazu je zwei Außenteile, die über gedruckte Steckhülsen fluchtend ineinandergreifen, bevor du sie verklebst. Die Querruderkabel laufen samt Verlängerungsstecker durch einen rundum geschlossenen Kanal von 18 × 9 mm bis ins Mittelteil und kommen dort unten direkt im Rumpf heraus. Das Leitwerk kommt ohne Kleber aus: Höhen- und Seitenruder werden direkt mit angedruckt, die Seitenflosse rastet mit zwei Federzungen ein und hält dabei beide Höhenleitwerkshälften fest.',
    files:['.3mf für Bambu Studio, 11 Platten','45 Teile als .stl','Bauanleitung .pdf, 22 Seiten'],plateList:BUSCHPLATES,manual:'downloads/Buschflugzeug-Bauanleitung.pdf',
-   views:[{src:'images/buschflugzeug/buschflugzeug-gesamtansicht.webp',alt:'Buschflugzeug zusammengebaut, Rendering aus Fusion 360'},{src:'images/buschflugzeug/buschflugzeug-explosionszeichnung.webp',alt:'Explosionszeichnung: alle Druckteile des Buschflugzeugs'}],
+   views:[{src:'images/buschflugzeug/buschflugzeug-gesamtansicht.webp',alt:'Buschflugzeug zusammengebaut'},{src:'images/buschflugzeug/buschflugzeug-explosionszeichnung.webp',alt:'Explosionszeichnung: alle Druckteile des Buschflugzeugs'}],
    note:'Alle Teile in Bambu PLA Tough+ mit 0,20 mm. Die Flugzelle hat nur eine Wand und keine Füllung, die Innenstruktur (Gitterrippen im 45°-Winkel, Holmhülsen, Kabelkanal) ist bereits in die Teile konstruiert. Die fünf Flügelteile werden mit vier gedruckten Steckhülsen verbunden, die gut 5 mm tief in beide Teile greifen und sie fluchtend ausrichten, bevor du sie verklebst. Die Hülsen lassen Holme und Kabelkanal durch, und am Grund jeder Aussparung sitzt eine volle Rippe. Kein Teil ist höher als 250 mm, die Flügelteile drucken stehend auf der vollen Höhe von A1, P1S und X1. Fahrwerksbügel, Streben und Laschen drucken mit 4 Wänden und 40 % Gyroid. Druckzeit und Druckgewicht stammen aus dem Bambu-Studio-Projekt, Abfluggewicht und Schwerpunkt sind aus der Konstruktion berechnet, der Prototyp ist noch nicht gewogen. Die drei Leitwerksteile drucken flach liegend mit angedrucktem Ruder: Der Scharnierstift sitzt fest am Ruder und läuft mit 0,35 mm Spiel in den Augen des Leitwerks. Nach dem Druck das Ruder einmal vorsichtig ganz durchbewegen. Ein Kohlestab Ø 2 mm durch beide Höhenleitwerkshälften versteift das Leitwerk. Die Querruder-Servoschächte laufen zur Flügelspitze hin in einer 45°-Spitze aus und drucken so ohne Stützen sauber.',
    presets:['bu_zelle','bu_nase','bu_klappe','bu_heck','bu_funk','bu_rad','bu_klein']},
   {id:'f2',no:'LW-09',name:'F2',cat:'Jet',kind:'Propeller-Jet mit Pfeilflügel',price:24.90,color:'#E4E7EA',shape:'f2',
@@ -1104,7 +1181,7 @@ const PRODUCTS=[
    motor:'SunnySky X2216 V3 · 950 KV, hinten auf dem steckbaren Motorhalter (Druckpropeller)',esc:'60 A mit BEC',akku:'4S 2200 mAh',servos:'3 × Servo 9 g mit Metallgetriebe (kein Seitenruder)',prop:'Klappluftschraube 8 × 6" mit Spinner 30 mm',cg:'610 mm hinter der Nasenspitze, an der Naht Rumpf 3 | Rumpf 4 (± 5 mm)',profile:'NACA 2409 bis 2410, Wurzeltiefe 390 mm, 40° Pfeilung',
    desc:'Propeller-Jet mit Pfeilflügel, komplett aus PLA Tough+ gedruckt und in Fusion 360 konstruiert. Trapezflügel mit 40° Nasenpfeilung und Wurzelvorflügeln, Kinn-Lufteinlauf, große Haube mit Blasenglas, schlankes Seitenleitwerk, das mit dem Heck aus einem Stück gedruckt wird, und Startschienen mit Lenkflugkörper-Attrappe an den Flügelspitzen. Der Motor wird auf dem Tisch an einen eigenen Motorhalter geschraubt, der steckt mit einem Zapfen im Heck und hält mit zwei Schrauben. Jede Klebestelle ist geführt: An allen Rumpfnähten steckt eine 10 mm lange Feder in einer Nut, beide Holme laufen über die Flügelteilung, die Startschienen sitzen mit Nut und Feder. Die große Haube reicht von der Nase bis zur Flügelnase und hält vorne mit einer Rastzunge und hinten mit einem quer gesteckten Kohlestab. Darunter haben 4S-2200-Akku, 60-A-Regler und Empfänger je ein eigenes Fach, der Regler sitzt in einer Wanne direkt über dem Kühllufteinlauf. Die Flügel stecken auf Kohleholmen und halten mit Magneten. Quer- und Höhenruder laufen auf Filament-Scharnieren, die Ruderhörner sind wie beim BF1 verstärkt, angeschrägt und angedruckt. Ein Seitenruder braucht er nicht.',
    files:['.3mf für Bambu Studio, 6 Platten','22 Teile als .stl','Bauanleitung .pdf, 15 Seiten'],plateList:JETPLATES,manual:'downloads/F2-Bauanleitung.pdf',
-   views:[{src:'images/f2/f2-gesamtansicht.webp',alt:'F2 zusammengebaut, Rendering aus Fusion 360'},{src:'images/f2/f2-explosionszeichnung.webp',alt:'Explosionszeichnung: alle Druckteile des F2'},{src:'images/f2/f2-heckansicht.webp',alt:'F2 von hinten mit Motor auf dem Motorhalter, Höhen- und Seitenleitwerk'}],
+   views:[{src:'images/f2/f2-gesamtansicht.webp',alt:'F2 zusammengebaut'},{src:'images/f2/f2-explosionszeichnung.webp',alt:'Explosionszeichnung: alle Druckteile des F2'},{src:'images/f2/f2-heckansicht.webp',alt:'F2 von hinten mit Motor auf dem Motorhalter, Höhen- und Seitenleitwerk'}],
    note:'Alle Teile in Bambu PLA Tough+ mit 0,20 mm. Rumpf und Haube haben nur eine Wand und keine Füllung, steif wird der Rumpf durch 12 konstruierte Längsstringer, 5 Ringspanten, Nut und Feder an jeder Naht und die Holmhülsen. Die Haube druckt aus zwei Teilen, weil sie länger ist als der Bauraum hoch. Flügel und Leitwerk drucken stehend mit einer Wand und 4 bis 5 % Gitterfüllung. Die Servoschächte haben oben ein 45°-Giebeldach, so hängt beim stehenden Druck nichts durch. Die Ruderhörner sind wie beim BF1 angeschrägt, nur unter dem Horn steht eine kleine Baumstütze zum Abbrechen. Scharnieraugen, Hörner, Holmhülsen, Magnetsitze und die Riegelpfosten für die Haube werden über Modifier voll gefüllt.',
    presets:['je_rumpf','je_motor','je_fl','je_leit','je_ruder','je_klein']},
   {id:'c160',no:'LW-10',name:'C-160',cat:'Hochdecker',kind:'Zweimotoriger Transporter',price:null,color:'#ECEBE6',shape:'c160',
@@ -1112,7 +1189,7 @@ const PRODUCTS=[
    motor:'2 × SunnySky X2216 · 1100 KV',esc:'2 × 40 A',akku:'4S 2200 mAh, ab 30C',servos:'5 × Servo 9 g (2 × Querruder, Höhe, Seite, Heckklappe)',prop:'2 × 8 × 6" Zweiblatt, zum Beispiel APC',cg:'461 mm hinter der Rumpfspitze (48 mm hinter der Nasenleiste am Rumpf), Akkumitte bei rund 204 mm',profile:'NACA 4415 bis 4412, Tiefe 162 mm an der Wurzel',
    desc:'Zweimotoriger Transporter nach Vorbild der Transall C-160 im Maßstab 1:30, komplett aus PLA Tough+ gedruckt und in Fusion 360 konstruiert. Der Hochdecker hat 1369 mm Spannweite und ist 1087 mm lang. Die neue Version ist auf günstige Standardteile ausgelegt: zwei Motoren SunnySky X2216 mit 1100 KV, zwei 40-A-Regler, ein 4S-Akku mit 2200 mAh, fünf 9-g-Servos und ein 6-Kanal-Empfänger wie der FlySky FS-iA6B. Der Rumpf besteht aus fünf Segmenten mit eingedruckten Fahrwerksverkleidungen. Sie greifen mit Steckringen fluchtend ineinander und werden mit Sekundenkleber verklebt. Der Flügel besteht aus sechs Teilen, die auf Kohlerohre gefädelt werden. Zwei M4-Nylonschrauben halten ihn auf dem Rumpfsattel, zum Transport nimmst du ihn ab. Die Triebwerksgondeln klebst du unter den Flügel: Vier Passnoppen am Flügel greifen in Löcher im Klebeflansch der Gondel, so sitzt sie von selbst an der richtigen Stelle. Den Motor schraubst du mit seinem Kreuzträger von vorn mit vier Schrauben auf den Motorspant, der Regler liegt hinter einer Wartungsklappe in der Gondel. Vom Querruderservo führt ein durchgehender Kabelkanal mit 14 × 8 mm durch den Flügel in den Rumpf, da passt auch der Stecker einer Servoverlängerung durch. Die Reglerkabel laufen durch dieselbe Flügelkammer: Von der Gondel führt eine verstärkte Öffnung mit 34 × 20 mm in den Flügel, an der Flügelwurzel geht es durch eine Öffnung mit 30 × 20 mm in den Rumpf. Der Akku liegt im Bug auf einem eigenen Boden mit Gurtschlitzen. Zum Akkuwechsel nimmst du die ganze Cockpithaube ab: Sie ist 136 mm lang, 124 mm breit und 1,65 mm stark, innen versteifen sie ein umlaufender Rahmen und zwei Spanten. Sie liegt rundum auf einem Falz und gibt den Bug bis zur halben Rumpfhöhe frei. Vorn hält sie eine 26 mm breite Zunge, hinten ein Schieberiegel mit Gummiband, der unter den verstärkten Rumpfring greift. Über die Lage des Akkus stellst du den Schwerpunkt ein, zwei Noppen unter dem Flügel markieren ihn. Wie beim Original öffnet sich unter dem Heck die Laderampe: Ein eigenes Servo klappt sie um rund 65° nach unten. Die Servos für Höhe und Seite sitzen von außen zugänglich in Ausschnitten im Heck und werden mit ihren Laschen verschraubt. Die Querruderservos liegen in Schächten mit Anschlag und Schlitzen für die Laschen, das Servo der Heckklappe sitzt zwischen zwei Anschlägen mit Schraublöchern. Der glatte Rumpf ist für die Bauchlandung ausgelegt, ein Fahrwerk gibt es nicht. Die Ruder hängen an gedruckten Scharnierblättern (11 × 22 × 0,4 mm), die du in Taschen einklebst, einen Scharnierdraht brauchst du nicht. Querruder, Höhen- und Seitenruder druckst du in Gelb.',
    files:['.3mf für Bambu Studio, 10 Platten','31 Teile und 20 Scharnierblätter als .stl','Bauanleitung folgt'],plateList:C160PLATES,
-   views:[{src:'images/c160/c160-gesamtansicht.webp',alt:'C-160 mit 1369 mm Spannweite, zusammengebaut, 3D-Ansicht aus der Fusion-Konstruktion'},{src:'images/c160/c160-explosionszeichnung.webp',alt:'Explosionszeichnung: alle 31 Druckteile der C-160 mit Motoren, Reglern, Akku, Empfänger und Servos'},{src:'images/c160/c160-haube.webp',alt:'C-160 mit abgenommener Akkuhaube, darunter der Akku auf seinem Boden'},{src:'images/c160/c160-heckklappe.webp',alt:'C-160 von hinten unten mit geöffneter Heckklappe'}],
+   views:[{src:'images/c160/c160-gesamtansicht.webp',alt:'C-160 mit 1369 mm Spannweite, zusammengebaut'},{src:'images/c160/c160-explosionszeichnung.webp',alt:'Explosionszeichnung: alle 31 Druckteile der C-160 mit Motoren, Reglern, Akku, Empfänger und Servos'},{src:'images/c160/c160-haube.webp',alt:'C-160 mit abgenommener Akkuhaube, darunter der Akku auf seinem Boden'},{src:'images/c160/c160-heckklappe.webp',alt:'C-160 von hinten unten mit geöffneter Heckklappe'}],
    note:'Vorläufige Angaben. Alle Teile drucken in Bambu PLA Tough+ mit 0,20 mm, Arachne, 2 Wänden und 15 % Gyroid, mit 5-mm-Brim nur außen und ohne Stützen. Die Teile sind dünnwandig konstruiert (Flügelhaut 0,5 mm, Rumpfwand 0,6 mm) und stehen beim Druck auf einer Stirnseite. Platte 10 mit allen Rudern, dem Riegel und den Scharnierblättern ist dem zweiten Filament (Gelb) zugewiesen, alle anderen Platten drucken in Weiß. Kein Teil ist höher als 247 mm. Druckzeit und Druckgewicht stammen aus dem Bambu-Studio-Projekt, Abfluggewicht und Schwerpunkt sind aus der Konstruktion gerechnet. Der Prototyp ist noch nicht gedruckt und nicht geflogen. Bambu Studio meldet bei sieben Platten kleine Brücken und Überhänge. Die Scharnierblätter aus PLA Tough+ sind noch nicht im Dauerbetrieb erprobt, in dieselben Taschen passen auch Blätter aus TPU oder gekaufte Vlies-Scharniere bis 0,5 mm.',
    presets:['c1_rumpf','c1_fl','c1_leit','c1_ruder','c1_klein']},
   {id:'vl3',no:'LW-11',name:'VL3',cat:'Tiefdecker',kind:'Tiefdecker nach Vorbild der VL3 Evolution',price:null,color:'#ECEBE6',shape:'vl3',
@@ -1120,7 +1197,7 @@ const PRODUCTS=[
    motor:'Außenläufer der Größe 28xx, zum Beispiel 2836 mit 1000 bis 1200 KV (70 bis 100 g)',esc:'40 A mit BEC',akku:'3S 2200 mAh, alternativ 4S 2200 mAh',servos:'4 × Servo 9 g (2 × Querruder, Höhe, Seite)',prop:'9 × 6" bis 10 × 5" an 3S, Spinner 45 mm',cg:'322 bis 330 mm hinter der Spinnerspitze (49 bis 57 mm hinter der Nasenleiste am Rumpf), eingestellt über die Lage des Akkus',profile:'NACA 2413 bis 2411, Tiefe 200 mm an der Wurzel',
    desc:'Tiefdecker nach Vorbild der VL3 Evolution im Maßstab von rund 1:7, komplett aus PLA Tough+ gedruckt und in Fusion 360 aufgebaut. Das Modell hat 1200 mm Spannweite und ist 887 mm lang. Es ist auf günstige Standardteile ausgelegt: ein Außenläufer der Größe 28xx mit 1000 bis 1200 KV, ein 40-A-Regler, ein 3S-Akku mit 2200 mAh und vier 9-g-Servos. Der Rumpf besteht aus vier Segmenten, die mit Steckmuffen fluchtend ineinandergreifen und verklebt werden. Jede Flügelhälfte besteht aus drei Segmenten, die du auf ein Kohlerohr mit 8 mm Durchmesser fädelst. Ein gedruckter Flächenverbinder verbindet beide Hälften und gibt die V-Form von 3,5° je Seite vor, der fertige Flügel wird von unten in den Rumpfsattel geklebt. Unter der großen Haube hat jedes Bauteil seinen Platz: Der Akku liegt vorn auf einer Wanne mit Schlitzen für das Klettband und lässt sich um rund 90 mm verschieben, damit stellst du den Schwerpunkt ein. Der Regler liegt daneben, der Empfänger dahinter auf dem Rumpfboden. Die Servos für Höhe und Seite sitzen in einer Servowand in der Rumpfmitte, die Querruderservos in Schächten in den Außenflügeln, von dort führt ein Kabelkanal bis in den Rumpf. Die Haube hält vorn mit einer Zunge und hinten mit zwei Magnetpaaren, zum Akkuwechsel nimmst du sie ohne Werkzeug ab. Ein Fahrwerk gibt es nicht: Gestartet wird aus der Hand, gelandet auf dem glatten Rumpfboden. Die Ruder hängen an Scharnierband, die Ruderhörner klebst du in Schlitze. Leitwerk und Ruder sind mit Kohlestäben von 3 mm ausgesteift.',
    files:['.3mf für Bambu Studio, 3 Platten','21 verschiedene Teile, 25 Stück, einzeln als .3mf','STEP und Fusion-Skript','Bauanleitung folgt'],plateList:VL3PLATES,
-   views:[{src:'images/vl3/vl3-gesamtansicht.webp',alt:'VL3 mit 1200 mm Spannweite, zusammengebaut, 3D-Ansicht aus der Konstruktion'},{src:'images/vl3/vl3-explosionszeichnung.webp',alt:'Explosionszeichnung: alle Druckteile der VL3 mit Motor, Regler, Akku, Empfänger und Servos'},{src:'images/vl3/vl3-haube.webp',alt:'VL3 mit abgenommener Haube, Blick von hinten in den Rumpf: vorn Akku und Regler auf der Wanne, dahinter der Empfänger und die Servos für Höhe und Seite'}],
+   views:[{src:'images/vl3/vl3-gesamtansicht.webp',alt:'VL3 mit 1200 mm Spannweite, zusammengebaut'},{src:'images/vl3/vl3-explosionszeichnung.webp',alt:'Explosionszeichnung: alle Druckteile der VL3 mit Motor, Regler, Akku, Empfänger und Servos'},{src:'images/vl3/vl3-haube.webp',alt:'VL3 mit abgenommener Haube, Blick von hinten in den Rumpf: vorn Akku und Regler auf der Wanne, dahinter der Empfänger und die Servos für Höhe und Seite'}],
    note:'Vorläufige Angaben. Die Außenhaut und alle Stege sind als 0,42 mm starke Wände konstruiert, das ist genau eine Druckbahn der 0,4-mm-Düse. Die Innenstruktur (Stringer, Stege, Holmhülse, Akkuwanne) steckt also im Modell und nicht im Slicer. Dafür müssen zwei Einstellungen stimmen: Der Wandgenerator steht auf Arachne und die Elefantenfußkompensation auf 0. Mit dem klassischen Wandgenerator fehlen Wände, und Bambu Studio meldet beim Rumpfheck eine leere erste Schicht. Alle Teile drucken in Bambu PLA Tough+ mit 0,20 mm, stehend auf einer Stirnseite und ohne Stützen, kein Teil ist höher als 250 mm. Druckzeit und Druckgewicht stammen aus dem Bambu-Studio-Projekt für den P1S mit drei automatisch belegten Platten, Abfluggewicht und Schwerpunkt sind aus der Konstruktion gerechnet. Der Prototyp ist noch nicht gedruckt und nicht geflogen. Bambu Studio meldet bei Seitenleitwerk, Seitenruder, Querruder und Flächenverbinder kleine Brücken: den 10 mm langen Schlitz für das Ruderhorn, die Enden der Hülsen für die Kohlestäbe und das Dach der Holmbohrung. Sie drucken ohne Stützen. Für Rumpf 1 stellst du 8 Boden- und Deckschichten ein, für den Flächenverbinder 4 Wände und 40 % Füllung.',
    presets:['vl_zelle','vl_nase','vl_klein']}
 ];
@@ -1309,6 +1386,80 @@ const kaufBtn=(p,gross,text)=>p.buy?`<a class="btn btn-primary${gross?' gross':'
 let filPrice=25;try{const v=parseFloat(localStorage.getItem('lw-filprice'));if(v>0)filPrice=v}catch(e){}
 const filCost=g=>g/1000*filPrice;
 
+const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* ---------- Filme: Größe und Format richten sich nach dem Bildschirm, damit nichts hochgezogen wird.
+   m ist der Ausschnitt fürs Handy: gleich scharf, halb so groß. Ein Film lädt, kurz bevor er ins Bild kommt, startet erst, wenn er ganz da ist (dann kann nichts stocken), und läuft nur im Bild ---------- */
+const FILME={
+  'auftakt':{v:16/9,t:10,hevc:[1920,2560],avc:[1920]},
+  'auftakt-hoch':{v:9/16,t:10,hevc:[1296],avc:[1080]},
+  'buehne':{v:1.6,t:8,hevc:[1920],avc:[1440],m:{v:4/3,hevc:[1296],avc:[1080]}},
+  'fluegel':{v:16/9,hevc:[1600,1920,2560],avc:[1920]},
+  'bauen':{v:16/9,hevc:[1920,2560],avc:[1920]},
+  'spiel':{v:16/9,t:0,hevc:[1920,2560],avc:[1920],m:{v:1.6,hevc:[1296],avc:[1080]}},
+  'schluss':{v:16/9,t:8,hevc:[1920,2560],avc:[1920],m:{v:1,hevc:[1296],avc:[1080]}}};
+const FILM=(()=>{
+  const pr=document.createElement('video'),HEVC=!!(pr.canPlayType&&pr.canPlayType('video/mp4; codecs="hvc1.2.4.L150.90"')),netz=navigator.connection||{},knapp=!!(netz.saveData||/2g|3g/.test(netz.effectiveType||''));
+  const geholt={},alle=[];let an=!reduce&&!knapp&&!!window.IntersectionObserver;
+  /* passende Datei: so breit wie die gezeigte Fläche in echten Bildpunkten, danach die kleineren als Reserve für schwache Geräte */
+  const schmal=window.matchMedia?matchMedia('(max-width:760px)'):{matches:false};
+  const dateien=(n,k)=>{const r=k.getBoundingClientRect(),breit=q=>Math.max(r.width,r.height*q.v)*Math.min(window.devicePixelRatio||1,3)*.93,W=FILME[n],m=W.m&&schmal.matches&&breit(W.m)<=W.m.hevc[0],F=m?W.m:W,b=breit(F),i=F.hevc.findIndex(w=>w>=b),H=F.hevc.slice(0,i<0?F.hevc.length:i+1).reverse(),D=(L,e)=>L.map(w=>`/images/film/${n}${m?'-mobil':''}-${w}${e}.mp4`);
+    return HEVC?[...D(H,''),...D(F.avc,'-avc')]:D(F.avc,'-avc')};
+  /* Erst wenn die Seite steht, und dann der Reihe nach: was dem Blick am nächsten ist, kommt zuerst */
+  const wartet=[],fern=k=>{const r=k.getBoundingClientRect();return Math.max(0,r.top-innerHeight,-r.bottom)};let offen=document.readyState==='complete',gerade=0,schon=0;
+  const weiter=()=>{while(offen&&wartet.length&&gerade<(schon?2:1)){wartet.sort((a,b)=>fern(a.k)-fern(b.k));const x=wartet.shift();gerade++;fetch(x.u).then(r=>{if(!r.ok)throw new Error(x.u);return r.blob()}).then(b=>x.ok(URL.createObjectURL(b))).catch(x.no).then(()=>{gerade--;schon++;weiter()})}};
+  if(!offen)window.addEventListener('load',()=>setTimeout(()=>{offen=true;weiter()},60),{once:true});
+  const holen=(u,k)=>geholt[u]||(geholt[u]=new Promise((ok,no)=>{wartet.push({u,k,ok,no});weiter()}));
+  const neu=(k,u)=>{const v=document.createElement('video');v.muted=v.defaultMuted=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.disablePictureInPicture=v.disableRemotePlayback=true;v.preload='auto';v.src=u;k.appendChild(v);return v};
+  /* Verbietet das Gerät den Start (iPhone im Stromsparmodus), bleibt das Standbild und der Knopf bietet den Film an */
+  const los=v=>{const p=v.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&an)schalten(false)})};
+  const bildda=(v,f)=>{let g=false;const h=()=>{if(!g){g=true;f()}};if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(h);v.addEventListener('timeupdate',h,{once:true})};
+  /* einmal kurz anspielen, unsichtbar: manche Telefone laden einen Film sonst erst beim Start */
+  const anwaermen=(v,f)=>{bildda(v,()=>{v.pause();try{v.currentTime=0}catch(e){}if(f)f()});los(v)};
+  const text=()=>document.querySelectorAll('.halt').forEach(b=>{const t=an?'Film anhalten':'Film abspielen';b.hidden=false;b.setAttribute('aria-pressed',!an);const s=b.querySelector('span');if(s)s.textContent=t;else b.setAttribute('aria-label',t)});
+  function film(k,name,art){
+    const f={k,name,nah:false,da:false,frei:true,A:null,B:null,stufe:0,laedt:false,fertig:false,ohne:false,gesehen:false,nr:0};let raf=0,tausch=false,warm=false,vor=.02;
+    const T=()=>FILME[f.name].t,soll=()=>an&&f.da&&f.frei&&!document.hidden;
+    const leeren=()=>{cancelAnimationFrame(raf);raf=0;tausch=warm=false;[f.A,f.B].forEach(v=>{if(v){v.pause();v.removeAttribute('src');v.load();v.remove()}});f.A=f.B=null};
+    const zeigen=v=>{v.classList.add('oben');k.classList.add('film-an')};
+    /* Schleife ohne Ruck: der Film ist eine halbe Sekunde länger als sein Umlauf, Ende und Anfang sind in dieser Zeit gleich.
+       Der zweite Abspieler übernimmt, während der erste noch läuft. Wie früh er starten muss, lernt er mit jedem Umlauf */
+    const uhr=()=>{raf=soll()?requestAnimationFrame(uhr):0;const A=f.A,B=f.B,t=T();if(!A||!raf)return;
+      if(!B){if(A.currentTime>t*.3){f.B=neu(k,A.src);anwaermen(f.B,()=>{warm=true})}return}
+      if(!tausch&&A.currentTime>=t-(warm?vor:.2)){tausch=true;bildda(B,()=>{if(!tausch||f.B!==B)return;const d=A.currentTime-t-B.currentTime;if(Math.abs(d)<.4)vor=Math.max(0,Math.min(.3,vor+d*.6));tausch=false;warm=true;B.classList.add('oben');f.A=B;f.B=A;setTimeout(()=>{A.pause();A.classList.remove('oben');A.currentTime=0},150)});los(B)}
+      else if(tausch&&A.ended){tausch=false;A.currentTime=0;los(A)}};
+    /* wenn das Gerät nicht nachkommt: eine Stufe kleiner, zur Not beim Standbild bleiben */
+    const pruefen=()=>setTimeout(()=>{const v=f.A,q=v&&!v.paused&&v.getVideoPlaybackQuality&&v.getVideoPlaybackQuality();if(!q||q.totalVideoFrames<90||q.droppedVideoFrames/q.totalVideoFrames<.25)return;f.stufe++;leeren();f.fertig=false;laden()},4500);
+    const laden=async()=>{if(f.laedt||f.fertig||f.ohne||!an)return;f.laedt=true;const nr=f.nr;      /* nr: hat sich die Datei inzwischen geändert (Handy gedreht), zählt dieser Ladevorgang nicht mehr */
+      try{const L=dateien(f.name,k);while(f.stufe<L.length){let u;try{u=await holen(L[f.stufe],k)}catch(e){if(nr!==f.nr)break;f.stufe++;continue}
+          if(nr!==f.nr)break;
+          const v=neu(k,u),ok=await new Promise(r=>{v.addEventListener('loadedmetadata',()=>r(true),{once:true});v.addEventListener('error',()=>r(false),{once:true});setTimeout(()=>r(!v.error),2500)});
+          if(nr!==f.nr){v.remove();break}
+          if(ok){f.A=v;f.fertig=true;if(art==='schleife'&&!T())v.loop=true;if(art==='einmal')v.addEventListener('ended',()=>k.classList.add('steht'));break}
+          v.remove();f.stufe++}
+        if(nr===f.nr)f.ohne=!f.fertig}
+      finally{f.laedt=false}
+      f.stellen()};
+    f.stellen=()=>{if(f.nah&&f.frei&&!f.fertig)laden();const v=f.A;if(!v)return;
+      if(!soll()){v.pause();if(f.B&&(tausch||warm))f.B.pause();return}
+      if(art==='einmal'){if(!f.gesehen)f.nochmal();else if(v.currentTime>0&&!v.ended)los(v);return}
+      if(!v.classList.contains('oben')){bildda(v,()=>zeigen(v));pruefen()}
+      los(v);if(T()&&!raf)raf=requestAnimationFrame(uhr)};
+    f.nochmal=()=>{const v=f.A;if(!v)return;f.gesehen=true;if(v.currentTime>0)v.currentTime=0;bildda(v,()=>{zeigen(v);k.classList.remove('steht')});los(v)};
+    f.setze=n=>{if(n===f.name)return;f.name=n;f.frisch()};
+    f.frisch=()=>{f.nr++;f.stufe=0;f.fertig=f.ohne=false;leeren();k.classList.remove('film-an');f.stellen()};
+    f.zeig=x=>{f.frei=x;f.stellen()};
+    if(window.IntersectionObserver){new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){f.nah=true;f.stellen()}},{rootMargin:'140% 0px'}).observe(k);
+      new IntersectionObserver(e=>{const x=e[e.length-1];f.da=x.isIntersecting&&(art!=='einmal'||f.gesehen||x.intersectionRatio>.42);f.stellen()},{threshold:[0,.2,.43,.6]}).observe(k);
+      /* weit weg: Abspieler freigeben, Telefone haben nur wenige. Die Datei bleibt im Speicher, beim Zurückkommen geht es sofort weiter */
+      if(art==='schleife')new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting||!f.fertig)return;f.nah=f.fertig=false;leeren();k.classList.remove('film-an')},{rootMargin:'320% 0px'}).observe(k)}
+    alle.push(f);return f}
+  function schalten(x){an=x===undefined?!an:x;text();alle.forEach(f=>f.stellen());document.dispatchEvent(new Event('lw-filme'))}
+  document.addEventListener('click',e=>{if(e.target.closest('.halt'))schalten();const n=e.target.closest('.nochmal'),f=n&&alle.find(q=>q.k===n.previousElementSibling);if(f){if(!an)schalten(true);f.nochmal()}});
+  if(schmal.addEventListener)schmal.addEventListener('change',()=>alle.forEach(f=>{if(FILME[f.name].m)f.frisch()}));
+  document.addEventListener('visibilitychange',()=>alle.forEach(f=>f.stellen()));
+  return {film,holen,neu,los,anwaermen,text,get an(){return an}};
+})();
+
 /* ---------- Schauraum: Maßstab-Leiste, Foto oder 3D, Angaben zum Modell ---------- */
 const KURZ={
   bf1:'Hochdecker mit V-Leitwerk. Startet aus der Hand und landet auf dem Rumpf. Flügel und Haube rasten ohne Werkzeug ein.',
@@ -1316,10 +1467,10 @@ const KURZ={
   f2:'Propeller-Jet mit Pfeilflügel, der Motor sitzt hinten. Die Flügel stecken auf Kohleholmen und halten mit Magneten.',
   c160:'Zweimotoriger Transporter nach Vorbild der Transall, Maßstab 1:30. Die Heckklappe öffnet ein Servo.',
   vl3:'Tiefdecker nach Vorbild der VL3 Evolution, Maßstab rund 1:7. Unter der großen Haube liegen Akku, Regler und Empfänger.'};
-const FOTOTEXT={bf1:'BF1 im Flug, darunter der Flugplatz',busch:'Buschflugzeug vor einem Berghang',f2:'F2 über dem Deck eines Flugzeugträgers',c160:'C-160 in der Wüste',vl3:'VL3 über dem Meer'};
+const FOTOTEXT={bf1:'BF1 von schräg vorn über Feldern und einem See',busch:'Buschflugzeug mit großen Rädern über Feldern und einem See',f2:'F2 mit Pfeilflügeln über Feldern und einem See',c160:'C-160 mit zwei Motoren über Feldern und einem See',vl3:'VL3 mit großer Haube über Feldern und einem See'};
 const mass=n=>Number(n).toLocaleString('de-DE');
 $('#reihe').innerHTML=PRODUCTS.map((p,i)=>`<button type="button" role="tab" id="tab-${p.id}" aria-controls="blatt-${p.id}" aria-selected="${!i}" tabindex="${i?-1:0}" data-m="${p.id}"><img src="/images/oben/${p.id}.webp" width="${OBEN[p.id][0]}" height="${OBEN[p.id][1]}" style="--sp:${OBEN[p.id][2]}" alt="" loading="lazy" decoding="async"><span><b>${p.name}</b>${mm(p.span)}<br>${p.buy?eur(p.price):'in Arbeit'}</span></button>`).join('');
-$('#fotos').innerHTML=PRODUCTS.map((p,i)=>`<img ${i?'data-src':'src'}="/images/foto/${p.id}.webp" ${i?'data-srcset':'srcset'}="/images/foto/${p.id}-900.webp 900w, /images/foto/${p.id}.webp 1800w" sizes="(max-width:1000px) 100vw, 68vw" width="1800" height="1125" alt="${FOTOTEXT[p.id]}" data-m="${p.id}"${i?'':' class="an" loading="lazy"'} decoding="async">`).join('');
+$('#fotos').innerHTML=PRODUCTS.map((p,i)=>`<img ${i?'data-src':'src'}="/images/foto/${p.id}.webp" ${i?'data-srcset':'srcset'}="/images/foto/${p.id}-1200.webp 1200w, /images/foto/${p.id}.webp 2400w" sizes="(max-width:1000px) 120vw, 68vw" width="2400" height="1500" alt="${FOTOTEXT[p.id]}" data-m="${p.id}"${i?'':' class="an" loading="lazy"'} decoding="async">`).join('');
 $('#blaetter').innerHTML=PRODUCTS.map((p,i)=>`<div class="blatt" id="blatt-${p.id}" role="tabpanel" aria-labelledby="tab-${p.id}"${i?' hidden':''}>
     <p class="stand${p.buy?' ok':''}">${p.buy?'Jetzt erhältlich':'In Arbeit'}</p>
     <h3>${p.name}</h3><p class="art">${KURZ[p.id]}</p>
@@ -1330,10 +1481,12 @@ $('#blaetter').innerHTML=PRODUCTS.map((p,i)=>`<div class="blatt" id="blatt-${p.i
   </div>`).join('');
 $('#ende-kauf').innerHTML=kaufBtn(byId('bf1'),true,'BF1 kaufen, 14,90 €')+'<a class="btn gross ico-fly" href="/fliegen.html?modell=bf1">Probefliegen</a>';
 
-const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const SCHAU=(()=>{
   const buehne=$('#buehne'),fotos=[...document.querySelectorAll('#fotos img')],tabs=[...document.querySelectorAll('#reihe button')],regler=$('#zerlegen'),teil=$('#teil');
   let cur='bf1',S=null,laden=null,raum=false,was=0;
+  const flug=FILM.film($('#film-buehne'),'buehne','schleife');
+  /* der Film gehört zum BF1. Bei den anderen Modellen und in der 3D-Ansicht steht er */
+  const filmen=()=>{const x=cur==='bf1'&&!raum;buehne.classList.toggle('bf1',cur==='bf1');$('#film-buehne').classList.toggle('gezeigt',x);flug.zeig(x)};
   const holen=id=>{const f=fotos.find(x=>x.dataset.m===id);if(f.dataset.src){f.srcset=f.dataset.srcset;f.src=f.dataset.src;f.removeAttribute('data-src')}return f};
   const FARBEN=[['weiss','Weiß','#E3E0D8'],['grau','Lichtgrau','#A7ACB1'],['anthrazit','Anthrazit','#34373C'],['gelb','Gelb','#F4C61F'],['orange','Orange','#EE6C17'],['rot','Rot','#C5261C'],['blau','Blau','#1D59B4'],['hell','Himmelblau','#74B5E2'],['gruen','Grün','#2C8A4A'],['oliv','Oliv','#646A45']];
   /* dieselbe Wahl wie im Flugspiel: wer hier umfärbt, fliegt dort mit seinen Farben */
@@ -1347,16 +1500,16 @@ const SCHAU=(()=>{
   const stellen=v=>{regler.value=v;regler.style.setProperty('--w',v+'%')};
   async function rein(){
     raum=true;buehne.classList.add('laedt');const id=cur;
-    try{await bereit();await S.zeige(id);if(cur!==id||!raum)return;malen();stellen(0);buehne.classList.add('raum');S.an(true)}
+    try{await bereit();await S.zeige(id);if(cur!==id||!raum)return;malen();stellen(0);buehne.classList.add('raum');S.an(true);filmen()}
     catch(e){raum=false;$('#b-start').disabled=true;$('#b-start span').textContent='3D-Ansicht läuft hier leider nicht'}
     finally{buehne.classList.remove('laedt')}
   }
-  function raus(){raum=false;buehne.classList.remove('raum');teil.classList.remove('an');if(S)S.an(false)}
+  function raus(){raum=false;buehne.classList.remove('raum');filmen();teil.classList.remove('an');if(S)S.an(false)}
   function zeig(id,still){
     if(!byId(id))return;cur=id;const f=holen(id);
     tabs.forEach(t=>{const an=t.dataset.m===id;t.setAttribute('aria-selected',an);t.tabIndex=an?0:-1});
     document.querySelectorAll('.blatt').forEach(b=>b.hidden=b.id!=='blatt-'+id);
-    const an=()=>{if(cur===id)fotos.forEach(x=>x.classList.toggle('an',x===f))};f.complete&&f.naturalWidth?an():f.addEventListener('load',an,{once:true});
+    const an=()=>{if(cur===id){fotos.forEach(x=>x.classList.toggle('an',x===f));filmen()}};if(id!=='bf1')filmen();f.complete&&f.naturalWidth?an():f.addEventListener('load',an,{once:true});
     if(raum)rein();
     if(!still){const r=buehne.getBoundingClientRect(),oben=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kopf'))||60;if(r.top<oben||r.top>innerHeight*.62)window.scrollBy({top:r.top-oben-(innerWidth>1000?innerHeight*.12:innerHeight*.26),behavior:reduce?'auto':'smooth'})}
   }
@@ -1368,18 +1521,42 @@ const SCHAU=(()=>{
   regler.addEventListener('input',()=>{regler.style.setProperty('--w',regler.value+'%');if(S)S.zerlege(regler.value/100)});
   document.querySelector('.farben .wahl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;was=+b.dataset.was;document.querySelectorAll('.farben .wahl button').forEach(x=>x.setAttribute('aria-pressed',x===b));malen()});
   $('#punkte').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=gewaehlt(cur);c[was]=b.dataset.f;try{localStorage.setItem('lw-fliegen-farbe-'+cur,c.join(','))}catch(q){}malen()});
+  filmen();
   return {zeig};
 })();
 
-/* ---------- Druckwochenende: die fünf Platten auf einer Uhr von Samstag 8 Uhr bis Sonntag 11 Uhr ---------- */
+/* ---------- Druckwochenende: fünf Platten auf einer Uhr von Samstag 8 Uhr bis Sonntag 11 Uhr.
+   Kommt der Abschnitt ins Bild, läuft die Uhr einmal durch und die Teile wachsen. Danach zieht man sie mit dem Finger ---------- */
 {const PLAN=[[1,0,'Samstag, 8:00 Uhr'],[2,4.5,'12:30 Uhr'],[4,9,'17:00 Uhr'],[3,12.75,'20:45 Uhr, über Nacht'],[5,24,'Sonntag, 8:00 Uhr']],
-  KU={1:'Rumpf vorne mit Motorspant',2:'Rumpf hinten mit V-Leitwerk',3:'Flügel Mitte, links und rechts',4:'Haube, Ruder und Kleinteile',5:'Querruder und Scharniere'};
- const min=PLATES.reduce((a,r)=>a+r[3],0),g=PLATES.reduce((a,r)=>a+r[4],0);
- $('#platten').innerHTML=PLAN.map(([n,a,t])=>{const r=PLATES[n-1];return `<li style="--a:${a};--d:${(r[3]/60).toFixed(3)}"><img src="/images/platten/platte-${n}.webp" width="640" height="640" alt="Druckplatte ${n}: ${KU[n]}" loading="lazy" decoding="async"><div><span class="uz">${t}</span><b>Platte ${n}</b><span>${KU[n]}</span><span class="dauer">${hm(r[3])}<i>${Math.round(r[4])} g</i></span></div></li>`}).join('')+
-  `<li class="uhr" aria-hidden="true" style="border:0;padding:0;width:auto">${[[0,'8 Uhr'],[4,'12'],[8,'16'],[12,'20'],[16,'0'],[20,'4'],[24,'8'],[27.6,'11:07']].map(([a,t])=>`<i style="--a:${a}">${t}</i>`).join('')}</li>`;
+  KU={1:'Rumpf vorne mit Motorspant',2:'Rumpf hinten mit V-Leitwerk',3:'Flügel Mitte, links und rechts',4:'Haube, Ruder und Kleinteile',5:'Querruder und Scharniere'},
+  ENDE=24+PLATES[4][3]/60,ACHSE=27.6,LANG=149/60,TEMPO=ENDE/15;
+ const min=PLATES.reduce((a,r)=>a+r[3],0),g=PLATES.reduce((a,r)=>a+r[4],0),ol=$('#platten');
+ ol.innerHTML=PLAN.map(([n,a,t])=>{const r=PLATES[n-1];return `<li data-n="${n}" style="--a:${a};--d:${(r[3]/60).toFixed(3)}"><span class="pl"><img src="/images/platten/platte-${n}.webp" width="640" height="640" alt="Druckplatte ${n}: ${KU[n]}" loading="lazy" decoding="async"></span><div class="txt"><span class="uz">${t}</span><b>Platte ${n}</b><span>${KU[n]}</span><span class="dauer">${hm(r[3])}<i>${Math.round(r[4])} g</i></span></div><span class="bahn" aria-hidden="true"><i></i></span></li>`}).join('');
+ $('#uhr-achse').insertAdjacentHTML('beforeend',[[0,'8 Uhr'],[4,'12'],[8,'16'],[12,'20'],[16,'0'],[20,'4'],[24,'8'],[ACHSE,'11:07']].map(([a,t])=>`<i aria-hidden="true" style="--a:${a}">${t}</i>`).join(''));
  $('#s-zeit').textContent=hm(min).replace(' h ',' Stunden ')+' Minuten';$('#s-gramm').textContent=Math.round(g)+' g';
  const rolle=$('#rolle'),euro=()=>{$('#s-euro').textContent=eur(filCost(g))};rolle.value=filPrice;euro();
- rolle.addEventListener('input',()=>{const v=parseFloat(String(rolle.value).replace(',','.'));if(!(v>0))return;filPrice=v;try{localStorage.setItem('lw-filprice',String(v))}catch(e){}euro()});}
+ rolle.addEventListener('input',()=>{const v=parseFloat(String(rolle.value).replace(',','.'));if(!(v>0))return;filPrice=v;try{localStorage.setItem('lw-filprice',String(v))}catch(e){}euro()});
+
+ const R=$('#uhr-r'),zeit=$('#uhr-t'),knopf=$('#uhr-los'),zeiger=$('#zeiger'),wort=knopf.querySelector('span');
+ const L=PLAN.map(([n,a])=>{const e=ol.querySelector(`[data-n="${n}"]`);return {e,n,a,d:PLATES[n-1][3]/60,balken:e.querySelector('.bahn i'),v:null,soll:-1}});
+ let t=ENDE,raf=0,letzt=0,breit=0,da=false,gelaufen=false,holt=null;
+ const sagen=x=>{const m=Math.round((8+x)*60),h=Math.floor(m/60);return `${h<24?'Samstag':'Sonntag'}, ${h%24}:${String(m%60).padStart(2,'0')} Uhr`};
+ /* Zug an der Uhr: erst wenn das letzte Bild da ist, das nächste holen */
+ const springen=(q,s)=>{q.soll=s;const v=q.v;if(!v||v.seeking)return;if(Math.abs(v.currentTime-s)>.012)v.currentTime=s};
+ const stellen=(x,laeuft)=>{t=x;R.value=x.toFixed(2);R.style.setProperty('--w',(x/ENDE*100).toFixed(2)+'%');const s=sagen(x);zeit.textContent=s;R.setAttribute('aria-valuetext',s);zeiger.style.transform=`translateX(${(x/ACHSE*breit).toFixed(1)}px)`;
+  L.forEach(q=>{const p=Math.max(0,Math.min(1,(x-q.a)/q.d)),z=p*LANG,v=q.v;q.balken.style.transform=`scaleX(${p})`;q.e.classList.toggle('wartet',p<=0);if(!v)return;
+   if(laeuft&&p>0&&p<1){if(v.paused){v.playbackRate=Math.max(.1,LANG/(q.d/TEMPO));FILM.los(v)}else if(Math.abs(v.currentTime-z)>.22&&!v.seeking)v.currentTime=z}
+   else{if(!v.paused)v.pause();springen(q,z)}})};
+ const bild=n=>{raf=requestAnimationFrame(bild);const dt=letzt?Math.min(.05,(n-letzt)/1000):0;letzt=n;if(!da||document.hidden){letzt=0;L.forEach(q=>q.v&&!q.v.paused&&q.v.pause());return}const x=Math.min(ENDE,t+dt*TEMPO);stellen(x,true);if(x>=ENDE)halt()};
+ const halt=()=>{cancelAnimationFrame(raf);raf=0;letzt=0;L.forEach(q=>q.v&&q.v.pause());stellen(t,false);knopf.setAttribute('aria-pressed','false');wort.textContent=t>=ENDE?'Noch einmal':'Weiter'};
+ const start=()=>{gelaufen=true;if(raf)return;if(t>=ENDE)stellen(0,false);knopf.setAttribute('aria-pressed','true');wort.textContent='Anhalten';letzt=0;raf=requestAnimationFrame(bild)};
+ /* die fünf kleinen Filme holen. Ohne sie bleibt es bei den fertigen Platten, die Uhr geht trotzdem */
+ const bereit=()=>holt||(holt=Promise.all(L.map(q=>FILM.holen(`/images/platten/platte-${q.n}.mp4`,ol).then(u=>new Promise(ok=>{const v=FILM.neu(q.e.querySelector('.pl'),u);FILM.anwaermen(v,()=>{q.v=v;v.addEventListener('seeked',()=>{q.e.classList.add('film-an');if(q.soll>=0&&v.paused&&Math.abs(v.currentTime-q.soll)>.02)v.currentTime=q.soll});v.currentTime=LANG*.999;ok()});v.addEventListener('error',()=>{v.remove();ok()},{once:true});setTimeout(ok,5000)})).catch(()=>{}))));
+ knopf.addEventListener('click',()=>{if(raf)halt();else bereit().then(start)});
+ R.max=ENDE.toFixed(2);R.addEventListener('input',()=>{gelaufen=true;const x=+R.value;if(raf){t=x;halt()}bereit();stellen(x,false);wort.textContent=x>=ENDE?'Noch einmal':'Weiter'});
+ const messen=()=>{breit=ol.clientWidth;stellen(t,!!raf)};if(window.ResizeObserver)new ResizeObserver(messen).observe(ol);messen();
+ if(window.IntersectionObserver){new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting&&FILM.an)bereit()},{rootMargin:'110% 0px'}).observe(ol);
+  new IntersectionObserver(e=>{const x=e[e.length-1];da=x.isIntersecting;if(x.intersectionRatio>.55&&!gelaufen&&FILM.an)bereit().then(()=>{if(da&&!gelaufen)start()})},{threshold:[0,.56]}).observe(ol)}}
 document.addEventListener('input',e=>{
   const i=e.target.closest&&e.target.closest('.fil-calc input');if(!i)return;
   const v=parseFloat(String(i.value).replace(',','.'));if(!(v>0))return;
@@ -1414,16 +1591,11 @@ document.addEventListener('input',e=>{
  const m=$('#menue'),n=$('#nav'),zu=()=>{n.classList.remove('offen');r.classList.remove('menue-offen');m.setAttribute('aria-expanded','false');m.setAttribute('aria-label','Menü öffnen')};
  m.addEventListener('click',()=>{const o=!n.classList.contains('offen');if(!o)return zu();n.classList.add('offen');r.classList.add('menue-offen');m.setAttribute('aria-expanded','true');m.setAttribute('aria-label','Menü schließen')});
  n.addEventListener('click',e=>{if(e.target.closest('a'))zu()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('offen')){zu();m.focus()}});document.addEventListener('click',e=>{if(n.classList.contains('offen')&&!e.target.closest('.site-header'))zu()})}
-const spar=!!(navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||'')));
-/* Der Film im Auftakt lädt erst, wenn die Seite steht. Bis dahin steht sein erstes Bild da, der Übergang ist nicht zu sehen */
-{const box=$('#film'),halt=$('#film-halt'),hoch=window.matchMedia&&matchMedia('(max-width:760px) and (orientation:portrait)').matches;let v=null,an=!reduce&&!spar,sicht=true;
- const los=()=>{if(!v){v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;v.preload='auto';v.src='/images/film/auftakt'+(hoch?'-hoch':'')+'.mp4';v.addEventListener('playing',()=>v.classList.add('laeuft'));box.appendChild(v)}
-   const p=v.play();if(p&&p.catch)p.catch(()=>{an=false;zeigen()})};
- const zeigen=()=>{halt.hidden=false;halt.setAttribute('aria-pressed',!an);halt.querySelector('span').textContent=an?'Film anhalten':'Film abspielen';if(an&&sicht&&!document.hidden)los();else if(v)v.pause()};
- halt.addEventListener('click',()=>{an=!an;zeigen()});
- const start=()=>{zeigen();if(window.IntersectionObserver)new IntersectionObserver(e=>{sicht=e[e.length-1].isIntersecting;zeigen()}).observe(box);document.addEventListener('visibilitychange',zeigen)};
- document.readyState==='complete'?start():window.addEventListener('load',start,{once:true})}
-{const v=$('#fly-vid');if(v&&window.IntersectionObserver&&!reduce&&!spar)new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()},{rootMargin:'160px'}).observe(v)}
+/* Filme anmelden. Bis sie da sind, stehen ihre ersten Bilder, der Übergang ist nicht zu sehen */
+{const hoch=window.matchMedia?matchMedia('(max-aspect-ratio:1/1)'):{matches:false};
+  const a=FILM.film($('#film'),hoch.matches?'auftakt-hoch':'auftakt','schleife');if(hoch.addEventListener)hoch.addEventListener('change',()=>a.setze(hoch.matches?'auftakt-hoch':'auftakt'));
+  for(const n of ['fluegel','bauen']){const k=$('#film-'+n),t=k.closest('.tafel');FILM.film(k,n,'einmal');new MutationObserver(()=>t.classList.toggle('dreht',!k.classList.contains('steht'))).observe(k,{attributes:true,attributeFilter:['class']})}
+  FILM.film($('#film-spiel'),'spiel','schleife');FILM.film($('#film-schluss'),'schluss','schleife');FILM.text()}
 /* Menü markiert den Abschnitt, der gerade im Bild ist */
 if(window.IntersectionObserver){const links=[...document.querySelectorAll('.nav a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a])),seen=new Set(),io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?seen.add(e.target.id):seen.delete(e.target.id);
    let cur=null;for(const id of map.keys())if(seen.has(id))cur=id;links.forEach(a=>a.getAttribute('href')==='#'+cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))},{rootMargin:'-45% 0px -50% 0px'});
@@ -1435,7 +1607,7 @@ if(window.IntersectionObserver){const links=[...document.querySelectorAll('.nav 
 /* ---------- Datenblatt ---------- */
 /* Druckplatten aus dem Bambu-Studio-Projekt: Vorschaubild, Inhalt, Zeit, Filament */
 function plateList(p){
-  const L=p.plateList||(p.id==='bf1'?PLATES.map((r,i)=>[`images/bf1/platte-${i+1}.webp`,r[1],r[3],r[4]]):null);if(!L)return '';
+  const L=p.plateList||(p.id==='bf1'?PLATES.map((r,i)=>[`images/platten/platte-${i+1}.webp`,r[1],r[3],r[4]]):null);if(!L)return '';
   const t=L.reduce((a,r)=>a+r[2],0),g=L.reduce((a,r)=>a+r[3],0);
   return `<h4>${L.length} Druckplatten, ${hm(t)}, ${mass(Math.round(g))} g</h4>
       <div class="plate-grid">${L.map((r,i)=>`<figure class="pcard"><img src="/${r[0]}" alt="Platte ${i+1}: ${r[1]}" width="360" height="360" loading="lazy"><figcaption><b>Platte ${i+1}</b><span>${r[1]}</span><span class="mono">${hm(r[2])}, ${Math.round(r[3])} g</span></figcaption></figure>`).join('')}</div>`;
@@ -1451,7 +1623,7 @@ function openModal(id){
     <div class="modal-top">
       <div class="gallery">
         <div class="g-main"><img id="g-main" class="voll" src="${curGal[0].src}" alt="${curGal[0].alt}" tabindex="0" role="button" title="Im Vollbild ansehen"></div>
-        <div class="g-thumbs" role="group" aria-label="Ansichten">${curGal.map((g,i)=>`<button class="g-thumb" data-g="${i}" aria-pressed="${i===0}" aria-label="${g.alt}"><img src="${i?g.src:g.src.replace('.webp','-900.webp')}" alt=""></button>`).join('')}
+        <div class="g-thumbs" role="group" aria-label="Ansichten">${curGal.map((g,i)=>`<button class="g-thumb" data-g="${i}" aria-pressed="${i===0}" aria-label="${g.alt}"><img src="${i?g.src:g.src.replace('.webp','-1200.webp')}" alt=""></button>`).join('')}
           <button class="g-thumb g-plan" data-g="plan" aria-pressed="false" aria-label="Draufsicht mit Maßen">${planeSVG(p)}</button></div>
         <p class="g-cap" id="g-cap">${curGal[0].alt}</p>
       </div>
@@ -1470,7 +1642,7 @@ function openModal(id){
     </div>
     ${rest?`<div class="modal-sec" style="padding-bottom:0"><h4>Aufbau</h4><p class="text">${rest}</p></div>`:''}
     ${p.views?`<div class="modal-sec views"><h4>Zusammengebaut und zerlegt</h4>
-      ${p.views.map((v,i)=>`<figure class="sheet${p.id==='bf1'?'':' hell-blatt'}"><img src="/${v.src}" alt="${v.alt}" loading="lazy" data-view="${i+1}"><figcaption>${v.alt}</figcaption></figure>`).join('')}
+      ${p.views.map((v,i)=>`<figure class="sheet"><img src="/${v.src}" alt="${v.alt}" width="2000" height="1375" loading="lazy" data-view="${i+1}"><figcaption>${v.alt}</figcaption></figure>`).join('')}
     </div>`:''}
     <div class="modal-sec">
       <h4>Technische Daten</h4>
@@ -1644,7 +1816,7 @@ document.addEventListener('keydown',e=>{
 const LEGAL=['impressum','datenschutz','agb','widerruf','widerrufen'];
 function route(){
   const h=location.hash.slice(1), isL=LEGAL.includes(h);
-  $('#top').hidden=isL; $('#legal').hidden=!isL;
+  $('#top').hidden=isL; $('#legal').hidden=!isL; document.documentElement.classList.toggle('recht',isL);
   document.querySelectorAll('.legal').forEach(a=>a.hidden=a.dataset.page!==h);
   if(isL){window.scrollTo(0,0);$('#kaufleiste').classList.remove('an')}
   else if(h){const el=document.getElementById(h); if(el)el.scrollIntoView()}

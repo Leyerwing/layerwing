@@ -8,8 +8,8 @@ Damit sind die Bilder in `images/spiel`, die Kacheln und der Film entstanden. Da
 | `laub` | `laub`: Zweige, Blätter, Gras, Feldfrüchte | `python3 laub.py` |
 | `boden` | `boden`: acht Böden aus der Nähe | `python3 boden.py` |
 | `rauch` | `rauch`: acht Rauchballen | `gcc -O3 -march=native -ffast-math -fopenmp puff.c -lm -o puff && ./puff`, dann `python3 enc.py` |
-| `film` | `images/fliegen/flugspiel-film`, `images/plaetze`, `images/modelle-spiel` | zuerst im Hauptordner `python3 -m http.server 8803`, dann `python3 film.py`, `python3 kacheln.py`, `python3 modelle.py`, `python3 teilen.py` |
+| `film` | `images/modelle-spiel`, `images/fliegen/teilen.jpg` | zuerst im Hauptordner `python3 -m http.server 8803`, dann `python3 modelle.py`, `python3 teilen.py`. `film.py` beschreibt die Szenen für den Film der Startseite |
 
-Die Bilder und der Film der Startseite (`index.html`) entstehen in `bilder`, siehe [bilder/LIESMICH.md](bilder/LIESMICH.md).
+Die Filme der Startseite (`index.html`) und die Kacheln der Plätze entstehen in [startfilme](startfilme/LIESMICH.md), die übrigen Standbilder in [bilder](bilder/LIESMICH.md).
 
 Gebraucht werden Python mit numpy, Pillow, opencv-python und cairocffi, für den Film dazu playwright, Google Chrome und ffmpeg.

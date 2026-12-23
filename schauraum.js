@@ -1,5 +1,5 @@
 /* LayerWing Schauraum: die fünf Modelle in Echtzeit, aus den Netzen der Konstruktion.
-   Die Seite lädt diese Datei erst, wenn jemand „In 3D“ antippt. Licht und Hintergrund stammen aus denselben Rundumbildern wie die Fotos.
+   Die Seite lädt diese Datei erst, wenn jemand „In 3D“ antippt. Das Licht stammt aus den Rundumbildern des Flugspiels, der Hintergrund wird gezeichnet und ist deshalb immer scharf.
    Die Sonne steht fest, das Flugzeug fliegt eine weite Kurve. Steht sie hinter den Flügeln, scheint sie durch die dünne Wand und zeigt das Gitter.
    Benutzung: const S=LWSchau(canvas,{an,teil,fehler}); await S.zeige('bf1'); S.zerlege(0..1); S.farbe('#hex','#hex'); S.an(true|false) */
 (function(){
@@ -33,18 +33,26 @@ vec3 CustomToneMapping(vec3 c){
   const sun=new T.DirectionalLight(0xffffff,1);scene.add(sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;
   {const c=sun.shadow.camera;c.left=c.bottom=-5.5;c.right=c.top=5.5;c.near=1;c.far=30}
   const U={uS:{value:new T.Vector3(0,1,0)},uL:{value:new T.Color()},uD:{value:.17}};
-  const sky=new T.Mesh(new T.SphereGeometry(50,32,20),new T.ShaderMaterial({uniforms:{t:{value:null},t2:{value:null},k:{value:1}},side:T.BackSide,depthWrite:false,depthTest:false,
+  /* Hintergrund ohne Bilddatei, deshalb in jeder Größe scharf: Abendhimmel als Verlauf, darunter eine Fläche mit Linien. Ein Kästchen ist eine Druckplatte, 256 mm */
+  const sky=new T.Mesh(new T.SphereGeometry(50,32,20),new T.ShaderMaterial({uniforms:{uK:{value:new T.Vector3()},uSo:{value:new T.Vector3(0,.2,-1)},uG:{value:2.5},uH:{value:3},uO:{value:0}},side:T.BackSide,depthWrite:false,depthTest:false,extensions:{derivatives:true},
     vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.0);}',
-    fragmentShader:'uniform sampler2D t,t2;uniform float k;varying vec3 d;vec3 s(sampler2D x,vec2 u){vec2 p=vec2(0.00034,0.00068);return (texture2D(x,u+p).rgb+texture2D(x,u-p).rgb+texture2D(x,u+vec2(p.x,-p.y)).rgb+texture2D(x,u+vec2(-p.x,p.y)).rgb)*0.25;}void main(){vec3 n=normalize(d);vec2 u=vec2(atan(n.x,-n.z)*0.15915494+0.5,asin(clamp(n.y,-1.0,1.0))*0.31830989+0.5);gl_FragColor=vec4(mix(s(t2,u),s(t,u),k),1.0);}'}));
+    fragmentShader:`uniform vec3 uK,uSo;uniform float uG,uH,uO;varying vec3 d;
+     float linie(vec2 p,float b){vec2 q=p/uG,w=fwidth(q),a=abs(fract(q-0.5)-0.5);vec2 l=1.0-smoothstep(w*b*0.5,w*(b*0.5+1.0),a);l*=1.0-smoothstep(vec2(0.10),vec2(0.42),w);return max(l.x,l.y);}
+     void main(){vec3 n=normalize(d),so=normalize(uSo);float az=max(dot(normalize(n.xz),normalize(so.xz)),0.0),g=pow(az,3.0),h=max(n.y,0.0);
+      vec3 rand=mix(vec3(0.545,0.520,0.505),vec3(0.900,0.735,0.560),g),oben=mix(vec3(0.330,0.375,0.440),vec3(0.420,0.430,0.460),g);
+      vec3 c=mix(rand,oben,1.0-exp(-h*3.1));c+=vec3(1.0,0.86,0.62)*(0.20*pow(max(dot(n,so),0.0),22.0)+0.42*pow(max(dot(n,so),0.0),380.0));
+      if(n.y<0.0){float t=(uK.y+uH)/-n.y;vec2 p=uK.xz+n.xz*t;float e=length(p),f=1.0-exp(-e*0.030);
+       vec3 bo=mix(vec3(0.150,0.152,0.138),vec3(0.300,0.250,0.190),g*0.55*smoothstep(0.0,40.0,e));bo*=1.0-0.42*exp(-e*e/(uH*uH*1.6))*(0.35+0.65*uO);
+       bo+=linie(p,1.0)*mix(vec3(0.105,0.104,0.092),vec3(0.20,0.16,0.11),g*0.5);c=mix(bo,c,f*smoothstep(0.0,1.0,f));}
+      c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-0.5)/255.0;gl_FragColor=vec4(c,1.0);}`}));
   const auf=new T.HemisphereLight(0xDCE6F5,0xB9A98C,0);scene.add(auf);
   sky.frustumCulled=false;sky.renderOrder=-9;scene.add(sky);
   const bild=u=>new Promise((ok,no)=>{const i=new Image();i.decoding='async';i.onload=()=>ok(i);i.onerror=()=>no(new Error(u));i.src=u});
   const pm=new T.PMREMGenerator(renderer);
-  /* Rundumbild als Hintergrund, dazu ein kleines Lichtbild (Wurzelkodierung, bis Helligkeit 8) für die Spiegelungen */
+  /* kleines Lichtbild (Wurzelkodierung, bis Helligkeit 8) für die Spiegelungen */
   async function ort(n){
     const O=ORTE[n];if(O.env)return O;
-    const [a,b]=await Promise.all([bild('/images/rundum/'+n+'.webp'),bild('/images/rundum/'+n+'-licht.webp')]);
-    const x=new T.Texture(a);x.minFilter=x.magFilter=T.LinearFilter;x.generateMipmaps=false;x.wrapS=T.RepeatWrapping;x.needsUpdate=true;O.tex=x;
+    const b=await bild('/images/rundum/'+n+'-licht.webp');
     const c=document.createElement('canvas');c.width=b.width;c.height=b.height;const g=c.getContext('2d');g.drawImage(b,0,0);const p=g.getImageData(0,0,c.width,c.height).data,N=c.width*c.height,h=!!T.DataUtils,f=h?new Uint16Array(N*4):new Float32Array(N*4);
     for(let i=0;i<N*4;i++){const v=(i&3)===3?1:Math.pow(p[i]/255,2)*8;f[i]=h?T.DataUtils.toHalfFloat(v):v}
     const d=new T.DataTexture(f,c.width,c.height,T.RGBAFormat,h?T.HalfFloatType:T.FloatType);d.mapping=T.EquirectangularReflectionMapping;d.minFilter=d.magFilter=h?T.LinearFilter:T.NearestFilter;d.flipY=true;d.needsUpdate=true;
@@ -252,10 +260,10 @@ vec3 CustomToneMapping(vec3 c){
     orbit+=(orbitZ-orbit)*(1-Math.exp(-dt*12));tilt+=(tiltZ-tilt)*(1-Math.exp(-dt*12));
     const a=yaw+BASIS+orbit,el=clamp(START.t+tilt+(.62-Math.max(0,START.t)*.85)*k,-.5,1.25),asp=camera.aspect,weit=Math.max(M.gr.z,M.gr.x*(asp<1.1?1.12:1)),f=Math.tan(camera.fov*Math.PI/360),d0=weit*(.5+.08*k)/(f*Math.min(asp*.97,1.42))+M.gr.x*.25,d=d0*(1+(asp<1.1?.16:.24)*k);
     dKam=dKam&&dt?dKam+(d-dKam)*(1-Math.exp(-dt*6)):d;
-    camera.position.set(Math.sin(a)*Math.cos(el)*dKam,Math.sin(el)*dKam,Math.cos(a)*Math.cos(el)*dKam);camera.lookAt(0,.05+.42*k,0);auf.intensity=.55*k;
+    camera.position.set(Math.sin(a)*Math.cos(el)*dKam,Math.sin(el)*dKam,Math.cos(a)*Math.cos(el)*dKam);camera.lookAt(0,.05+.42*k,0);auf.intensity=.55*k+(START.t>0?.42*(1-k):0);
     if(kv!==k){kv=k;blick()}
     sun.position.copy(U.uS.value).multiplyScalar(14);
-    renderer.render(scene,camera);
+    sky.material.uniforms.uK.value.copy(camera.position);sky.material.uniforms.uO.value=k;renderer.render(scene,camera);
   }
   /* Blick anfangs gegen die Sonne: Nase 138 Grad neben der Sonne, Kamera ihr gegenüber */
   let BASIS=0;
@@ -263,7 +271,7 @@ vec3 CustomToneMapping(vec3 c){
   let pxr=1,stufe=0,kv=0;
   /* unten liegt am Rechner die Leiste über dem Bild: das zerlegte Modell rückt dafür höher */
   const blick=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;camera.setViewOffset(w,h,0,h*(w<620?.045:.02+.05*kv),w,h)};
-  const size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;pxr=Math.min(window.devicePixelRatio||1,coarse?1.6:2,Math.sqrt(2.3e6/(w*h)))*[1,.8,.8,.62][stufe];renderer.setPixelRatio(pxr);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<620?34:30;blick();if(cur&&!raf)frame(0)};
+  const size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;pxr=Math.min(window.devicePixelRatio||1,coarse?2.4:2,Math.sqrt(3.7e6/(w*h)))*[1,.8,.8,.62][stufe];renderer.setPixelRatio(pxr);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<620?34:30;blick();if(cur&&!raf)frame(0)};
   if(window.ResizeObserver)new ResizeObserver(size).observe(canvas);else window.addEventListener('resize',size);
 
   /* ---- Hand anlegen: ziehen dreht, beim zerlegten Modell sagt ein Teil seinen Namen ---- */
@@ -291,9 +299,9 @@ vec3 CustomToneMapping(vec3 c){
     async zeige(id){
       const M=MODELS.find(m=>m.id===id),O=await ort(M.ort||id===M.id&&ORT_VON[id]);await build(M);
       const erst=!cur;if(cur&&cur!==M)cur.plane.visible=false;markieren(null);
-      const alt=sky.material.uniforms.t.value;sky.material.uniforms.t2.value=alt||O.tex;sky.material.uniforms.t.value=O.tex;sky.material.uniforms.k.value=1;
+      sky.material.uniforms.uSo.value.set(...O.sun);
       scene.environment=O.env;U.uS.value.set(...O.sun).normalize();const c=new T.Color(...O.farbe);sun.color.copy(c);sun.intensity=O.kraft;U.uL.value.copy(c).multiplyScalar(O.kraft);renderer.toneMappingExposure=O.bel;
-      cur=M;M.plane.visible=true;ex=exZ=0;aufstellen(O);orbit=orbitZ=tilt=tiltZ=vo=0;ft=0;dKam=0;ankunft=reduce||erst?1:0;size();frame(0);takt();
+      cur=M;M.plane.visible=true;{const u=sky.material.uniforms;u.uG.value=256*M.model.getWorldScale(new T.Vector3()).x;u.uH.value=Math.max(M.gr.x,M.gr.z)*.42}ex=exZ=0;aufstellen(O);orbit=orbitZ=tilt=tiltZ=vo=0;ft=0;dKam=0;ankunft=reduce||erst?1:0;size();frame(0);takt();
     },
     zerlege(v){exZ=clamp(v,0,1);if(exZ<.3){markieren(null);opt.teil&&opt.teil(null)}if(!raf){ex=exZ;frame(0)}},
     farbe(a,b){M_.rumpf.color.copy(lin(a));M_.haut.color.copy(lin(a));M_.heck.color.copy(lin(a));M_.ruder.color.copy(lin(b));if(!raf)frame(0)},

@@ -1,0 +1,35 @@
+# Filme der Startseite
+
+Alle Filme sind mit Blender (Cycles) aus den Netzen in `data/*.json` gerechnet, der Film zum Flugspiel ist im echten Spiel aufgenommen.
+Jeder Film hat 60 gerechnete Bilder je Sekunde und liegt so groß vor, dass er auf einem 1440er Bildschirm Punkt für Punkt passt.
+
+| Datei in `images/film` | Szene | Bilder | Inhalt |
+| --- | --- | --- | --- |
+| `auftakt-…` | `auftakt_quer` | 600 + 72 | BF1 im Gegenlicht, Schleife von 10 s |
+| `auftakt-hoch-…` | `auftakt_hoch` | 600 + 72 | dasselbe im Hochformat für Handys |
+| `buehne-…` | `buehne_bf1` | 480 + 72 | BF1 im Fotolicht, Schleife von 8 s |
+| `fluegel-…` | `fluegel_waechst` | 348 | der Außenflügel wächst auf der Platte |
+| `bauen-…` | `bau_breit` | 330 | die Teile finden zusammen |
+| `spiel-…` | `spielfilm.py` | 600 | sechs Szenen aus dem Flugspiel |
+| `schluss-…` | `schluss_breit` | 480 + 72 | hinter dem BF1 her in den Abend, Schleife von 8 s |
+
+Dazu kommen die fünf Druckplatten (`platte_1` bis `platte_5`, je 150 Bilder) und die Fotos der anderen Modelle (`foto_busch`, `foto_f2`, `foto_c160`, `foto_vl3`).
+Auch die Ansichten in den Datenblättern (zusammengebaut, zerlegt, Haube offen) kommen von hier: `szenen_blatt.py`, 15 Bilder in 2000 × 1375 vor demselben dunklen Grund.
+
+## Arbeitsordner
+
+Ein Ordner außerhalb des Projekts mit `py/` (dieser Ordner), `data/` (Kopie aus dem Hauptordner), `seite/` (Kopie der Webseite, nur für `spielfilm.py`), `log/`, `out/` und `film/seite/`.
+Gerechnet wurde unter Windows mit Blender 5.3 und einer RTX 5070, je Bild etwa zwei Sekunden. Für Probebilder reicht `bpy` auf dem Prozessor:
+`AUS=out/probe python3 py/lauf.py auftakt_quer 640 360 8 0,300`
+
+## Ablauf
+
+1. `schlange.py` arbeitet `schlange.json` ab: rechnet jede Szene mit `lauf.py` und macht Platz, sobald ein Spiel läuft. Das Ergebnis sind EXR-Dateien, Licht und Farbe bleiben also änderbar.
+2. `seitenfilm.py <name>` entwickelt sie mit `entwickeln.py` (Glühen, Kontrast, Farbe) und schreibt mit `kodieren.py` die Größen aus `filme.json`.
+   Bei Schleifen wird Bild 600 + i in Bild i übergeblendet, und der Film ist eine halbe Sekunde länger als sein Umlauf. Diese Zeit braucht die Webseite, um ohne Ruck auf den zweiten Abspieler zu wechseln.
+3. `bilder.py <name>` macht daraus die Standbilder und die kleinen Filme der Druckplatten.
+4. `mobil.sh spiel,fluegel,buehne,schluss` schneidet aus den großen Filmen die Fassungen fürs Handy (`…-mobil-1296.mp4`): derselbe Ausschnitt, den das Handy zeigt, bei halber Dateigröße.
+5. `seitenprobe.py chrome 2545 1300 1 0` geht im echten Browser alle Filme durch: welche Datei, wie groß, wie gleichmäßig. `seitenprobe.py edge 390 844 3 1` macht dasselbe in Handygröße.
+   `laufprobe.py` misst einen einzelnen Film länger.
+
+Die Landschaft steht in `landschaft.py`, die Kamerafahrten stehen in `szenen_seite.py`, die Datenblattbilder in `szenen_blatt.py`, die übrigen Bauteile in `szenen.py`.

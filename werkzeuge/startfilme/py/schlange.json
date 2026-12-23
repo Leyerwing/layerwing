@@ -1,0 +1,332 @@
+[
+{
+"cmd": [
+"$PY",
+"$W/py/spielfilm.py",
+"kacheln"
+],
+"fertig": "out/kacheln/fertig.txt",
+"name": "kacheln",
+"hart": 1
+},
+{
+"cmd": [
+"$PY",
+"$W/py/spielfilm.py",
+"film"
+],
+"fertig": "out/spiel/fertig.txt",
+"name": "spielfilm",
+"hart": 1
+},
+{
+"n": "fluegel_waechst",
+"b": 2560,
+"h": 1440,
+"s": 72,
+"von": 0,
+"bis": 347,
+"aus": "fw",
+"f": "exr"
+},
+{
+"n": "bau_breit",
+"b": 2560,
+"h": 1440,
+"s": 72,
+"von": 0,
+"bis": 329,
+"aus": "bb",
+"f": "exr"
+},
+{
+"n": "platte_1",
+"b": 640,
+"h": 640,
+"s": 96,
+"von": 0,
+"bis": 149,
+"aus": "p1",
+"f": "alpha"
+},
+{
+"n": "platte_2",
+"b": 640,
+"h": 640,
+"s": 96,
+"von": 0,
+"bis": 149,
+"aus": "p2",
+"f": "alpha"
+},
+{
+"n": "platte_3",
+"b": 640,
+"h": 640,
+"s": 96,
+"von": 0,
+"bis": 149,
+"aus": "p3",
+"f": "alpha"
+},
+{
+"n": "platte_4",
+"b": 640,
+"h": 640,
+"s": 96,
+"von": 0,
+"bis": 149,
+"aus": "p4",
+"f": "alpha"
+},
+{
+"n": "platte_5",
+"b": 640,
+"h": 640,
+"s": 96,
+"von": 0,
+"bis": 149,
+"aus": "p5",
+"f": "alpha"
+},
+{
+"n": "foto_bf1",
+"b": 2400,
+"h": 1500,
+"s": 320,
+"von": 0,
+"bis": 0,
+"aus": "foto_bf1",
+"f": "exr"
+},
+{
+"n": "foto_busch",
+"b": 2400,
+"h": 1500,
+"s": 320,
+"von": 0,
+"bis": 0,
+"aus": "foto_busch",
+"f": "exr"
+},
+{
+"n": "foto_f2",
+"b": 2400,
+"h": 1500,
+"s": 320,
+"von": 0,
+"bis": 0,
+"aus": "foto_f2",
+"f": "exr"
+},
+{
+"n": "foto_c160",
+"b": 2400,
+"h": 1500,
+"s": 320,
+"von": 0,
+"bis": 0,
+"aus": "foto_c160",
+"f": "exr"
+},
+{
+"n": "foto_vl3",
+"b": 2400,
+"h": 1500,
+"s": 320,
+"von": 0,
+"bis": 0,
+"aus": "foto_vl3",
+"f": "exr"
+},
+{
+"n": "blatt_bf1_gesamt",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_bf1_gesamt",
+"f": "alpha"
+},
+{
+"n": "blatt_bf1_hinten",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_bf1_hinten",
+"f": "alpha"
+},
+{
+"n": "blatt_bf1_explosion",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_bf1_explosion",
+"f": "alpha"
+},
+{
+"n": "blatt_busch_gesamt",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_busch_gesamt",
+"f": "alpha"
+},
+{
+"n": "blatt_busch_explosion",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_busch_explosion",
+"f": "alpha"
+},
+{
+"n": "blatt_f2_gesamt",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_f2_gesamt",
+"f": "alpha"
+},
+{
+"n": "blatt_f2_heck",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_f2_heck",
+"f": "alpha"
+},
+{
+"n": "blatt_f2_explosion",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_f2_explosion",
+"f": "alpha"
+},
+{
+"n": "blatt_c160_gesamt",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_c160_gesamt",
+"f": "alpha"
+},
+{
+"n": "blatt_c160_explosion",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_c160_explosion",
+"f": "alpha"
+},
+{
+"n": "blatt_c160_haube",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_c160_haube",
+"f": "alpha"
+},
+{
+"n": "blatt_c160_klappe",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_c160_klappe",
+"f": "alpha"
+},
+{
+"n": "blatt_vl3_gesamt",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_vl3_gesamt",
+"f": "alpha"
+},
+{
+"n": "blatt_vl3_explosion",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_vl3_explosion",
+"f": "alpha"
+},
+{
+"n": "blatt_vl3_haube",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_vl3_haube",
+"f": "alpha"
+},
+{
+"n": "schluss_breit",
+"b": 2560,
+"h": 1440,
+"s": 128,
+"von": 0,
+"bis": 551,
+"aus": "se",
+"f": "exr"
+},
+{
+"n": "buehne_bf1",
+"b": 1920,
+"h": 1200,
+"s": 128,
+"von": 0,
+"bis": 551,
+"aus": "bu",
+"f": "exr"
+},
+{
+"n": "auftakt_quer",
+"b": 2560,
+"h": 1440,
+"s": 128,
+"von": 0,
+"bis": 671,
+"aus": "aq",
+"f": "exr"
+},
+{
+"n": "auftakt_hoch",
+"b": 1296,
+"h": 2304,
+"s": 128,
+"von": 0,
+"bis": 671,
+"aus": "ah",
+"f": "exr"
+}
+]
