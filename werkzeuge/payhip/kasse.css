@@ -1,0 +1,18 @@
+/* LayerWing: Kasse bei Payhip */
+:root{--global-bg-body-default:#F3F2EC;--global-bg-base-default:#E8E7DF;--global-border-regular-default:#D5D3C8;--global-content-regular-default:#131412;--global-content-subdued-default:#5F6058;--global-primary-general-default:#131412;--global-primary-buttonBg-default:#F4C61F;--global-primary-buttonBg-hover:#E3B616;--global-primary-buttonBg-pressed:#D0A50F;--global-primary-buttonBg-pressed-box-shadow:rgba(244,198,31,.45);--global-primary-buttonText-default:#17150A;--global-disabled-buttonBg-default:#DDDCD3;--checkbox-border-base-default:#7C7D73;--border-radius-medium:12px}
+body{background-color:#F3F2EC}
+.header{min-height:190px;border-bottom:0;align-items:center;background-color:#1B1D19}
+.header .inner{max-width:none;padding:0 2rem 0 max(2rem,calc(50vw - 550px))}
+.header .logo-image img{display:block;width:auto;height:46px;max-width:none;max-height:none}
+.split-view .split-view-secondary{border-left:0}
+.form-control,.form-select{border-color:#CFCDC1;border-radius:10px;background-color:#FFFFFF;color:#131412}
+.form-control:focus,.form-select:focus{border-color:#131412;box-shadow:0 0 0 3px rgba(244,198,31,.55)}
+.form-check-input:checked{background-color:#131412;border-color:#131412}
+.form-check-input:focus{border-color:#131412;box-shadow:0 0 0 3px rgba(244,198,31,.55)}
+.coupon-segment .coupon-code-apply-button{border-radius:10px}
+.cart-items-segment .cart-item-row .product-thumbnail-wrapper{width:92px;height:92px}
+.cart-items-segment .cart-item-row .product-meta,.cart-items-segment .cart-item-row .product-price{font-weight:600}
+.cart-totals-segment .line-item-total{border-top:1px solid #CBC9BD;padding-top:1.1rem}
+.footer-segment a{color:#131412}
+.page-editor-trigger-button{color:#17150A}
+@media (max-width:1000px){.header{min-height:124px}.header .inner{padding:0 1.5rem}.header .logo-image img{height:32px}}
