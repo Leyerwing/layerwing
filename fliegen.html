@@ -600,7 +600,9 @@ if(GL2){const S=coarse?256:512,nm=coarse?'boden-k':'boden',none=new T.DataTextur
 const DETG=GL2?`uniform highp sampler2DArray uDt;
  const vec3 DAX[12]=vec3[12](vec3(-0.305,0.247,-0.217),vec3(-0.080,0.104,-0.212),vec3(-1.070,-0.509,1.667),vec3(-0.008,-0.006,0.039),vec3(-0.089,0.012,0.133),vec3(-0.027,-0.015,0.113),vec3(-0.014,-0.001,0.029),vec3(-0.497,0.312,-0.430),vec3(-0.086,0.008,0.146),vec3(-0.050,0.012,0.061),vec3(-0.094,0.010,0.145),vec3(-0.052,0.022,0.028));
  vec4 dtQ(vec2 u,float L){return texture(uDt,vec3(u,L));}
- vec3 dtC(vec4 q,int L){return (4.0*q.r*q.r)*exp(DAX[L]*(q.g*2.0-1.0));}`:'';
+ vec3 dtC(vec4 q,int L){return (4.0*q.r*q.r)*exp(DAX[L]*(q.g*2.0-1.0));}
+ /* Wiese: damit sie auch aus der Höhe Halme und Büschel zeigt statt eines verwischten Grüns, wächst die Kachel mit dem Abstand in Stufen; zwei Stufen werden überblendet */
+ vec4 wiQ(vec2 p,float l,vec2 gx,vec2 gy,float L,float S){float a=l*2.4,s=exp2(-l)/S;mat2 m=mat2(cos(a),-sin(a),sin(a),cos(a));vec4 q=textureGrad(uDt,vec3(m*p*s+l*0.37,L),m*gx*s,m*gy*s);q.ba=0.502+(q.ba-0.502)*m;return q;}`:'';
 /* Wolkenschatten ziehen langsam über Tal, Platz und Bahn. Aus der Nähe bekommt der Boden eine zweite, feinere Körnung und ein leichtes Relief,
    damit Wiese und Fels nicht wie glatte Flächen wirken. */
 const CSU={uCs:{value:null},uCt:{value:0},uZo:{value:1},uTu:{value:1}};      /* uZo: unter 1, wenn die Kamera heranzoomt */
@@ -755,7 +757,10 @@ const LIGHT={at:()=>1};let TERC=null;const HT={U:{uHt:{value:null},uHv:{value:nu
     if(gMix>0.5&&gArt>0.5){bL=gArt>3.5?10.0:gArt>2.5?3.0:gArt>1.5?1.0:2.0;if(gArt<3.5)dP=gRow;}
     if(bea>0.5)bL=6.0;${BASE==='wueste'?'else if(bL>5.5&&bL<6.5&&nB.g+0.35*(nC.r-0.5)>0.44)bL=11.0;':''}${BASE==='alpen'?'else if(belt>0.62+0.3*(nC.g-0.5))bL=7.0;':''}
     int bI=int(bL+0.5);float dS=bI==6?8.0:bI==7?4.3:bI==3?7.0:bI==10?5.4:bI==1?7.5:bI==11?9.6:6.2,nv=1.0-smoothstep(120.0,700.0,camD);
-    vec4 q1=dtQ(dP/dS,bL);vec3 dt=dtC(q1,bI);if(bI==2)dt.b=min(dt.b,dt.g);if(bI==7)dt=mix(vec3(1.0),mix(vec3(dot(dt,vec3(0.3,0.6,0.1))),dt,0.28),0.66);float rip=1.0;if(bI==6){rip=mix(0.22,1.0,smoothstep(0.4,0.62,nB.r*0.7+nC.g*0.3))*(1.0-0.92*smoothstep(60.0,480.0,camD));dt=mix(vec3(1.0),dt,rip);}
+    vec4 q1;vec3 dt;
+    if(bI==0||bI==7){float lv=clamp(log2(max(camD,1.0)/24.0),0.0,4.5),l0=floor(lv),lf=smoothstep(0.1,0.9,lv-l0);vec2 gx=dFdx(P),gy=dFdy(P);float La=l0<0.5?bL:0.0;vec4 qa=wiQ(P,l0,gx,gy,La,dS),qb=wiQ(P,l0+1.0,gx,gy,0.0,dS);
+     q1=mix(qa,qb,lf);dt=1.0+(mix(dtC(qa,int(La+0.5)),dtC(qb,0),lf)-1.0)*(1.0-0.55*smoothstep(160.0,900.0,camD))/sqrt(lf*lf+(1.0-lf)*(1.0-lf));}
+    else{q1=dtQ(dP/dS,bL);dt=dtC(q1,bI);}if(bI==2)dt.b=min(dt.b,dt.g);if(bI==7)dt=mix(vec3(1.0),mix(vec3(dot(dt,vec3(0.3,0.6,0.1))),dt,0.28),0.66);float rip=1.0;if(bI==6){rip=mix(0.22,1.0,smoothstep(0.4,0.62,nB.r*0.7+nC.g*0.3))*(1.0-0.92*smoothstep(60.0,480.0,camD));dt=mix(vec3(1.0),dt,rip);}
     ${coarse?'':'{vec4 q2=texture(uDt,vec3(mat2(0.8,-0.6,0.6,0.8)*P/(dS*5.7)+0.37,bL),bI==5||bI==6||bI==11?0.0:3.6);dt*=mix(vec3(1.0),dtC(q2,bI),bI==3?0.12:0.8);}'}
     tc*=mix(vec3(1.0),dt,veg*(bI==0||bI==2?0.8:0.9)+(1.0-sn)*(1.0-rk)*(1.0-veg)*(bI==3?0.4:0.9));dNw=vec3(q1.b-0.502,0.0,q1.a-0.502)*(1.0-rk)*(1.0-sn)*nv*rip*(bI==3?0.45:bI==6||bI>9?1.5:0.7);
     if(sn>0.02){vec4 s1=dtQ(mat2(0.8,-0.6,0.6,0.8)*P/21.0,6.0),s2=dtQ(P/129.0,6.0);float fl=sn*(1.0-smoothstep(0.05,0.24,slope));tc*=mix(vec3(1.0),dtC(s1,6)*dtC(s2,6),0.16*fl);dNw+=(vec3(s1.b-0.502,0.0,s1.a-0.502)*0.6*nv+vec3(s2.b-0.502,0.0,s2.a-0.502)*0.34)*fl;}
@@ -772,7 +777,7 @@ const LIGHT={at:()=>1};let TERC=null;const HT={U:{uHt:{value:null},uHv:{value:nu
     float fine=(texture2D(uNz,P/2.7,0.3).r-0.5)*0.11*(1.0-smoothstep(6.0,110.0,camD))+(texture2D(uNz,P/13.0,0.3).g-0.5)*0.07*(1.0-smoothstep(40.0,420.0,camD));
     float wind=(texture2D(uNz,(P+vec2(4.2,10.2)*uCt)/290.0).b-0.5)*0.12*(1.0-smoothstep(500.0,1800.0,camD));
     float graz=pow(1.0-max(dot(normalize(vWn),vd),0.0),3.0),tow=smoothstep(-0.3,0.9,dot(-normalize(vd.xz),normalize(uSunW.xz)));
-    ${!GL2?'':coarse?'tc*=1.0-0.2*uTu*veg*(1.0-smoothstep(34.0,130.0,camD));':'tc*=1.0-0.42*uTu*veg*(1.0-smoothstep(70.0,205.0,camD/uZo));'}tc=mix(tc,tc*(1.0+fine+wind)*(1.0+graz*max(tow,0.0)*vec3(2.5,2.2,0.8))+uShn*graz*tow*0.10,veg);}
+    ${!GL2?'':coarse?'tc*=1.0-0.12*uTu*veg*(1.0-smoothstep(30.0,95.0,camD));':'tc*=1.0-0.42*uTu*veg*(1.0-smoothstep(70.0,205.0,camD/uZo));'}tc=mix(tc,tc*(1.0+fine+wind)*(1.0+graz*max(tow,0.0)*vec3(2.5,2.2,0.8))+uShn*graz*tow*0.10,veg);}
    diffuseColor.rgb*=tc*(1.0-0.3*texture2D(uCs,(P+vec2(uCt*7.0,uCt*3.0))/4300.0).r);`);
   /* Relief: die Neigung kommt aus drei Abtastungen des Rauschens, nicht aus Bildschirm-Ableitungen; so bleibt der Fels auch in der Ferne ruhig */
   f=f.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
@@ -1342,16 +1347,18 @@ WOOD.update=()=>{const c=cam.position,L=WOOD.last;if(!LAUB.on||!WOOD.sets||Math.
 /* ---------- Gras und Feldfrüchte rund um die Kamera ----------
    Büschel in einem Quadrat, das mit der Kamera mitwandert: was hinten herausfällt, kommt vorne wieder herein, jedes Büschel bleibt dabei an seinem Platz auf dem Feld.
    Höhe, Fruchtart und Farbe holt sich jedes Büschel selbst aus dem Gelände. Der Wind läuft in Wellen darüber, unter dem Flugzeug legt es sich. ---------- */
+const GRH=[9,22];      /* zwischen diesen Höhen der Kamera blenden die Büschel aus */
 const GRAS={sets:[],U:null,nah:{value:new T.Vector3()}};      /* nah: Mitte des dichten Grases, dort bleibt das weite Gras weg; y: wie viel vom dichten Gras steht, aus der Höhe keins */
 WOOD.grass=()=>{if(!GL2||SC.ship&&true)return;
- const U=GRAS.U=Object.assign({uNz:{value:NOISE},uPl:{value:new T.Vector4(0,1e5,0,0)},uCam:{value:new T.Vector3()},uS0:{value:sun.shadow.map.texture},uM0:{value:sun.shadow.matrix},uB0:{value:0},uTe:{value:1},uT:ZEIT.uT},LAUB.U,SHD.U,HT.U,TERC);if(FLD.on)U.uRnd={value:FLD.tex};
- const mk=(n,R,k,R0)=>{const g=new T.InstancedBufferGeometry(),P=[],I=[];for(let q=0;q<2;q++){const o=P.length/3;for(const [x,y] of [[-.5,0],[0,0],[.5,0],[.5,1],[0,1],[-.5,1]])P.push(x,y,q);I.push(o,o+1,o+4,o,o+4,o+5,o+1,o+2,o+3,o+1,o+3,o+4)}
-  g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setIndex(I);const B=new Float32Array(n*4),m=Math.ceil(Math.sqrt(n));
+ const U=GRAS.U=Object.assign({uNz:{value:NOISE},uPl:{value:new T.Vector4(0,1e5,0,0)},uCam:{value:new T.Vector3()},uS0:{value:sun.shadow.map.texture},uM0:{value:sun.shadow.matrix},uB0:{value:0},uTe:{value:1},uNah:{value:1},uT:ZEIT.uT},LAUB.U,SHD.U,HT.U,TERC);if(FLD.on)U.uRnd={value:FLD.tex};
+ const mk=(n,R,k,R0)=>{const m=Math.round(Math.sqrt(n));n=m*m;const g=new T.InstancedBufferGeometry(),P=[],I=[];      /* genau ein Quadrat voll: fehlt auch nur eine Reihe, zieht sich eine kahle Furche durch die Wiese */
+  for(let q=0;q<2;q++){const o=P.length/3;for(const [x,y] of [[-.5,0],[0,0],[.5,0],[.5,1],[0,1],[-.5,1]])P.push(x,y,q);I.push(o,o+1,o+4,o,o+4,o+5,o+1,o+2,o+3,o+1,o+3,o+4)}
+  g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setIndex(I);const B=new Float32Array(n*4);
   /* auf einem gestörten Raster, zufällig gemischt: so lässt sich die Zahl der Büschel senken, ohne dass Löcher entstehen */
   const ord=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(hash(i,k*7.1)*(i+1));const t=ord[i];ord[i]=ord[j];ord[j]=t}
   for(let i=0;i<n;i++){const c=ord[i];B[i*4]=((c%m)+hash(i,1.9+k))/m*2*R;B[i*4+1]=(Math.floor(c/m)+hash(i,2.3+k))/m*2*R;B[i*4+2]=hash(i,5.7);B[i*4+3]=hash(i,8.1)}
   g.setAttribute('aB',new T.InstancedBufferAttribute(B,4));g.instanceCount=n;
-  const mt=new T.ShaderMaterial({side:T.DoubleSide,uniforms:Object.assign({},U,{uR:{value:new T.Vector4(R,R0*.62,R0*.9,k)},uC:{value:new T.Vector3()},uN:GRAS.nah}),vertexShader:`attribute vec4 aB;uniform vec3 uC,uCam,uN;uniform vec4 uPl,uR;uniform float uT,uTe;uniform sampler2D uNz;uniform mat4 uM0;varying vec2 vU;varying vec3 vL,vS;varying vec4 vF;
+  const mt=new T.ShaderMaterial({side:T.DoubleSide,uniforms:Object.assign({},U,{uR:{value:new T.Vector4(R,R0*.62,R0*.9,k)},uC:{value:new T.Vector3()},uN:GRAS.nah}),vertexShader:`attribute vec4 aB;uniform vec3 uC,uCam,uN;uniform vec4 uPl,uR;uniform float uT,uTe,uNah;uniform sampler2D uNz;uniform mat4 uM0;varying vec2 vU;centroid varying vec3 vL;varying vec3 vS;varying vec4 vF;
    uniform vec3 uGa,uGb,uGd,uFo,uShn;uniform vec4 uBelt,uMix,uLake,uLv;uniform vec2 uRs,uSnow;uniform float uVeg;
    ${GRUEN}
    ${HT.glsl}
@@ -1360,11 +1367,10 @@ WOOD.grass=()=>{if(!GL2||SC.ship&&true)return;
    void main(){gl_Position=vec4(2.0,2.0,2.0,1.0);vL=vec3(0.0);vS=vec3(9.0);vU=vec2(0.0);vF=vec4(0.0);
     float R=uR.x,k=uR.w;vec2 p=mod(aB.xy*(R/${R.toFixed(1)})-uC.xz+R,2.0*R)-R+uC.xz;float dc=distance(p,uC.xz),fd=1.0-smoothstep(R*${coarse?'0.5':'0.7'},R*0.97,dc);if(uR.z>0.0)fd*=mix(1.0,smoothstep(uR.y,uR.z,distance(p,uN.xz)),uN.y);else if(aB.z>=uN.y)return;
     ${coarse?'':'if(uR.z>0.0)'}{if(fract(aB.w*7.13+aB.z*3.7)<smoothstep(R*${coarse?'0.35':'0.22'},R*0.97,dc)&&length((p-uLake.xy)/uLake.zw)>1.5)return;}      // nach außen werden es immer weniger Büschel
-    fd*=uTe;if(fd<=0.02)return;
+    fd*=uTe;if(fd<=0.02${FLD.on?'':'||uNah<=0.01'})return;
     if(abs(p.x)<${(RW.wid/2+.35).toFixed(2)}&&abs(p.y)<${(RW.len/2+.3).toFixed(2)})return;bool kurz=abs(p.x)<${(RW.wid/2+40).toFixed(1)}&&abs(p.y)<${(RW.len/2+38).toFixed(1)};
     if(max(abs(p.x),abs(p.y))>3600.0||(abs(p.x-112.0)<28.6&&abs(p.y-332.0)<37.6)||(p.x>45.0&&p.x<85.0&&p.y>281.0&&p.y<358.0))return;
     float h=hoehe(p),hx=hoehe(p+vec2(5.0,0.0)),hz=hoehe(p+vec2(0.0,5.0));vec3 gn=normalize(vec3(h-hx,5.0,h-hz));if(h<${(WATER>-1e5?WATER+.5:-1e6).toFixed(1)}||gn.y<0.8)return;
-    {float ho=cameraPosition.y-h;${coarse?'':'float hx=smoothstep(28.0,64.0,ho);'}fd*=1.0-smoothstep(${coarse?'0.38,0.66':'mix(0.42,0.14,hx),mix(0.74,0.40,hx)'},ho/distance(cameraPosition,vec3(p.x,h,p.y)))*smoothstep(${coarse?'9.0,19.0':'22.0,40.0'},ho);if(fd<=0.03)return;}
     vec4 nA=textureLod(uNz,p/2300.0,0.0),nB=textureLod(uNz,p/410.0+0.37,0.0),nC=textureLod(uNz,p/83.0+0.11,0.0);
     /* Grundfarbe der Wiese wie im Gelände */
     vec3 tc=mix(uGa,uGb,smoothstep(0.25,0.75,nA.r));tc=mix(tc,uGd,smoothstep(0.45,0.9,nB.r)*0.5);tc*=(0.9+0.2*nC.b)*uVeg;
@@ -1385,8 +1391,10 @@ WOOD.grass=()=>{if(!GL2||SC.ship&&true)return;
     ${WATER>-1e5&&!SC.sea?`{float ld=length((p-uLake.xy)/uLake.zw);if(ld<1.5){if(h<${(WATER+2.2).toFixed(1)}&&aB.w>0.25){cell=5.0;H=1.9+1.1*aB.z;W=1.7;mean=vec3(0.092,0.093,0.037);tc=vec3(0.24,0.25,0.11);}else if(ty>0.5&&h<${(WATER+3.4).toFixed(1)})return;}}`:''}
     ${SC.sea?`if(p.x+780.0+170.0*sin(p.y/900.0)+80.0*sin(p.y/310.0+1.3)+(aB.z-0.5)*120.0<290.0&&h+(nC.r-0.5)*4.5+(aB.z-0.5)*2.4<${(WATER+6).toFixed(1)}){if(aB.w<0.74)return;cell=4.0;mean=vec3(0.175,0.134,0.071);tc=vec3(0.3,0.3,0.17);H*=1.15;}`:''}
     if(kurz){${BASE==='wueste'?'if(aB.w<0.8)return;H*=0.5;':'H=0.19+0.13*aB.z;W=0.8;cell=0.0;mean=vec3(0.047,0.068,0.019);tc=mix(uGa,uGb,0.62)*uVeg*(1.02+0.2*nC.b);'}}
+    float hf=1.0;if(ty<0.5){float ho=cameraPosition.y-h,th=fract(aB.w*9.71+aB.z*5.33)*0.84;hf=uNah*(1.0-smoothstep(${coarse?'0.38,0.66':'0.34,0.62'},ho/distance(cameraPosition,vec3(p.x,h,p.y)))*smoothstep(${coarse?'7.0,15.0':'5.0,13.0'},ho));
+     hf=smoothstep(th,th+0.16,hf);if(hf<=0.02)return;}      // Wiese: aus der Höhe und steil von oben verschwindet ein Büschel nach dem anderen
     bool st=cell<0.5&&(k>1.5||kurz||fract(aB.z*7.3+aB.w*3.1)>0.70);if(st)W*=${coarse?'1.15':'k>1.5?1.12:1.45'};
-    H*=(0.78+0.5*nC.r)*mix(0.35,1.0,fd)*mix(1.0,1.18,step(1.5,k));W*=k;
+    H*=(0.78+0.5*nC.r)*mix(0.35,1.0,fd)*mix(1.0,1.18,step(1.5,k))*hf;W*=k*(0.4+0.6*hf);
     float a=aB.w*6.2832+position.z*1.5708,cs=cos(a),sn=sin(a),y=position.y;vec3 q=vec3(cs*position.x*W,y*H,sn*position.x*W);if(cell<0.5)q.xz+=vec2(-sn,cs)*((fract(aB.w*5.7+position.z*0.5+aB.z*2.3)-0.5)*1.5*H*y+(0.25-position.x*position.x)*(fract(aB.z*11.3+position.z*0.37+aB.w*4.1)-0.5)*3.2*W);
     /* Wind in Wellen, Flattern der Spitzen, Sog des Flugzeugs */
     float gu=textureLod(uNz,(p+vec2(4.2,10.2)*uT)/290.0,0.0).b,b=(0.1+0.75*smoothstep(0.35,0.75,gu))*H*0.42;vec2 wd=vec2(0.38,0.925);
@@ -1397,11 +1405,11 @@ WOOD.grass=()=>{if(!GL2||SC.ship&&true)return;
     float sh=worldVis(wp+HZ_S*0.5+vec3(0.0,0.3,0.0))*smoothstep(-0.02,0.17,dot(gn,HZ_S))*berg(p);
     vec3 ti=mix(vec3(dot(tc,vec3(0.3,0.6,0.1))/dot(mean,vec3(0.3,0.6,0.1))),tc/mean,0.86);vL=gruen(vec3(1.0),n,v,mix(k>1.5?0.55:0.4,1.0,y*y*0.4+y*0.6),sh,lf)*ti*mix(0.66,0.88,aB.z);
     {float gz=pow(1.0-max(dot(gn,v),0.0),3.0)*smoothstep(-0.3,0.9,dot(-normalize(v.xz),normalize(HZ_S.xz)));if(cell<3.5&&abs(cell-1.0)>0.5)tc=tc*(1.0+gz*vec3(2.5,2.2,0.8))+uShn*gz*0.1;}
-    vL=mix(vL,tc/mean*(G_S*max(dot(gn,HZ_S),0.0)*sh+mix(G_G,G_H,gn.y*0.5+0.5))*${coarse?'1.27,max(0.92*(1.0-fd),0.56+0.42':'0.94,max(0.92*(1.0-fd),0.22+0.7'}*smoothstep(0.35,0.95,dc/R)));
+    vL=mix(vL,tc/mean*(G_S*max(dot(gn,HZ_S),0.0)*sh+mix(G_G,G_H,gn.y*0.5+0.5))*(cell<0.5?${coarse?'0.9':'0.7'}:${coarse?'1.27':'0.94'}),max(0.92*(1.0-fd),${coarse?'0.56+0.42':'0.22+0.7'}*smoothstep(${coarse?'0.25,0.85':'0.35,0.95'},dc/R)));
     if(cell<0.5){float st=smoothstep(${coarse?'0.10,0.42':'0.20,0.60'},(cameraPosition.y-h)/distance(cameraPosition,wp));vL*=mix(1.0,mix(1.32,${coarse?'0.60':'0.68'},y),st);}
     vF=dunst(wp);vS=(uM0*vec4(wp,1.0)).xyz;float cx=mod(cell,4.0),cy=2.0+floor(cell/4.0);vU=vec2((cx+0.02+0.96*(aB.z>0.5?position.x+0.5:0.5-position.x))*0.25,(cy+(cell<0.5?(st?0.4965:0.9965)-0.4905*y:0.995-0.985*y))*0.25);
     gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.0);}`,
-  fragmentShader:`uniform sampler2D uLb;uniform highp sampler2DShadow uS0;uniform float uB0,uKd;varying vec2 vU;varying vec3 vL,vS;varying vec4 vF;
+  fragmentShader:`uniform sampler2D uLb;uniform highp sampler2DShadow uS0;uniform float uB0,uKd;varying vec2 vU;centroid varying vec3 vL;varying vec3 vS;varying vec4 vF;
    ${GRUEN}
    void main(){vec4 t=texture2D(uLb,vU);${ULTRA?'float dk=clamp((t.a-0.42)/max(fwidth(t.a),0.0001)+0.5,0.0,1.0);if(dk<uKd)discard;':'const float dk=1.0;if(t.a<0.42)discard;'}vec3 al=t.rgb*t.rgb*(0.305*t.rgb+0.695);vec2 e=abs(vS.xy-0.5);float s=max(e.x,e.y)<0.49&&vS.z<1.0?0.38+0.62*texture(uS0,vS+vec3(0.0,0.0,uB0)):1.0;
     vec3 c=mix(al*vL*s,vF.rgb,vF.a);gl_FragColor=vec4(FILM(c),dk);
@@ -1410,8 +1418,8 @@ WOOD.grass=()=>{if(!GL2||SC.ship&&true)return;
   mt.alphaToCoverage=ULTRA;const o=new T.Mesh(g,mt);o.frustumCulled=false;scene.add(o);GRAS.sets.push({m:o,g,n,R,k});return o};
  if(coarse)mk(9000,50,1.3,0);else{mk(30000,72,1,0);mk(STARK?34000:19000,215,2.5,72)}};
 WOOD.grassUpdate=()=>{if(!GRAS.U)return;const c=cam.position,U=GRAS.U,h=c.y-Math.max(ground(c.x,c.z),WATER);cam.getWorldDirection(GRAS.d||(GRAS.d=new T.Vector3()));const l=Math.hypot(GRAS.d.x,GRAS.d.z)||1;
- for(const s of GRAS.sets){const R=s.r||s.R;s.m.visible=LAUB.on&&h<R*1.1&&!s.off;const k=s.k>1.5||coarse?.62:.7;const m=s.m.material.uniforms.uC.value.set(c.x+GRAS.d.x/l*R*k,0,c.z+GRAS.d.z/l*R*k);if(s.k<1.5){GRAS.nah.value.copy(m);GRAS.nah.value.y=coarse?1.01:1.01*(1-sstep(24,44,h))}}
- CSU.uTu.value=1-sstep(coarse?9:20,coarse?24:46,h);U.uTe.value=camMode===1?sstep(.22,.6,CSU.uZo.value):1;U.uB0.value=sun.shadow.bias*2;if(P){const a=S.pos.y-P.gear-ground(S.pos.x,S.pos.z);U.uPl.value.set(S.pos.x,S.pos.z,P.span*.62+Math.max(a,0)*.5,S.started&&!S.crashed?clamp(1-a/9,0,1)*clamp(S.va/12+S.pw*.5,0,1)*.9:0)}};
+ for(const s of GRAS.sets){const R=s.r||s.R;s.m.visible=LAUB.on&&h<R*1.1&&!s.off;const k=s.k>1.5||coarse?.62:.7;const m=s.m.material.uniforms.uC.value.set(c.x+GRAS.d.x/l*R*k,0,c.z+GRAS.d.z/l*R*k);if(s.k<1.5){GRAS.nah.value.copy(m);GRAS.nah.value.y=1.01}}
+ {const nah=1-sstep(coarse?8:GRH[0],coarse?20:GRH[1],h);CSU.uTu.value=nah;U.uNah.value=nah;U.uTe.value=camMode===1?sstep(.22,.6,CSU.uZo.value):1}U.uB0.value=sun.shadow.bias*2;if(P){const a=S.pos.y-P.gear-ground(S.pos.x,S.pos.z);U.uPl.value.set(S.pos.x,S.pos.z,P.span*.62+Math.max(a,0)*.5,S.started&&!S.crashed?clamp(1-a/9,0,1)*clamp(S.va/12+S.pw*.5,0,1)*.9:0)}};
 /* Bäume an den unteren Hängen: geben ein Gefühl für Fahrt und Höhe */
 {const N=Math.max(1,Math.round((coarse?2600:4400)*SC.firs));
  const Tree=T.MeshStandardMaterial;
@@ -1939,7 +1947,7 @@ function lage(V,agl,bk,dt){
   if(S.ti%3===0){const w=G*Math.tan(clamp(bk,-1.2,1.2))/Math.max(V,6),y=S.pos.y,bahn=t=>{const a=w*t*.5,c=Math.cos(a),s=Math.sin(a);off.set(S.pos.x+(S.vel.x*c-S.vel.z*s)*t,y+S.vel.y*t,S.pos.z+(S.vel.x*s+S.vel.z*c)*t);return off};
     if(S.ti===0){let n=-9;const rad=y-P.gear,vx=S.vel.x,vz=S.vel.z;
       for(const t of [.5,1.1,1.8,2.6,3.6]){bahn(t);const px=off.x,pz=off.z,s=hs*1.25/flach,b=Math.max(ground(px,pz),WATER);let q=b+2.5*(1-land)-rad;
-        if(land<.6){const o=oben(px,pz,hs*1.1,y,b);if(o>b+1){const a=Math.atan2(o+2.5-rad,flach*t);n=Math.max(n,a);if(HI.mT<-.25||a>Math.atan2(HI.mH-rad,flach*Math.max(HI.mT,.35))){HI.mH=o+2.5;HI.mT=t}}      /* gemerkt, bis es überflogen ist */
+        if(land<.6){const o=oben(px,pz,hs*1.1,y,b);if(o>b+1){const a=Math.atan2(o+4.5-rad,flach*t);n=Math.max(n,a);if(HI.mT<-.25||a>Math.atan2(HI.mH-rad,flach*Math.max(HI.mT,.35))){HI.mH=o+4.5;HI.mT=t}}      /* gemerkt, bis es überflogen ist */
           if(t<3)for(const k of [-s,s])q=Math.max(q,ground(px+vz*k,pz-vx*k)+1.5-y-P.tipUp)}
         n=Math.max(n,Math.atan2(q,flach*t))}
       HI.nb=n-.04*land;
