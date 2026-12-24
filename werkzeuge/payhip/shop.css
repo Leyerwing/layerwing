@@ -1,6 +1,6 @@
 /* LayerWing: Shop-Seiten bei Payhip */
 body{background-color:#F3F2EC!important;color:#131412}
-#header{background-color:#1B1D19!important}
+#header .header-outer{background-color:#1B1D19!important;border-bottom:0!important}
 #header .header-title-text a{display:inline-flex;align-items:center;gap:.65rem;color:#F3F2EC!important;letter-spacing:-.02em;text-decoration:none}
 #header .header-title-text a::before{content:"";flex:none;width:44px;height:25px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 20' fill='none'%3E%3Cpath d='M2 12C8 4 20 3 34 10 20 12 10 14 2 12Z' stroke='%23F3F2EC' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M6 16.5h22M11 19h12' stroke='%23F4C61F' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
 #header nav.header-nav-list .header-nav-item-level0 a{color:#F3F2EC!important}
@@ -23,3 +23,21 @@ body{background-color:#F3F2EC!important;color:#131412}
 .section-wrapper input:focus,.section-wrapper textarea:focus,.section-wrapper select:focus{border-color:#131412!important;box-shadow:0 0 0 3px rgba(244,198,31,.55)!important}
 .slideshow-block .slideshow-wrapper{border-radius:14px;overflow:hidden}
 .slideshow-block .slideshow-button-prev,.slideshow-block .slideshow-button-next{background-color:rgba(19,20,18,.62)!important}
+.section-wrapper[data-section-key="about-me"] .section-background{background:#1B1D19 url("https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1kajlmje4dlp9qa1bnl19i31r3oi.jpg") 100% 50%/cover no-repeat!important}
+.section-wrapper[data-section-key="about-me"],.section-wrapper[data-section-key="about-me"] .richtext,.section-wrapper[data-section-key="about-me"] h2,.section-wrapper[data-section-key="about-me"] h3,.section-wrapper[data-section-key="about-me"] .custom-style-color-text-heading,.section-wrapper[data-section-key="about-me"] a:not(.btn),.section-wrapper[data-section-key="about-me"] i{color:#F3F2EC!important}
+.section-wrapper[data-section-key="about-me"] svg path{fill:#F3F2EC}
+@media (min-width:800px){
+.section-wrapper[data-section-key="about-me"] .richtext{max-width:34rem}
+.product-list-block .card-wrapper:only-child{grid-column:1/-1}
+.product-list-block .card-wrapper:only-child .card{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:4.5vw;align-items:center;text-align:left}
+.product-list-block .card-wrapper:only-child .card__information{text-align:left;padding:0}
+.product-list-block .card-wrapper:only-child h4.card__heading{font-size:2.3rem!important;font-weight:600!important;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.product-list-block .card-wrapper:only-child .price{font-size:1.5rem!important;font-weight:600!important;color:#131412!important;margin-top:1rem}
+}
+@media (max-width:799px){
+.section-wrapper[data-section-key="about-me"] .section-background{background-size:auto 200px!important;background-position:86% 0!important}
+.section-wrapper[data-section-key="about-me"] .section-contents{padding-top:190px!important}
+#header .header-title-text a{gap:.5rem}
+#header .header-title-text a::before{width:34px;height:19px}
+}
+.product-list-block .card__media,.product-list-block .card__inner{border-radius:14px;overflow:hidden}
