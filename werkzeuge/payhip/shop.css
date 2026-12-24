@@ -27,7 +27,7 @@ body{background-color:#F3F2EC!important;color:#131412}
 .section-wrapper[data-section-key="about-me"],.section-wrapper[data-section-key="about-me"] .richtext,.section-wrapper[data-section-key="about-me"] h2,.section-wrapper[data-section-key="about-me"] h3,.section-wrapper[data-section-key="about-me"] .custom-style-color-text-heading,.section-wrapper[data-section-key="about-me"] a:not(.btn),.section-wrapper[data-section-key="about-me"] i{color:#F3F2EC!important}
 .section-wrapper[data-section-key="about-me"] svg path{fill:#F3F2EC}
 @media (min-width:800px){
-.section-wrapper[data-section-key="about-me"] .richtext{max-width:34rem}
+.section-wrapper[data-section-key="about-me"] .richtext{max-width:30rem}
 .product-list-block .card-wrapper:only-child{grid-column:1/-1}
 .product-list-block .card-wrapper:only-child .card{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:4.5vw;align-items:center;text-align:left}
 .product-list-block .card-wrapper:only-child .card__information{text-align:left;padding:0}
