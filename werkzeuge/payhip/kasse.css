@@ -15,4 +15,5 @@ body{background-color:#F3F2EC}
 .cart-totals-segment .line-item-total{border-top:1px solid #CBC9BD;padding-top:1.1rem}
 .footer-segment a{color:#131412}
 .page-editor-trigger-button{color:#17150A}
-@media (max-width:1000px){.header{min-height:124px}.header .inner{padding:0 1.5rem}.header .logo-image img{height:32px}}
+@media (max-width:1000px){.header{min-height:124px}.header .inner{padding:0 2rem}.header .logo-image img{height:29px}}
+.cart-totals-segment .line-item-description div{color:#5F6058!important}

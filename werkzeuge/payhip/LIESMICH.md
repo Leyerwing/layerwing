@@ -7,3 +7,5 @@ So ist die Kasse eingerichtet (Payhip: Kaufen-Knopf eines Produkts öffnen, ange
 - Knopffarbe: `#F4C61F`
 - Custom CSS: `kasse.css`
 - „Powered by Payhip“ ausgeblendet
+
+Mail und Rechnung: Settings, Advanced Settings, „Add your logo on invoices and email receipts“ mit `logo-dunkel.png`.
