@@ -1,0 +1,25 @@
+/* LayerWing: Shop-Seiten bei Payhip */
+body{background-color:#F3F2EC!important;color:#131412}
+#header{background-color:#1B1D19!important}
+#header .header-title-text a{display:inline-flex;align-items:center;gap:.65rem;color:#F3F2EC!important;letter-spacing:-.02em;text-decoration:none}
+#header .header-title-text a::before{content:"";flex:none;width:44px;height:25px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 20' fill='none'%3E%3Cpath d='M2 12C8 4 20 3 34 10 20 12 10 14 2 12Z' stroke='%23F3F2EC' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M6 16.5h22M11 19h12' stroke='%23F4C61F' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
+#header nav.header-nav-list .header-nav-item-level0 a{color:#F3F2EC!important}
+#header nav.header-nav-list .header-nav-item-level0 a.active{background-image:linear-gradient(to right,#F4C61F 100%,#F4C61F 0)!important}
+#header .header-actions-action button,#header .header-actions-action svg.svg-icon,#header .header-burger button{color:#F3F2EC!important}
+#header .header-actions-action svg.svg-icon path,#header .header-burger svg.svg-icon path{fill:#F3F2EC!important}
+#header .live-search-form button,#header .live-search-form svg.svg-icon{color:#131412!important}
+#header .live-search-form svg.svg-icon path{fill:#131412!important}
+#header .header-cart-item-count{background-color:#F4C61F!important;color:#17150A!important}
+.section-wrapper .section-background{background-color:#F3F2EC!important}
+.section-wrapper[data-section-setting-color-scheme-id="lightPrimary"] .section-background{background-color:#E6E5DC!important}
+.section-wrapper,.section-wrapper .richtext,.section-wrapper label{color:#3A3B35!important}
+.section-wrapper h1,.section-wrapper h2,.section-wrapper h3,.section-wrapper h4,.section-wrapper .custom-style-color-text-heading{color:#131412!important}
+.section-wrapper h1{font-weight:600!important;letter-spacing:-.02em;text-wrap:balance}
+.section-wrapper a:not(.btn){color:#131412!important}
+.btn.btn-primary,.section-wrapper a.btn-primary,.section-wrapper button.btn-primary,.payhip-buy-button{background-color:#F4C61F!important;border-color:#F4C61F!important;color:#17150A!important;border-radius:10px!important}
+.btn.btn-primary:hover,.btn.btn-primary:active,.payhip-buy-button:hover{background-color:#E3B616!important;border-color:#E3B616!important;color:#17150A!important}
+.btn.btn-primary:focus,.payhip-buy-button:focus{box-shadow:0 0 0 3px rgba(244,198,31,.55)!important}
+.section-wrapper input[type="text"],.section-wrapper input[type="email"],.section-wrapper input[type="password"],.section-wrapper textarea,.section-wrapper select{background-color:#FFFFFF;border-color:#CFCDC1!important;border-radius:10px!important;color:#131412!important}
+.section-wrapper input:focus,.section-wrapper textarea:focus,.section-wrapper select:focus{border-color:#131412!important;box-shadow:0 0 0 3px rgba(244,198,31,.55)!important}
+.slideshow-block .slideshow-wrapper{border-radius:14px;overflow:hidden}
+.slideshow-block .slideshow-button-prev,.slideshow-block .slideshow-button-next{background-color:rgba(19,20,18,.62)!important}
