@@ -14,7 +14,7 @@ body{background-color:#F3F2EC!important;color:#131412}
 .section-wrapper[data-section-setting-color-scheme-id="lightPrimary"] .section-background{background-color:#E6E5DC!important}
 .section-wrapper,.section-wrapper .richtext,.section-wrapper label{color:#3A3B35!important}
 .section-wrapper h1,.section-wrapper h2,.section-wrapper h3,.section-wrapper h4,.section-wrapper .custom-style-color-text-heading{color:#131412!important}
-.section-wrapper h1{font-weight:600!important;letter-spacing:-.02em;text-wrap:balance}
+.section-wrapper h1{font-weight:600!important;letter-spacing:-.02em;line-height:1.16!important;text-wrap:balance}
 .section-wrapper a:not(.btn){color:#131412!important}
 .btn.btn-primary,.section-wrapper a.btn-primary,.section-wrapper button.btn-primary,.payhip-buy-button{background-color:#F4C61F!important;border-color:#F4C61F!important;color:#17150A!important;border-radius:10px!important}
 .btn.btn-primary:hover,.btn.btn-primary:active,.payhip-buy-button:hover{background-color:#E3B616!important;border-color:#E3B616!important;color:#17150A!important}
@@ -23,6 +23,8 @@ body{background-color:#F3F2EC!important;color:#131412}
 .section-wrapper input:focus,.section-wrapper textarea:focus,.section-wrapper select:focus{border-color:#131412!important;box-shadow:0 0 0 3px rgba(244,198,31,.55)!important}
 .slideshow-block .slideshow-wrapper{border-radius:14px;overflow:hidden}
 .slideshow-block .slideshow-button-prev,.slideshow-block .slideshow-button-next{background-color:rgba(19,20,18,.62)!important}
+.slideshow-block .slideshow-button-prev{border-radius:0 10px 10px 0}
+.slideshow-block .slideshow-button-next{border-radius:10px 0 0 10px}
 .section-wrapper[data-section-key="about-me"] .section-background{background:linear-gradient(90deg,rgba(23,25,21,.82) 0,rgba(23,25,21,.55) 36%,rgba(23,25,21,0) 60%),#1B1D19 url("https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1kajlmje4dlp9qa1bnl19i31r3oi.jpg") 100% 50%/cover no-repeat!important}
 .section-wrapper[data-section-key="about-me"],.section-wrapper[data-section-key="about-me"] .richtext,.section-wrapper[data-section-key="about-me"] h2,.section-wrapper[data-section-key="about-me"] h3,.section-wrapper[data-section-key="about-me"] .custom-style-color-text-heading,.section-wrapper[data-section-key="about-me"] a:not(.btn),.section-wrapper[data-section-key="about-me"] i{color:#F3F2EC!important}
 .section-wrapper[data-section-key="about-me"] svg path{fill:#F3F2EC}
@@ -37,6 +39,7 @@ body{background-color:#F3F2EC!important;color:#131412}
 @media (max-width:799px){
 .section-wrapper[data-section-key="about-me"] .section-background{background:#1B1D19 url("https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1kajlmje4dlp9qa1bnl19i31r3oi.jpg") 97% 0/auto 200px no-repeat!important}
 .section-wrapper[data-section-key="about-me"] .section-contents{padding-top:190px!important}
+#page-section-product h1{font-size:1.9rem!important;margin-bottom:.8rem}
 #header .header-title-text a{gap:.5rem}
 #header .header-title-text a::before{width:34px;height:19px}
 }
