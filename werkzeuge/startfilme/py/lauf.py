@@ -17,6 +17,7 @@ except ImportError as ex:print('ohne Seite',ex)
 try:import szenen_blatt
 except ImportError as ex:print('ohne Blatt',ex)
 t0=time.time();s,setz,info=szenen.BAU[name]();r=s.render
+if os.environ.get('SCHIEB'):s.camera.data.shift_y=float(os.environ['SCHIEB'])      # Bildausschnitt verschieben, ohne die Perspektive zu ändern
 r.resolution_x=B;r.resolution_y=H;r.resolution_percentage=100;s.cycles.samples=SPP;s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=info.get('schwelle',.04)
 form=os.environ.get('FORMAT') or info.get('format');endung='exr' if form=='exr' else 'png' if info.get('alpha') or form=='png16' else 'jpg'
 if endung=='jpg':r.image_settings.file_format='JPEG';r.image_settings.quality=97

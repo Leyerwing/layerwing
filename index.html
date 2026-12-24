@@ -123,13 +123,13 @@ html.recht .kopf-kauf{background:transparent;border-color:rgba(243,242,236,.4);c
 
 /* Filme: unten ein Standbild, darüber der Film, beide in der Auflösung des Bildschirms */
 .film{position:absolute;inset:0;overflow:hidden}
-.film img,.film video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--px,50%) var(--py,50%)}
-.film video{opacity:0;transition:opacity .13s linear;pointer-events:none}
-.film video.oben{opacity:1}
-.tafel .film video{transition:opacity .5s ease}
+.film img,.film video,.film canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--px,50%) var(--py,50%)}
+.film video,.film canvas{opacity:0;transition:opacity .13s linear;pointer-events:none}
+.film video.oben,.film canvas.oben{opacity:1}
+.tafel .film video,.tafel .film canvas{transition:opacity .5s ease}
 /* Auf Bildschirmen mit genau dieser Breite fehlen dem Film nur die paar Punkte der Bildlaufleiste: dann den Rand abschneiden, statt jeden Bildpunkt neu zu verrechnen */
-@media (min-width:2400px) and (max-width:2560px) and (max-resolution:1.05dppx){.film.breit img,.film.breit video{inset:auto;left:calc(50% - 1280px);top:calc((100% - 1440px)*var(--fy,.5));width:2560px;height:1440px}}
-@media (min-width:1800px) and (max-width:1920px) and (max-resolution:1.05dppx){.film.breit img,.film.breit video{inset:auto;left:calc(50% - 960px);top:calc((100% - 1080px)*var(--fy,.5));width:1920px;height:1080px}}
+@media (min-width:2400px) and (max-width:2560px) and (max-resolution:1.05dppx){.film.breit img,.film.breit video,.film.breit canvas{inset:auto;left:calc(50% - 1280px);top:calc((100% - 1440px)*var(--fy,.5));width:2560px;height:1440px}}
+@media (min-width:1800px) and (max-width:1920px) and (max-resolution:1.05dppx){.film.breit img,.film.breit video,.film.breit canvas{inset:auto;left:calc(50% - 960px);top:calc((100% - 1080px)*var(--fy,.5));width:1920px;height:1080px}}
 .halt{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 2px;border:0;background:none;color:rgba(243,242,236,.86);font-size:var(--t12);font-weight:500}
 .halt i{width:11px;height:12px;border-inline:4px solid currentColor}
 .halt[aria-pressed="true"] i{width:0;height:0;border-inline:0;border-left:11px solid currentColor;border-block:7px solid transparent}
@@ -438,6 +438,7 @@ html.nacht .auftakt::after{opacity:1}
 .kino-text p{max-width:46ch;font-size:clamp(1rem,1.2vw,1.1875rem);line-height:1.5;color:rgba(243,242,236,.92)}
 .kino-text .knoepfe{margin:0;flex-direction:column;align-items:stretch;gap:12px}
 .kino-text small{font-size:var(--t12);color:rgba(243,242,236,.86);max-width:31ch;line-height:1.4}
+@media (min-width:1101px){.kino .halt.klein{bottom:auto;top:clamp(10px,1.6vw,26px)}}      /* unten steht der Text, der Knopf sitzt deshalb oben */
 .plaetze{padding-block:clamp(36px,4.4vw,64px) var(--s120);display:grid;gap:clamp(28px,3.4vw,48px)}
 .plaetze>div{min-width:0}
 .plaetze h3{font-size:var(--t20);letter-spacing:-.02em;margin-bottom:14px}
@@ -691,6 +692,33 @@ html.lb-open{overflow:hidden}
         <source type="image/avif" srcset="/images/film/auftakt-1600.avif 1600w, /images/film/auftakt-2560.avif 2560w" sizes="max(100vw, calc(178vh - 100px))">
         <img src="/images/film/auftakt-1920.webp" width="2560" height="1440" alt="Der BF1 fliegt in Schräglage über Seen, Felder und Wälder im Abendlicht. Die Sonne scheint durch die gedruckten Flügel, das Gitter im Inneren ist zu sehen." fetchpriority="high">
       </picture>
+      <script>
+/* ---------- Filme: Größe und Format richten sich nach dem Bildschirm, damit nichts hochgezogen wird.
+   m ist der Ausschnitt fürs Handy: gleich scharf, halb so groß ---------- */
+const FILME={
+  /* drei Szenen: Flug, Druck, Zusammenbau. nacht: von wann bis wann das Bild dunkel ist, dann wird die Kopfzeile hell */
+  'auftakt':{v:16/9,t:764/60,nacht:[4.75,12.58],hevc:[1920,2560],avc:[1920]},
+  'auftakt-hoch':{v:9/16,t:764/60,nacht:[4.75,12.58],hevc:[1296],avc:[1080]},
+  'buehne':{v:1.6,t:8,hevc:[1920],avc:[1440],m:{v:4/3,hevc:[1296],avc:[1080]}},
+  'fluegel':{v:16/9,hevc:[1600,1920,2560],avc:[1920]},
+  'bauen':{v:16/9,hevc:[1920,2560],avc:[1920]},
+  'spiel':{v:16/9,t:0,hevc:[1920,2560],avc:[1920],m:{v:1.6,hevc:[1296],avc:[1080]}},
+  'schluss':{v:16/9,t:8,hevc:[1920,2560],avc:[1920],m:{v:1,hevc:[1296],avc:[1080]}}};
+const FILMART=(()=>{
+  const pr=document.createElement('video'),HEVC=!!(pr.canPlayType&&pr.canPlayType('video/mp4; codecs="hvc1.2.4.L150.90"')),netz=navigator.connection||{},mq=q=>window.matchMedia?matchMedia(q):{matches:false};
+  const schmal=mq('(max-width:760px)'),hoch=mq('(max-aspect-ratio:1/1)'),an=!mq('(prefers-reduced-motion: reduce)').matches&&!netz.saveData&&!/2g/.test(netz.effectiveType||'')&&!!window.IntersectionObserver;
+  /* passende Datei: so breit wie die gezeigte Fläche in echten Bildpunkten, danach die kleineren als Reserve für schwache Geräte */
+  const dateien=(n,k,avc)=>{const r=k.getBoundingClientRect(),breit=q=>Math.max(r.width,r.height*q.v)*Math.min(window.devicePixelRatio||1,3)*.93,W=FILME[n],m=W.m&&schmal.matches&&breit(W.m)<=W.m.hevc[0],F=m?W.m:W,b=breit(F),i=F.hevc.findIndex(w=>w>=b),H=F.hevc.slice(0,i<0?F.hevc.length:i+1).reverse(),D=(L,e)=>L.map(w=>`/images/film/${n}${m?'-mobil':''}-${w}${e}.mp4`);
+    return HEVC&&!avc?[...D(H,''),...D(F.avc,'-avc')]:D(F.avc,'-avc')};
+  const neu=(k,u)=>{const v=document.createElement('video');v.muted=v.defaultMuted=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.disablePictureInPicture=v.disableRemotePlayback=true;v.preload='auto';v.src=u;k.appendChild(v);return v};
+  const bildda=(v,f)=>{let g=false;const h=()=>{if(!g){g=true;f()}};if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(h);v.addEventListener('timeupdate',h,{once:true})};
+  return {an,schmal,hoch,dateien,neu,bildda}})();
+/* Der Film ganz oben läuft los, sobald seine ersten Bilder da sind, und lädt dabei weiter. Er wartet nicht auf den Rest der Seite */
+const FRUEH=(()=>{const k=document.getElementById('film'),n=FILMART.hoch.matches?'auftakt-hoch':'auftakt',f={k,n,v:null,nein:false};
+  if(!k||!FILMART.an||scrollY>innerHeight)return f;
+  const v=f.v=FILMART.neu(k,FILMART.dateien(n,k)[0]);v.setAttribute('fetchpriority','high');FILMART.bildda(v,()=>{v.classList.add('oben');k.classList.add('film-an')});
+  const p=v.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError'){f.nein=true;if(f.sag)f.sag()}});return f})();
+      </script>
     </div>
     <div class="wrap auftakt-text">
       <h1 id="hero-h"><span>Vom <span class="nw" style="display:inline">3D-Drucker</span></span> <span>in die Luft</span></h1>
@@ -833,27 +861,20 @@ html.lb-open{overflow:hidden}
 
   <section class="spiel" id="fliegen" aria-labelledby="fly-h">
     <div class="kino">
-      <div class="kino-bild auf"><div class="film breit" id="film-spiel" role="img" aria-label="Szenen aus dem Flugspiel: der BF1 im Abendlicht am Vereinsheim, Tiefflug zwischen Felsen im Meer, die CL-215T löscht einen Waldbrand, die F2 startet vom Flugzeugträger, die C-160 setzt Fahrzeuge am Fallschirm ab, der BF1 über dem Raps"><img src="/images/film/spiel-1920.webp" srcset="/images/film/spiel-960.webp 960w, /images/film/spiel-1920.webp 1920w, /images/film/spiel-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async"></div>
+      <div class="kino-bild auf"><div class="film breit" id="film-spiel" role="img" aria-label="Szenen aus dem Flugspiel: der BF1 tief über dem Raps, das Buschflugzeug über einem Bergsee, die VL3 zwischen Felsen im Meer, die C-160 in der Wüste, die F2 startet vom Flugzeugträger"><img src="/images/film/spiel-1920.webp" srcset="/images/film/spiel-960.webp 960w, /images/film/spiel-1920.webp 1920w, /images/film/spiel-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" loading="lazy" decoding="async"></div>
       <button class="halt klein" type="button" aria-label="Film anhalten" hidden><i aria-hidden="true"></i></button></div>
       <div class="kino-text"><div class="wrap">
         <h2 id="fly-h">Flieg die Modelle, bevor du sie druckst</h2>
-        <p>Im Flugspiel fliegt jedes Modell so, wie es gebaut ist: der BF1 gutmütig, die F2 schnell, die C-160 mit Heckklappe. Zehn Plätze, fünf davon mit Auftrag.</p>
+        <p>Im Flugspiel fliegt jedes Modell so, wie es gebaut ist: der BF1 gutmütig, die F2 schnell, die C-160 mit Heckklappe. Flugzeug wählen, Platz wählen, abheben. Die Flughilfe macht den Einstieg leicht und lässt sich abschalten.</p>
         <div class="knoepfe"><a class="btn btn-primary gross ico-fly" href="/fliegen.html">Jetzt fliegen</a><small>Kostenlos und ohne Anmeldung. Am PC mit Tastatur oder Controller, am Handy mit zwei Knüppeln.</small></div>
       </div></div>
     </div>
     <div class="wrap plaetze">
-      <div><h3 id="fly-e">Mit Auftrag</h3><ul aria-labelledby="fly-e">
-        <li><a href="/fliegen.html?platz=waldbrand&amp;los=1"><img src="/images/plaetze/waldbrand.webp" srcset="/images/plaetze/waldbrand.webp 480w, /images/plaetze/waldbrand-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Waldbrand</b>Wasser schöpfen und löschen</span></a></li>
-        <li><a href="/fliegen.html?platz=fracht&amp;los=1"><img src="/images/plaetze/fracht.webp" srcset="/images/plaetze/fracht.webp 480w, /images/plaetze/fracht-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Bergfracht</b>Auf drei Almen landen</span></a></li>
-        <li><a href="/fliegen.html?platz=abwurf&amp;los=1"><img src="/images/plaetze/abwurf.webp" srcset="/images/plaetze/abwurf.webp 480w, /images/plaetze/abwurf-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Abwurf</b>Fahrzeuge am Fallschirm absetzen</span></a></li>
-        <li><a href="/fliegen.html?platz=landung&amp;los=1"><img src="/images/plaetze/landung.webp" srcset="/images/plaetze/landung.webp 480w, /images/plaetze/landung-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Punktlandung</b>Auf der gelben Marke aufsetzen</span></a></li>
-        <li><a href="/fliegen.html?platz=ziele&amp;los=1"><img src="/images/plaetze/ziele.webp" srcset="/images/plaetze/ziele.webp 480w, /images/plaetze/ziele-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Zielschießen</b>Acht Ziele am Träger treffen</span></a></li>
-      </ul></div>
-      <div><h3 id="fly-p">Einfach fliegen</h3><ul aria-labelledby="fly-p">
-        <li><a href="/fliegen.html?platz=felder&amp;los=1"><img src="/images/plaetze/felder.webp" srcset="/images/plaetze/felder.webp 480w, /images/plaetze/felder-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Felder</b>Raps, Wiesen und Hecken</span></a></li>
-        <li><a href="/fliegen.html?platz=alpen&amp;los=1"><img src="/images/plaetze/alpen.webp" srcset="/images/plaetze/alpen.webp 480w, /images/plaetze/alpen-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Alpental</b>Tal mit See, Wald und Fels</span></a></li>
-        <li><a href="/fliegen.html?platz=kueste&amp;los=1"><img src="/images/plaetze/kueste.webp" srcset="/images/plaetze/kueste.webp 480w, /images/plaetze/kueste-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Küste</b>Strand, Inseln, Leuchtturm</span></a></li>
-        <li><a href="/fliegen.html?platz=wueste&amp;los=1"><img src="/images/plaetze/wueste.webp" srcset="/images/plaetze/wueste.webp 480w, /images/plaetze/wueste-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Wüste</b>Tafelberge, Sand und Kakteen</span></a></li>
+      <div><h3 id="fly-p">Fünf Flugplätze</h3><ul aria-labelledby="fly-p">
+        <li><a href="/fliegen.html?platz=felder&amp;los=1"><img src="/images/plaetze/felder.webp" srcset="/images/plaetze/felder.webp 480w, /images/plaetze/felder-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Felder</b>Raps, Weizen und Hecken</span></a></li>
+        <li><a href="/fliegen.html?platz=alpen&amp;los=1"><img src="/images/plaetze/alpen.webp" srcset="/images/plaetze/alpen.webp 480w, /images/plaetze/alpen-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Alpental</b>See, Wald und Fels</span></a></li>
+        <li><a href="/fliegen.html?platz=kueste&amp;los=1"><img src="/images/plaetze/kueste.webp" srcset="/images/plaetze/kueste.webp 480w, /images/plaetze/kueste-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Küste</b>Meer, Inseln und Felsen</span></a></li>
+        <li><a href="/fliegen.html?platz=wueste&amp;los=1"><img src="/images/plaetze/wueste.webp" srcset="/images/plaetze/wueste.webp 480w, /images/plaetze/wueste-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Wüste</b>Tafelberge und Kakteen</span></a></li>
         <li><a href="/fliegen.html?platz=traeger&amp;los=1"><img src="/images/plaetze/traeger.webp" srcset="/images/plaetze/traeger.webp 480w, /images/plaetze/traeger-960.webp 960w" sizes="(max-width:900px) 46vw, (max-width:1400px) 19vw, 260px" width="480" height="270" alt="" loading="lazy" decoding="async"><span><b>Flugzeugträger</b>Start und Landung auf dem Deck</span></a></li>
       </ul></div>
     </div>
@@ -903,7 +924,7 @@ html.lb-open{overflow:hidden}
   </section>
 
   <section class="ende" aria-labelledby="ende-h">
-    <div class="film breit" id="film-schluss"><img src="/images/film/schluss-1920.webp" srcset="/images/film/schluss-1280.webp 1280w, /images/film/schluss-1920.webp 1920w, /images/film/schluss-2560.webp 2560w" sizes="(max-width:760px) 178vw, 100vw" width="2560" height="1440" alt="Der BF1 fliegt über dem Seenland der Abendsonne entgegen" loading="lazy" decoding="async"></div>
+    <div class="film breit" id="film-schluss"><img src="/images/film/schluss-1920.webp" srcset="/images/film/schluss-1280.webp 1280w, /images/film/schluss-1920.webp 1920w, /images/film/schluss-2560.webp 2560w" sizes="(max-width:760px) 178vw, 100vw" width="2560" height="1440" alt="Der BF1 fliegt über einem Flusstal der Abendsonne entgegen" loading="lazy" decoding="async"></div>
     <button class="halt klein" type="button" aria-label="Film anhalten" hidden><i aria-hidden="true"></i></button>
     <div class="wrap">
       <h2 id="ende-h">Fang mit dem BF1 an</h2>
@@ -1394,60 +1415,92 @@ let filPrice=25;try{const v=parseFloat(localStorage.getItem('lw-filprice'));if(v
 const filCost=g=>g/1000*filPrice;
 
 const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-/* ---------- Filme: Größe und Format richten sich nach dem Bildschirm, damit nichts hochgezogen wird.
-   m ist der Ausschnitt fürs Handy: gleich scharf, halb so groß. Ein Film lädt, kurz bevor er ins Bild kommt, startet erst, wenn er ganz da ist (dann kann nichts stocken), und läuft nur im Bild ---------- */
-const FILME={
-  /* drei Szenen: Flug, Druck, Zusammenbau. nacht: von wann bis wann das Bild dunkel ist, dann wird die Kopfzeile hell */
-  'auftakt':{v:16/9,t:764/60,nacht:[4.75,12.58],hevc:[1920,2560],avc:[1920]},
-  'auftakt-hoch':{v:9/16,t:764/60,nacht:[4.75,12.58],hevc:[1296],avc:[1080]},
-  'buehne':{v:1.6,t:8,hevc:[1920],avc:[1440],m:{v:4/3,hevc:[1296],avc:[1080]}},
-  'fluegel':{v:16/9,hevc:[1600,1920,2560],avc:[1920]},
-  'bauen':{v:16/9,hevc:[1920,2560],avc:[1920]},
-  'spiel':{v:16/9,t:0,hevc:[1920,2560],avc:[1920],m:{v:1.6,hevc:[1296],avc:[1080]}},
-  'schluss':{v:16/9,t:8,hevc:[1920,2560],avc:[1920],m:{v:1,hevc:[1296],avc:[1080]}}};
+/* ---------- Filme abspielen. Der oberste ist schon gestartet (FRUEH). Die anderen laden, kurz bevor sie ins Bild kommen, starten erst, wenn sie ganz da sind (dann kann nichts stocken), und laufen nur im Bild ---------- */
 const FILM=(()=>{
-  const pr=document.createElement('video'),HEVC=!!(pr.canPlayType&&pr.canPlayType('video/mp4; codecs="hvc1.2.4.L150.90"')),netz=navigator.connection||{},knapp=!!(netz.saveData||/2g|3g/.test(netz.effectiveType||''));
-  const geholt={},alle=[];let an=!reduce&&!knapp&&!!window.IntersectionObserver;
-  /* passende Datei: so breit wie die gezeigte Fläche in echten Bildpunkten, danach die kleineren als Reserve für schwache Geräte */
-  const schmal=window.matchMedia?matchMedia('(max-width:760px)'):{matches:false};
-  const dateien=(n,k)=>{const r=k.getBoundingClientRect(),breit=q=>Math.max(r.width,r.height*q.v)*Math.min(window.devicePixelRatio||1,3)*.93,W=FILME[n],m=W.m&&schmal.matches&&breit(W.m)<=W.m.hevc[0],F=m?W.m:W,b=breit(F),i=F.hevc.findIndex(w=>w>=b),H=F.hevc.slice(0,i<0?F.hevc.length:i+1).reverse(),D=(L,e)=>L.map(w=>`/images/film/${n}${m?'-mobil':''}-${w}${e}.mp4`);
-    return HEVC?[...D(H,''),...D(F.avc,'-avc')]:D(F.avc,'-avc')};
-  /* Erst wenn die Seite steht, und dann der Reihe nach: was dem Blick am nächsten ist, kommt zuerst */
-  const wartet=[],fern=k=>{const r=k.getBoundingClientRect();return Math.max(0,r.top-innerHeight,-r.bottom)};let offen=document.readyState==='complete',gerade=0,schon=0;
+  const {schmal,neu,bildda}=FILMART,geholt={},alle=[];let an=FILMART.an,gesperrt=false;
+  const dateien=(n,k)=>FILMART.dateien(n,k,gesperrt);
+  /* Der Reihe nach: was dem Blick am nächsten ist, kommt zuerst. Der oberste Film hat Vorrang */
+  const wartet=[],fern=k=>{const r=k.getBoundingClientRect();return Math.max(0,r.top-innerHeight,-r.bottom)};let offen=false,gerade=0,schon=0;
   const weiter=()=>{while(offen&&wartet.length&&gerade<(schon?2:1)){wartet.sort((a,b)=>fern(a.k)-fern(b.k));const x=wartet.shift();gerade++;fetch(x.u).then(r=>{if(!r.ok)throw new Error(x.u);return r.blob()}).then(b=>x.ok(URL.createObjectURL(b))).catch(x.no).then(()=>{gerade--;schon++;weiter()})}};
-  if(!offen)window.addEventListener('load',()=>setTimeout(()=>{offen=true;weiter()},60),{once:true});
+  const ganz=v=>{try{return !!v.duration&&v.buffered.length>0&&v.buffered.end(v.buffered.length-1)>=v.duration-.3}catch(e){return false}};
+  {const t0=performance.now(),auf=()=>{const v=FRUEH.v;if(document.readyState==='complete'&&(!v||FRUEH.nein||v.error||ganz(v)||performance.now()-t0>5000)){offen=true;weiter()}else setTimeout(auf,120)};auf()}
   const holen=(u,k)=>geholt[u]||(geholt[u]=new Promise((ok,no)=>{wartet.push({u,k,ok,no});weiter()}));
-  const neu=(k,u)=>{const v=document.createElement('video');v.muted=v.defaultMuted=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.disablePictureInPicture=v.disableRemotePlayback=true;v.preload='auto';v.src=u;k.appendChild(v);return v};
-  /* Verbietet das Gerät den Start (iPhone im Stromsparmodus), bleibt das Standbild und der Knopf bietet den Film an */
-  const los=v=>{const p=v.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&an)schalten(false)})};
-  const bildda=(v,f)=>{let g=false;const h=()=>{if(!g){g=true;f()}};if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(h);v.addEventListener('timeupdate',h,{once:true})};
+  /* Das Gerät verbietet den Start, etwa ein iPhone im Stromsparmodus: dann entpackt der Browser die Bilder selbst und die Seite malt sie. Kann er das nicht, bleibt das Standbild und der Knopf bietet den Film an */
+  const kann=!!(window.VideoDecoder&&window.EncodedVideoChunk&&window.ReadableStream);let allein=false;
+  const sperre=v=>{if(!an||gesperrt)return;if(kann){gesperrt=true;alle.forEach(f=>f.frisch())}else if(v&&!alle.some(f=>f.A===v))allein=true;else schalten(false)};
+  const los=(v,f)=>{const p=v.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError'){sperre(v);if(f)f()}})};
   /* einmal kurz anspielen, unsichtbar: manche Telefone laden einen Film sonst erst beim Start */
-  const anwaermen=(v,f)=>{bildda(v,()=>{v.pause();try{v.currentTime=0}catch(e){}if(f)f()});los(v)};
+  const anwaermen=(v,f)=>{let g=false;const h=()=>{if(g)return;g=true;v.pause();try{v.currentTime=0}catch(e){}if(f)f()},kalt=()=>{if(v.readyState)h();else v.addEventListener('loadedmetadata',h,{once:true})};
+    if(gesperrt)kalt();else{bildda(v,h);los(v,kalt)}};
   const text=()=>document.querySelectorAll('.halt').forEach(b=>{const t=an?'Film anhalten':'Film abspielen';b.hidden=false;b.setAttribute('aria-pressed',!an);const s=b.querySelector('span');if(s)s.textContent=t;else b.setAttribute('aria-label',t)});
+
+  /* Verzeichnis einer MP4-Datei: wo jedes Bild liegt, wie groß es ist und wann es dran ist. null, solange der Anfang noch fehlt */
+  const verzeichnis=(D,da)=>{const V=new DataView(D.buffer,D.byteOffset,da),wort=p=>String.fromCharCode(D[p],D[p+1],D[p+2],D[p+3]),u=p=>V.getUint32(p);
+    const kind=(p,e,n)=>{while(p+8<=e){const g=u(p);if(g<8)return null;if(wort(p+4)===n)return [p+8,p+g];p+=g}return null},weg=(b,...N)=>N.reduce((a,n)=>a&&kind(a[0],a[1],n),b);
+    let p=0,moov=null;while(p+8<=da){const g=u(p);if(g<8)return null;if(wort(p+4)==='moov'){if(p+g>da)return null;moov=[p+8,p+g];break}p+=g}if(!moov)return null;
+    const mdia=weg(moov,'trak','mdia'),mh=weg(mdia,'mdhd')[0],Z=u(mh+(D[mh]?20:12)),s=weg(mdia,'minf','stbl'),T=n=>{const b=kind(s[0],s[1],n);return b&&b[0]};
+    const e=T('stsd')+8,b=V.getUint16(e+32),h=V.getUint16(e+34),c=kind(e+86,e+u(e),'avcC');if(!c)throw new Error('kein H.264');
+    const besch=D.slice(c[0],c[1]),hex=x=>x.toString(16).padStart(2,'0'),gz=T('stsz'),n=u(gz+8),fest=u(gz+4),gr=[],ort=[],key=[],zeit=[];
+    for(let i=0;i<n;i++)gr.push(fest||u(gz+12+4*i));
+    {const sc=T('stsc'),N=u(sc+4),co=T('stco'),c8=co?0:T('co64'),K=u((co||c8)+4);let i=0,j=0;for(let k=1;k<=K;k++){while(j+1<N&&u(sc+8+12*(j+1))<=k)j++;let q=co?u(co+8+4*(k-1)):Number(V.getBigUint64(c8+8+8*(k-1)));for(let m=u(sc+12+12*j);m--&&i<n;){ort.push(q);q+=gr[i++]}}}
+    {const t=T('stts');let d=0;for(let j=0,N=u(t+4);j<N;j++)for(let m=u(t+8+8*j),x=u(t+12+8*j);m--;){zeit.push(d);d+=x}zeit.push(d)}
+    {const t=T('ctts');if(t){let i=0;for(let j=0,N=u(t+4);j<N;j++)for(let m=u(t+8+8*j),x=V.getInt32(t+12+8*j);m--;)zeit[i++]+=x}}
+    {const t=T('stss');if(t)for(let j=0,N=u(t+4);j<N;j++)key[u(t+8+4*j)-1]=true;else key.fill(true,0,n)}
+    const dauer=zeit.pop(),null0=Math.min(...zeit.slice(0,8));return {n,b,h,gr,ort,key,zeit:zeit.map(x=>Math.round((x-null0)*1e6/Z)),dauer:dauer*1e6/Z,codec:'avc1.'+hex(besch[1])+hex(besch[2])+hex(besch[3]),besch}};
+  /* Abspieler ohne Video-Element, benimmt sich für den Rest der Seite wie eines. T: Länge eines Umlaufs in Sekunden, 0 heißt ganzer Film */
+  const rolle=(k,datei,T,rund)=>{const c=document.createElement('canvas'),x=c.getContext('2d',{alpha:false});c.setAttribute('aria-hidden','true');k.appendChild(c);
+    let D=null,da=0,S=null,dec=null,i=0,runde=0,B=[],lauf=false,raf=0,t0=null,zuletzt=-1,leer=false,alles=false,zu=false,pannen=0,warten=[],amEnde=[];const E=1e10,halt=3;
+    const U=()=>T?T*1e6:S.dauer,abbau=()=>{B.forEach(b=>b.f.close());B=[];if(dec&&dec.state!=='closed')dec.close();dec=null;i=runde=0;t0=null;zuletzt=-1;leer=alles=false};
+    const panne=()=>{abbau();if(++pannen>3){zu=true;lauf=false;c.classList.remove('oben')}};
+    const bild=f=>{const r=Math.floor(f.timestamp/E),p=f.timestamp-r*E;if(zu||rund&&p>=U()-1e3){f.close();return}const t=p+(rund?r*U():0);let j=B.length;while(j&&B[j-1].t>t)j--;B.splice(j,0,{t,f})};
+    const fuettern=()=>{if(!S||zu)return;try{if(!dec){dec=new VideoDecoder({output:bild,error:panne});dec.configure({codec:S.codec,description:S.besch,codedWidth:S.b,codedHeight:S.h})}
+        while(dec&&dec.decodeQueueSize<6&&B.length<9){if(i>=S.n){if(!rund){if(!leer){leer=true;dec.flush().then(()=>{alles=true},()=>{})}return}i=0;runde++}
+          const a=S.ort[i],g=S.gr[i];if(a+g>da)return;dec.decode(new EncodedVideoChunk({type:S.key[i]?'key':'delta',timestamp:runde*E+S.zeit[i],data:D.subarray(a,a+g)}));i++}}catch(e){panne()}};
+    const malen=jetzt=>{raf=lauf?requestAnimationFrame(malen):0;if(!lauf)return;fuettern();const rest=alles?0:halt;
+      if(t0===null){if(B.length<=rest)return;t0=jetzt-B[0].t/1e3}
+      const s=(jetzt-t0)*1e3+3e3;let b=null;while(B.length>rest&&B[0].t<=s){if(b)b.f.close();b=B.shift()}
+      if(b){x.drawImage(b.f,0,0,c.width,c.height);b.f.close();zuletzt=b.t;warten.splice(0).forEach(f=>f())}
+      else if(!alles&&B.length<=rest&&s-zuletzt>4e4)t0=null;       /* kein Bild da: die Uhr wartet, statt Bilder zu überspringen */
+      if(alles&&!B.length&&lauf){lauf=false;r.ended=true;amEnde.forEach(f=>f())}};
+    const r={rolle:true,el:c,ended:false,classList:c.classList,get paused(){return !lauf},get currentTime(){return zuletzt<0?0:rund?zuletzt%U()/1e6:zuletzt/1e6},set currentTime(v){abbau();r.ended=false},
+      play(){if(!lauf&&!zu){if(r.ended){abbau();r.ended=false}lauf=true;t0=null;raf=requestAnimationFrame(malen)}return Promise.resolve()},pause(){lauf=false;cancelAnimationFrame(raf);t0=null},
+      requestVideoFrameCallback(f){warten.push(f)},addEventListener(n,f){if(n==='ended')amEnde.push(f)},removeAttribute(){},load(){},remove(){zu=true;r.pause();abbau();D=null;c.remove()}};
+    r.bereit=(async()=>{const a=await fetch(datei);if(!a.ok||!a.body)throw new Error(datei);let n=+a.headers.get('content-length')||0;D=new Uint8Array(n||8e6);const l=a.body.getReader();
+      await new Promise((ok,no)=>{const weiter=()=>l.read().then(({done,value})=>{if(zu){l.cancel();return}if(done){if(!S)no(new Error('kein Film'));return}if(da+value.length>D.length){const N=new Uint8Array((da+value.length)*2);N.set(D.subarray(0,da));D=N}D.set(value,da);da+=value.length;
+        if(!S){S=verzeichnis(D,da);if(S){c.width=S.b;c.height=S.h;ok()}}return weiter()}).catch(no);weiter()})})();
+    return r};
+
   function film(k,name,art){
-    const f={k,name,nah:false,da:false,frei:true,A:null,B:null,stufe:0,laedt:false,fertig:false,ohne:false,gesehen:false,nacht:false,nr:0};let raf=0,tausch=false,warm=false,vor=.02;
-    const T=()=>FILME[f.name].t,soll=()=>an&&f.da&&f.frei&&!document.hidden;
+    const f={k,name,nah:false,da:false,frei:true,A:null,B:null,stufe:0,laedt:false,fertig:false,ohne:false,gesehen:false,nacht:false,nr:0};let raf=0,tausch=false,warm=false,vor=.02,holt=false;
+    const T=()=>FILME[f.name].t,soll=()=>an&&f.da&&f.frei&&!document.hidden,strom=v=>!v.rolle&&!/^blob:/.test(v.src);
     const nacht=x=>{const N=FILME[f.name].nacht,d=!!N&&x>=N[0]&&x<N[1];if(d!==f.nacht){f.nacht=d;document.documentElement.classList.toggle('nacht',d)}};
-    const leeren=()=>{nacht(-1);cancelAnimationFrame(raf);raf=0;tausch=warm=false;[f.A,f.B].forEach(v=>{if(v){v.pause();v.removeAttribute('src');v.load();v.remove()}});f.A=f.B=null};
+    const leeren=()=>{nacht(-1);cancelAnimationFrame(raf);raf=0;tausch=warm=holt=false;[f.A,f.B].forEach(v=>{if(v){v.pause();v.removeAttribute('src');v.load();v.remove()}});f.A=f.B=null};
     const zeigen=v=>{v.classList.add('oben');k.classList.add('film-an')};
     /* Schleife ohne Ruck: der Film ist eine halbe Sekunde länger als sein Umlauf, Ende und Anfang sind in dieser Zeit gleich.
        Der zweite Abspieler übernimmt, während der erste noch läuft. Wie früh er starten muss, lernt er mit jedem Umlauf */
-    const uhr=()=>{raf=soll()?requestAnimationFrame(uhr):0;const A=f.A,B=f.B,t=T();if(!A||!raf)return;nacht(A.currentTime%t);
-      if(!B){if(A.currentTime>t*.3){f.B=neu(k,A.src);anwaermen(f.B,()=>{warm=true})}return}
-      if(!tausch&&A.currentTime>=t-(warm?vor:.2)){tausch=true;bildda(B,()=>{if(!tausch||f.B!==B)return;const d=A.currentTime-t-B.currentTime;if(Math.abs(d)<.4)vor=Math.max(0,Math.min(.3,vor+d*.6));tausch=false;warm=true;B.classList.add('oben');f.A=B;f.B=A;setTimeout(()=>{A.pause();A.classList.remove('oben');A.currentTime=0},150)});los(B)}
+    const zweiter=u=>{const b=f.B=neu(k,u);anwaermen(b,()=>{if(allein&&f.B===b){b.remove();f.B=null}else warm=true})};
+    const uhr=()=>{raf=soll()?requestAnimationFrame(uhr):0;const A=f.A,B=f.B,t=T();if(!A||!raf)return;nacht(A.currentTime%t);if(A.rolle)return;
+      if(!B){if(!allein&&A.currentTime>t*.3){if(!strom(A))zweiter(A.src);else if(!holt&&(ganz(A)||A.currentTime>t*.5)){holt=true;const nr=f.nr;holen(new URL(A.src).pathname,k).then(u=>{if(nr===f.nr&&f.A===A&&!f.B)zweiter(u)},()=>{})}}
+        if(A.currentTime>=t){A.currentTime-=t}return}      /* der zweite ist noch nicht da: zurückspringen */
+      if(!tausch&&A.currentTime>=t-(warm?vor:.2)){tausch=true;bildda(B,()=>{if(!tausch||f.B!==B)return;const d=A.currentTime-t-B.currentTime;if(Math.abs(d)<.4)vor=Math.max(0,Math.min(.3,vor+d*.6));tausch=false;warm=true;B.classList.add('oben');f.A=B;f.B=strom(A)?null:A;
+          setTimeout(()=>{A.pause();A.classList.remove('oben');if(strom(A)){A.removeAttribute('src');A.load();A.remove()}else A.currentTime=0},150)});los(B)}
       else if(tausch&&A.ended){tausch=false;A.currentTime=0;los(A)}};
     /* wenn das Gerät nicht nachkommt: eine Stufe kleiner, zur Not beim Standbild bleiben */
     const pruefen=()=>setTimeout(()=>{const v=f.A,q=v&&!v.paused&&v.getVideoPlaybackQuality&&v.getVideoPlaybackQuality();if(!q||q.totalVideoFrames<90||q.droppedVideoFrames/q.totalVideoFrames<.25)return;f.stufe++;leeren();f.fertig=false;laden()},4500);
+    /* läuft der Film schneller, als er lädt: einmal richtig warten statt dauernd haken */
+    const geduld=v=>v.addEventListener('waiting',()=>{if(v.seeking||ganz(v)||v!==f.A||!soll())return;v.pause();const t0=performance.now(),i=setInterval(()=>{const b=v.buffered,n=b.length?b.end(b.length-1)-v.currentTime:0;if(v!==f.A)clearInterval(i);else if(n>4||ganz(v)||performance.now()-t0>6000){clearInterval(i);f.stellen()}},150)});
     const laden=async()=>{if(f.laedt||f.fertig||f.ohne||!an)return;f.laedt=true;const nr=f.nr;      /* nr: hat sich die Datei inzwischen geändert (Handy gedreht), zählt dieser Ladevorgang nicht mehr */
-      try{const L=dateien(f.name,k);while(f.stufe<L.length){let u;try{u=await holen(L[f.stufe],k)}catch(e){if(nr!==f.nr)break;f.stufe++;continue}
-          if(nr!==f.nr)break;
-          const v=neu(k,u),ok=await new Promise(r=>{v.addEventListener('loadedmetadata',()=>r(true),{once:true});v.addEventListener('error',()=>r(false),{once:true});setTimeout(()=>r(!v.error),2500)});
+      try{const L=dateien(f.name,k);while(f.stufe<L.length){let v,ok;
+          if(gesperrt){v=rolle(k,L[f.stufe],T(),art==='schleife');ok=await v.bereit.then(()=>true,()=>false)}
+          else{let u;try{u=await holen(L[f.stufe],k)}catch(e){if(nr!==f.nr)break;f.stufe++;continue}
+            if(nr!==f.nr)break;
+            v=neu(k,u);ok=await new Promise(r=>{v.addEventListener('loadedmetadata',()=>r(true),{once:true});v.addEventListener('error',()=>r(false),{once:true});setTimeout(()=>r(!v.error),2500)})}
           if(nr!==f.nr){v.remove();break}
-          if(ok){f.A=v;f.fertig=true;if(art==='schleife'&&!T())v.loop=true;if(art==='einmal')v.addEventListener('ended',()=>k.classList.add('steht'));break}
+          if(ok){f.A=v;f.fertig=true;if(!v.rolle&&art==='schleife'&&!T())v.loop=true;if(art==='einmal')v.addEventListener('ended',()=>k.classList.add('steht'));break}
           v.remove();f.stufe++}
         if(nr===f.nr)f.ohne=!f.fertig}
-      finally{f.laedt=false}
-      f.stellen()};
+      finally{if(nr===f.nr)f.laedt=false}
+      if(nr===f.nr)f.stellen()};
     f.stellen=()=>{if(f.nah&&f.frei&&!f.fertig)laden();const v=f.A;if(!v)return;
       if(!soll()){v.pause();if(f.B&&(tausch||warm))f.B.pause();return}
       if(art==='einmal'){if(!f.gesehen)f.nochmal();else if(v.currentTime>0&&!v.ended)los(v);return}
@@ -1455,18 +1508,19 @@ const FILM=(()=>{
       los(v);if(T()&&!raf)raf=requestAnimationFrame(uhr)};
     f.nochmal=()=>{const v=f.A;if(!v)return;f.gesehen=true;if(v.currentTime>0)v.currentTime=0;bildda(v,()=>{zeigen(v);k.classList.remove('steht')});los(v)};
     f.setze=n=>{if(n===f.name)return;f.name=n;f.frisch()};
-    f.frisch=()=>{f.nr++;f.stufe=0;f.fertig=f.ohne=false;leeren();k.classList.remove('film-an');f.stellen()};
+    f.frisch=()=>{f.nr++;f.stufe=0;f.laedt=f.fertig=f.ohne=false;leeren();k.classList.remove('film-an');f.stellen()};
     f.zeig=x=>{f.frei=x;f.stellen()};
+    if(FRUEH.v&&FRUEH.k===k){if(FRUEH.n===name&&!FRUEH.v.error){f.A=FRUEH.v;f.fertig=f.nah=f.da=true;geduld(f.A);f.A.addEventListener('error',()=>{if(f.A===FRUEH.v){f.frisch()}},{once:true});pruefen()}else FRUEH.v.remove();FRUEH.sag=sperre}
     if(window.IntersectionObserver){new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){f.nah=true;f.stellen()}},{rootMargin:'140% 0px'}).observe(k);
       new IntersectionObserver(e=>{const x=e[e.length-1];f.da=x.isIntersecting&&(art!=='einmal'||f.gesehen||x.intersectionRatio>.42);f.stellen()},{threshold:[0,.2,.43,.6]}).observe(k);
       /* weit weg: Abspieler freigeben, Telefone haben nur wenige. Die Datei bleibt im Speicher, beim Zurückkommen geht es sofort weiter */
       if(art==='schleife')new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting||!f.fertig)return;f.nah=f.fertig=false;leeren();k.classList.remove('film-an')},{rootMargin:'320% 0px'}).observe(k)}
-    alle.push(f);return f}
+    alle.push(f);if(FRUEH.nein&&FRUEH.k===k)sperre();return f}
   function schalten(x){an=x===undefined?!an:x;text();alle.forEach(f=>f.stellen());document.dispatchEvent(new Event('lw-filme'))}
   document.addEventListener('click',e=>{if(e.target.closest('.halt'))schalten();const n=e.target.closest('.nochmal'),f=n&&alle.find(q=>q.k===n.previousElementSibling);if(f){if(!an)schalten(true);f.nochmal()}});
   if(schmal.addEventListener)schmal.addEventListener('change',()=>alle.forEach(f=>{if(FILME[f.name].m)f.frisch()}));
   document.addEventListener('visibilitychange',()=>alle.forEach(f=>f.stellen()));
-  return {film,holen,neu,los,anwaermen,text,get an(){return an}};
+  return {film,holen,neu,los,anwaermen,text,get an(){return an},get gesperrt(){return gesperrt}};
 })();
 
 /* ---------- Schauraum: Maßstab-Leiste, Foto oder 3D, Angaben zum Modell ---------- */
@@ -1476,7 +1530,7 @@ const KURZ={
   f2:'Propeller-Jet mit Pfeilflügel, der Motor sitzt hinten. Die Flügel stecken auf Kohleholmen und halten mit Magneten.',
   c160:'Zweimotoriger Transporter nach Vorbild der Transall, Maßstab 1:30. Die Heckklappe öffnet ein Servo.',
   vl3:'Tiefdecker nach Vorbild der VL3 Evolution, Maßstab rund 1:7. Unter der großen Haube liegen Akku, Regler und Empfänger.'};
-const FOTOTEXT={bf1:'BF1 von schräg vorn über Feldern und einem See',busch:'Buschflugzeug mit großen Rädern über Feldern und einem See',f2:'F2 mit Pfeilflügeln über Feldern und einem See',c160:'C-160 mit zwei Motoren über Feldern und einem See',vl3:'VL3 mit großer Haube über Feldern und einem See'};
+const FOTOTEXT={bf1:'BF1 von schräg vorn über einem Fluss zwischen Wald und Feldern',busch:'Buschflugzeug mit großen Rädern über einem Fluss zwischen Wald und Feldern',f2:'F2 mit Pfeilflügeln über einem Fluss zwischen Wald und Feldern',c160:'C-160 mit zwei Motoren über einem Fluss zwischen Wald und Feldern',vl3:'VL3 mit großer Haube über einem Fluss zwischen Wald und Feldern'};
 const mass=n=>Number(n).toLocaleString('de-DE');
 $('#reihe').innerHTML=PRODUCTS.map((p,i)=>`<button type="button" role="tab" id="tab-${p.id}" aria-controls="blatt-${p.id}" aria-selected="${!i}" tabindex="${i?-1:0}" data-m="${p.id}"><img src="/images/oben/${p.id}.webp" width="${OBEN[p.id][0]}" height="${OBEN[p.id][1]}" style="--sp:${OBEN[p.id][2]}" alt="" loading="lazy" decoding="async"><span><b>${p.name}</b>${mm(p.span)}<br>${p.buy?eur(p.price):'in Arbeit'}</span></button>`).join('');
 $('#fotos').innerHTML=PRODUCTS.map((p,i)=>`<img ${i?'data-src':'src'}="/images/foto/${p.id}.webp" ${i?'data-srcset':'srcset'}="/images/foto/${p.id}-1200.webp 1200w, /images/foto/${p.id}.webp 2400w" sizes="(max-width:1000px) 120vw, 68vw" width="2400" height="1500" alt="${FOTOTEXT[p.id]}" data-m="${p.id}"${i?'':' class="an" loading="lazy"'} decoding="async">`).join('');
@@ -1554,7 +1608,7 @@ const SCHAU=(()=>{
  const springen=(q,s)=>{q.soll=s;const v=q.v;if(!v||v.seeking)return;if(Math.abs(v.currentTime-s)>.012)v.currentTime=s};
  const stellen=(x,laeuft)=>{t=x;R.value=x.toFixed(2);R.style.setProperty('--w',(x/ENDE*100).toFixed(2)+'%');const s=sagen(x);zeit.textContent=s;R.setAttribute('aria-valuetext',s);zeiger.style.transform=`translateX(${(x/ACHSE*breit).toFixed(1)}px)`;
   L.forEach(q=>{const p=Math.max(0,Math.min(1,(x-q.a)/q.d)),z=p*LANG,v=q.v;q.balken.style.transform=`scaleX(${p})`;q.e.classList.toggle('wartet',p<=0);if(!v)return;
-   if(laeuft&&p>0&&p<1){if(v.paused){v.playbackRate=Math.max(.1,LANG/(q.d/TEMPO));FILM.los(v)}else if(Math.abs(v.currentTime-z)>.22&&!v.seeking)v.currentTime=z}
+   if(laeuft&&p>0&&p<1&&!FILM.gesperrt){if(v.paused){v.playbackRate=Math.max(.1,LANG/(q.d/TEMPO));FILM.los(v)}else if(Math.abs(v.currentTime-z)>.22&&!v.seeking)v.currentTime=z}
    else{if(!v.paused)v.pause();springen(q,z)}})};
  const bild=n=>{raf=requestAnimationFrame(bild);const dt=letzt?Math.min(.05,(n-letzt)/1000):0;letzt=n;if(!da||document.hidden){letzt=0;L.forEach(q=>q.v&&!q.v.paused&&q.v.pause());return}const x=Math.min(ENDE,t+dt*TEMPO);stellen(x,true);if(x>=ENDE)halt()};
  const halt=()=>{cancelAnimationFrame(raf);raf=0;letzt=0;L.forEach(q=>q.v&&q.v.pause());stellen(t,false);knopf.setAttribute('aria-pressed','false');wort.textContent=t>=ENDE?'Noch einmal':'Weiter'};

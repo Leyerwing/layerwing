@@ -25,7 +25,7 @@ def paar(quelle,name,breiten,h=9/16,q=84):
     for b in breiten:webp(klein(a,b,round(b*h)),f'film/{name}-{b}.webp',q)
 def fluegel():paar('out/e_fluegel/0347.png','fluegel',(1280,2560))
 def bauen():paar('out/e_bauen/0329.png','bauen',(1280,2560))
-def spiel():paar('out/spiel/abend/0062.jpg','spiel',(960,1920,2560))
+def spiel():paar('out/spiel/felder/0004.jpg','spiel',(960,1920,2560),q=75)
 def schluss():paar('out/e_schluss/0000.png','schluss',(1280,1920,2560))
 def bf1():
     """Standbild unter dem Bühnenfilm: genau sein erstes Bild"""
