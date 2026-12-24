@@ -130,7 +130,7 @@ body{--leg:0px}.con{--leg:48px}
 .pad i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:var(--hell);box-shadow:0 2px 10px rgba(0,0,0,.35);will-change:transform}
 .pad span{position:absolute;left:0;right:0;font-size:13px;font-weight:600;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.7);transition:opacity .5s}
 .pad .pt{top:-24px}.pad .pb{top:-24px}
-.pad.used span{opacity:0}.pad.used{opacity:.6}.pad.live{opacity:1}
+.pad.used span{opacity:0}.pad.used{opacity:.6}.pad.live{opacity:1}.pad.figur{border-color:var(--gelb)}
 @media (pointer:coarse){
  html,body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
  button,a{touch-action:manipulation}.blatt{touch-action:pan-y}
@@ -216,7 +216,7 @@ body{--leg:0px}.con{--leg:48px}
       <div><h2 id="or-h">Flugplatz</h2><div class="reihe" id="places" role="group" aria-labelledby="or-h"></div></div>
       <div class="ab">
         <button class="btn gelb" id="b-go" type="button">Losfliegen</button>
-        <p class="hilf only-keys"><kbd>W</kbd>Gas <kbd>←</kbd><kbd>→</kbd>Kurve <kbd id="k-zieh">↓</kbd>hoch</p>
+        <p class="hilf only-keys"><kbd>W</kbd>Gas <kbd>A</kbd><kbd>D</kbd>Kurve <kbd id="k-zieh">↓</kbd>hoch</p>
         <p class="hilf only-touch">Links Gas geben, rechts steuern</p>
         <p class="hilf kon"><b>A</b>losfliegen</p>
         <button class="text" id="b-mehr" type="button" aria-expanded="false" aria-controls="mehr">Steuerung und Einstellungen</button>
@@ -228,16 +228,16 @@ body{--leg:0px}.con{--leg:48px}
         <h2>Steuerung</h2>
         <dl class="tasten only-keys">
           <dt><kbd>W</kbd><kbd>S</kbd></dt><dd>mehr und weniger Gas</dd>
-          <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Querruder: legt das Flugzeug in die Kurve</dd>
-          <dt><kbd id="k-hoch">↓</kbd><kbd id="k-runter">↑</kbd></dt><dd>Höhenruder: Nase hoch und Nase runter</dd>
-          <dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Seitenruder, am Boden lenkst du damit</dd>
+          <dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Seitenruder: zieht in eine flache Kurve, am Boden lenkst du damit</dd>
+          <dt><kbd id="k-hoch">↓</kbd><kbd id="k-runter">↑</kbd></dt><dd>Höhenruder: Nase hoch und runter. Hoch gehalten wird es ein Looping</dd>
+          <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Querruder: kurz gedrückt eine Kurve, gehalten eine Rolle</dd>
           <dt><kbd>C</kbd><kbd>R</kbd><kbd>M</kbd></dt><dd>Kamera wechseln, neu starten, Ton</dd>
           <dt><kbd>Leer</kbd></dt><dd>Rauchfahne an und aus</dd>
           <dt>Maus</dt><dd>ziehen dreht die Ansicht, das Rad holt heran</dd>
         </dl>
         <dl class="tasten only-touch">
-          <dt>Links</dt><dd>hoch und runter ist Gas, es bleibt stehen. Seitlich lenkst du am Boden</dd>
-          <dt>Rechts</dt><dd id="t-pitch">nach unten ziehen hebt die Nase, seitlich geht es in die Kurve</dd>
+          <dt>Links</dt><dd>hoch und runter ist Gas, es bleibt stehen. Seitlich ist das Seitenruder</dd>
+          <dt>Rechts</dt><dd id="t-pitch">nach unten ziehen hebt die Nase, seitlich geht es in die Kurve. Am Anschlag gehalten: Looping und Rolle</dd>
         </dl>
         <p class="tipp"><span id="t-land"></span> Ein Xbox-Controller geht auch: anschließen und eine Taste drücken.</p>
       </div>
@@ -250,7 +250,7 @@ body{--leg:0px}.con{--leg:48px}
           <button type="button" id="b-inv" aria-pressed="false">Hoch und runter tauschen</button>
           <button type="button" id="b-full" aria-pressed="false" class="only-touch" hidden>Vollbild</button>
         </div>
-        <p class="tipp">Mit Flughilfe fliegt das Flugzeug geradeaus, sobald du loslässt, und setzt weich auf. Ohne sind Rolle, Looping und Rückenflug möglich.</p>
+        <p class="tipp">Mit Flughilfe fliegt das Flugzeug geradeaus, sobald du loslässt, fängt sich vor dem Boden ab und setzt weich auf. Ohne machst du alles selbst.</p>
         <div class="farben"><span>Rumpf und Flügel</span><div id="fil-a" role="group" aria-label="Farbe von Rumpf und Flügeln"></div><span>Ruder</span><div id="fil-b" role="group" aria-label="Farbe der Ruder"></div></div>
       </div>
     </div>
@@ -1096,7 +1096,7 @@ const TREE=new Map();                             /* Bäume in einem Raster, dam
   for(let i=0;i<DECK.length;i++){const a=DECK[i],b=DECK[(i+1)%DECK.length],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/70));for(let k=0;k<n;k++){const t=k/n;LAMPS.push([a[0]+(b[0]-a[0])*t,.5,a[1]+(b[1]-a[1])*t,0x8FC2FF,1.3,6,0,1,0])}}
   LAMPS.push([ix-2,154,-14,0xFF4030,2.6,10,0,1,0],[ix-2,134,-14,0xFFF2D8,2,4,0,0,0],[ix+2,99,96,0xFF4030,1.8,5,0,0,0]);for(const z of [-70,-30,10,50,90])LAMPS.push([ix-21.5,25,z,0xFFD9A0,2,3.5,-1,0,1])}
  /* Windsack: dreht sich in den Wind und steht je nach Stärke steiler oder flacher */
- COL.cyl.push({x:46,z:-70,r:.8,y0:0,y1:50,name:'windsack'});COL.sph.push({x:46,y:44,z:-70,r:7,name:'windsack'});
+ COL.cyl.push({x:46,z:-70,r:.8,y0:0,y1:50,name:'windsack'});
  const sp=new T.Group();sp.position.set(46,45,-70);scene.add(sp);{const m=new T.Mesh(new T.CylinderGeometry(.26,.44,46,14),satt(0xD6D4CE,.45));m.position.y=-22;m.userData.ohne=true;sp.add(m)}const stl=new T.Group();sp.add(stl);
  for(let i=0;i<5;i++){const r0=3.4-.36*i,r1=3.4-.36*(i+1),seg=new T.Mesh(new T.CylinderGeometry(r1,r0,4.4,16,1,true),new T.MeshStandardMaterial({color:i%2?0xF3EFE6:0xE8662C,side:T.DoubleSide,roughness:.9}));seg.rotation.x=Math.PI/2;seg.position.z=2.2+i*4.4;stl.add(seg)}
  scene.userData.sock={pivot:sp,tilt:stl}}
@@ -1833,7 +1833,7 @@ const camPos=new T.Vector3(0,8,400),camLook=new T.Vector3();let camMode=0,camYaw
 const touch={x:0,y:0,r:0,on:false,ron:false,thr:null,draw:()=>{}};
 function reset(){
   S.pos.set(START.x,P?P.gear:1,START.z);S.vel.set(0,0,0);S.w.set(0,0,0);S.Q.identity();
-  S.bh=undefined;S.gl=1;S.st.fill(0);Object.assign(S,{ramp:0,rampA:0,thr:0,pw:0,bob:0,bobV:0,tc:0,upw:0,th:0,gr:0,grT:0,ground:true,gs:0,psi:0,pitchG:P&&P.def.tail?P.aTail*.8:0,bankG:0,bankV:0,cmp:0,crashed:0,air:0,stalled:0,va:0,bounces:0,px:START.x,pz:START.z,gt:9,next:0,lap0:null,last:null});
+  HI.fig=0;HI.sR=HI.sP=true;S.bh=undefined;S.gl=1;S.st.fill(0);Object.assign(S,{ramp:0,rampA:0,thr:0,pw:0,bob:0,bobV:0,tc:0,upw:0,th:0,gr:0,grT:0,ground:true,gs:0,psi:0,pitchG:P&&P.def.tail?P.aTail*.8:0,bankG:0,bankV:0,cmp:0,crashed:0,air:0,stalled:0,va:0,bounces:0,px:START.x,pz:START.z,gt:9,next:0,lap0:null,last:null});
   if(touch.thr!==null)touch.thr=0;
   if(P){S.Q.setFromEuler(eul.set(S.pitchG,0,0,'YXZ'));S.pos.y=ground(START.x,START.z)+P.low(S.pitchG)}      /* Spornradmodelle stehen von Anfang an mit dem Heck am Boden */
   if(P){P.parts.forEach(p=>{p.outer.position.copy(p.c);p.outer.rotation.set(0,0,0);p.outer.scale.set(1,1,1)});S.best=zeitBest()}
@@ -1860,10 +1860,10 @@ try{SND.on=localStorage.getItem('lw-fliegen-ton')!=='0'}catch(e){}
 const keys={};let invert=false;
 try{invert=localStorage.getItem('lw-fliegen-invert')==='1'}catch(e){}
 const schalter=(id,an)=>$(id).setAttribute('aria-pressed',an?'true':'false');
-const pitchText=()=>{$('#t-pitch').textContent=(invert?'nach oben schieben':'nach unten ziehen')+' hebt die Nase, seitlich geht es in die Kurve';$('#k-zieh').textContent=$('#k-hoch').textContent=invert?'↑':'↓';$('#k-runter').textContent=invert?'↓':'↑';schalter('#b-inv',invert)};
+const pitchText=()=>{$('#t-pitch').textContent=(invert?'nach oben schieben':'nach unten ziehen')+' hebt die Nase, seitlich geht es in die Kurve. Am Anschlag gehalten: Looping und Rolle';$('#k-zieh').textContent=$('#k-hoch').textContent=invert?'↑':'↓';$('#k-runter').textContent=invert?'↓':'↑';schalter('#b-inv',invert)};
 $('#b-inv').addEventListener('click',()=>{invert=!invert;pitchText();try{localStorage.setItem('lw-fliegen-invert',invert?'1':'0')}catch(e){}});pitchText();
 const hilfText=()=>{schalter('#b-hilf',HI.an);$('#t-land').textContent=HI.an?'Landen: Gas raus und auf die Bahn zufliegen, das Abfangen übernimmt die Flughilfe.':'Landen: Gas raus, flach auf die Bahn zufliegen und kurz vor dem Boden leicht ziehen.'};
-$('#b-hilf').addEventListener('click',()=>{HI.an=!HI.an;HI.nb=-9;HI.mT=-1;HI.wegT=0;HI.hoch=false;hilfText();try{localStorage.setItem('lw-fliegen-hilfe',HI.an?'1':'0')}catch(e){}});
+$('#b-hilf').addEventListener('click',()=>{HI.an=!HI.an;HI.fig=0;HI.nb=-9;HI.mT=-1;HI.wegT=0;HI.hoch=false;hilfText();try{localStorage.setItem('lw-fliegen-hilfe',HI.an?'1':'0')}catch(e){}});
 schalter('#b-rund',RUND);$('#b-rund').addEventListener('click',()=>{try{localStorage.setItem('lw-fliegen-rundkurs',RUND?'0':'1')}catch(e){}$('#lade').textContent='Einen Moment';ladeNeu(SID)});
 const card=$('#card');
 /* über eine Kachel gekommen: gleich losfliegen */
@@ -1884,10 +1884,11 @@ if(coarse&&(document.documentElement.requestFullscreen||document.documentElement
 /* Die ersten Schritte: immer nur ein Hinweis, und jeder verschwindet, sobald man ihn befolgt. Wer schon geflogen ist, sieht nur noch den zum Start, und den erst, wenn er zögert */
 const LERN={n:9,t:0,w:0,neu:true};try{LERN.neu=localStorage.getItem('lw-fliegen-gelernt')!=='1'}catch(e){}
 LERN.los=()=>{LERN.n=0;LERN.t=LERN.w=0;LERN.an=false};
-LERN.update=dt=>{const q=LERN;if(q.n>2||S.crashed)return;q.t+=dt;const z=invert?'↑':'↓',zeig=(a,b,c)=>{if(!q.an){q.an=true;say(pad.act?b:coarse?a:c,false,true)}},weiter=()=>{if(q.an)stumm();q.an=false;q.n++;q.t=0};
+LERN.update=dt=>{const q=LERN;if(q.n>3||S.crashed)return;q.t+=dt;const z=invert?'↑':'↓',zeig=(a,b,c)=>{if(!q.an){q.an=true;say(pad.act?b:coarse?a:c,false,true)}},weiter=()=>{if(q.an)stumm();q.an=false;q.n++;q.t=0};
   if(q.n===0){if(S.thr>.8||!S.ground)weiter();else if(q.t>(q.neu?.6:4))zeig('Linken Knüppel hochschieben','RT drücken: Vollgas','[W] halten: Vollgas')}
   else if(q.n===1){if(!S.ground&&S.air>1)weiter();else if(q.neu&&S.ground&&S.gs>P.def.vS*.62)zeig(invert?'Rechten Knüppel leicht hochschieben':'Rechten Knüppel leicht herunterziehen','Rechten Stick leicht '+(invert?'drücken':'ziehen'),'['+z+'] halten: abheben')}
-  else{if(!q.neu){q.n=9;return}if(Math.abs(inR)>.4)q.w+=dt;if(q.w>.9||q.t>9){weiter();q.neu=false;try{localStorage.setItem('lw-fliegen-gelernt','1')}catch(e){}}else if(q.t>1.4&&!S.ground&&HI.an)zeig('Rechten Knüppel zur Seite: Kurve. Loslassen: geradeaus','Rechter Stick zur Seite: Kurve. Loslassen: geradeaus','[←] [→] Kurve. Loslassen: geradeaus');else if(q.t>1.4&&!S.ground)zeig('Rechts seitlich legt es in die Kurve, '+(invert?'hochschieben':'ziehen')+' lenkt es herum','Rechter Stick: seitlich in die Kurve legen, dann '+(invert?'drücken':'ziehen'),'[←] [→] in die Kurve legen, dann [' +z+'] ziehen')}};
+  else if(q.n===3){if(!q.f||!HI.an){q.n=9;return}if(HI.fig===1||q.t>14){q.f=false;weiter()}else if(q.t>4&&!S.ground&&S.pw>.4)zeig('Rechten Knüppel am Rand halten: seitlich Rolle, '+(invert?'oben':'unten')+' Looping','Rechten Stick am Anschlag halten: seitlich Rolle, gezogen Looping','[←] [→] halten: Rolle. ['+z+'] halten: Looping')}
+  else{if(!q.neu){q.n=9;return}if(Math.max(Math.abs(inR),Math.abs(inY))>.4)q.w+=dt;if(q.w>.9||q.t>9){weiter();q.neu=false;q.f=true;try{localStorage.setItem('lw-fliegen-gelernt','1')}catch(e){}}else if(q.t>1.4&&!S.ground&&HI.an)zeig('Rechten Knüppel zur Seite: Kurve. Loslassen: geradeaus','Rechter Stick zur Seite: Kurve. Loslassen: geradeaus','[A] [D] Kurve. Loslassen: geradeaus');else if(q.t>1.4&&!S.ground)zeig('Rechts seitlich legt es in die Kurve, '+(invert?'hochschieben':'ziehen')+' lenkt es herum','Rechter Stick: seitlich in die Kurve legen, dann '+(invert?'drücken':'ziehen'),'[←] [→] in die Kurve legen, dann [' +z+'] ziehen')}};
 const STEER=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','w','s','a','d'];
 window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
@@ -1953,8 +1954,9 @@ let ctl={da:0,de:0,dr:0},inR=0,inP=0,inY=0;
 /* ---------- Flughilfe ----------
    Eingeschaltet gibt der Knüppel die Lage vor und nicht die Drehung: zur Seite heißt Kurve, ziehen heißt steigen, drücken heißt sinken. Losgelassen fliegt
    das Modell geradeaus weiter. Es kann nicht abreißen, weicht steigendem Boden aus und setzt mit wenig Gas von selbst weich auf.
-   Ausgeschaltet ist alles frei: Rolle, Looping, Rückenflug. */
-const HI={an:true,v:84,fest:0,grat:new Float32Array(48),gi:0,hoch:false,vor:-9,nb:-9,zb:0,gz:0,eR:0,rR:9,rL:9,vd:0,v0:0,weg:0,wegT:0,mH:0,mT:-1};try{HI.an=localStorage.getItem('lw-fliegen-hilfe')!=='0'}catch(e){}hilfText();
+   Wer voll ausschlägt und hält, fliegt die ganze Rolle oder den ganzen Looping (figur). Das Seitenruder zieht das Modell in eine flache Kurve.
+   Ausgeschaltet hilft nichts mehr: die Lage bleibt, wie sie ist, und der Boden kommt ohne Warnung. */
+const HI={an:true,v:84,fest:0,grat:new Float32Array(48),gi:0,hoch:false,vor:-9,nb:-9,zb:0,gz:0,eR:0,rR:9,rL:9,vd:0,v0:0,weg:0,wegT:0,mH:0,mT:-1,fig:0,dz:false,tR:0,tP:0,sR:true,sP:true,hb:0,hz:false};try{HI.an=localStorage.getItem('lw-fliegen-hilfe')!=='0'}catch(e){}hilfText();
 /* Höchste Kante rund um einen Punkt: Boden, Bäume, Gebäude, Masten. Was das Flugzeug weit überragt, bleibt außen vor, da hilft nur eine Kurve */
 function oben(x,z,r,y,h){
   for(const b of COL.box)if(b.y1>h&&b.y1<y+18&&b.y0<y+6&&x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r)h=b.y1;
@@ -1963,10 +1965,10 @@ function oben(x,z,r,y,h){
   for(let i=Math.floor((x-r)/120);i<=Math.floor((x+r)/120);i++)for(let j=Math.floor((z-r)/120);j<=Math.floor((z+r)/120);j++){const l=TREE.get((i+64)*256+j+64);if(l)for(const t of l)if(t[2]+t[3]>h){const a=x-t[0],b=z-t[1],q=t[4]+r;if(a*a+b*b<q*q)h=t[2]+t[3]}}
   return h}
 function lage(V,agl,bk,dt){
-  const d=P.def,vv=V/d.vS,flach=Math.max(Math.hypot(S.vel.x,S.vel.z),4),land=1-clamp((S.pw-.22)/.16,0,1),hs=P.span*.5;      /* land: bei wenig Gas darf es bis auf den Boden gehen */
+  const lk=clamp(inR+inY*.55,-1,1),d=P.def,vv=V/d.vS,flach=Math.max(Math.hypot(S.vel.x,S.vel.z),4),land=1-clamp((S.pw-.22)/.16,0,1),hs=P.span*.5;      /* land: bei wenig Gas darf es bis auf den Boden gehen */
   if(S.air<.1)HI.vd=0;else HI.vd=lerp(HI.vd,(V-HI.v0)/dt,1-Math.exp(-4*dt));HI.v0=V;
   /* Vorausschau: Boden und Hindernisse auf der gekrümmten Bahn, dazu der Boden unter beiden Flächenspitzen */
-  if(S.ti%3===0){const w=G*Math.tan(clamp(bk,-1.2,1.2))/Math.max(V,6),y=S.pos.y,bahn=t=>{const a=w*t*.5,c=Math.cos(a),s=Math.sin(a);off.set(S.pos.x+(S.vel.x*c-S.vel.z*s)*t,y+S.vel.y*t,S.pos.z+(S.vel.x*s+S.vel.z*c)*t);return off};
+  if(S.ti%3===0){const w=HI.fig?0:(G*Math.tan(clamp(bk,-1.2,1.2))+S.qs)/Math.max(V,6),y=S.pos.y,bahn=t=>{const a=w*t*.5,c=Math.cos(a),s=Math.sin(a);off.set(S.pos.x+(S.vel.x*c-S.vel.z*s)*t,y+S.vel.y*t,S.pos.z+(S.vel.x*s+S.vel.z*c)*t);return off};
     if(S.ti===0){let n=-9;let ga=-9,gx=0,gz=0,gh=0;const rad=y-P.gear,vx=S.vel.x,vz=S.vel.z,b0=Math.max(ground(S.pos.x,S.pos.z),WATER);
       for(const t of [.3,.7,1.1,1.6,2.2,2.9,3.7]){bahn(t);const px=off.x,pz=off.z,s=hs*1.25/flach,b=Math.max(ground(px,pz),WATER);let q=b+(2.5+clamp((b-b0)*.3,0,V*.11))*(1-land)-rad;      /* über steigendem Gelände mehr Luft als über der Ebene */
         if(land<.6){const o=oben(px,pz,hs*1.1,y,b);if(o>b+1){const a=Math.atan2(o+4.5-rad,flach*t);n=Math.max(n,a);if(HI.mT<-.25||a>Math.atan2(HI.mH-rad,flach*Math.max(HI.mT,.35))){HI.mH=o+4.5;HI.mT=t}}      /* gemerkt, bis es überflogen ist */
@@ -1977,19 +1979,21 @@ function lage(V,agl,bk,dt){
       else HI.grat.fill(0);
       HI.nb=n-.04*land;
       /* Masten, Türme und Wände, über die es nicht mehr reicht: zur freien Seite ausweichen */
-      let weg=0,nah=flach*2.6+8;const pruef=(cx,cz,r,e)=>{const a=cx-S.pos.x,b=cz-S.pos.z,f=(a*vx+b*vz)/flach;if(f+e>-2&&f-e<nah){const t=Math.max(f-e,0)/flach,l=(b*vx-a*vz)/flach-.5*w*flach*t*t;if(Math.abs(l)<r+hs*1.15+2.5){nah=f-e;weg=l>0?-1:1}}};
+      let weg=0,lw=99,nah=flach*2.6+8;const pruef=(cx,cz,r,e)=>{const a=cx-S.pos.x,b=cz-S.pos.z,f=(a*vx+b*vz)/flach;if(f+e>-2&&f-e<nah){const t=Math.max(f-e,0)/flach,l=(b*vx-a*vz)/flach-.5*w*flach*t*t;if(Math.abs(l)<r+hs*1.15+2.5){nah=f-e;lw=Math.abs(l);weg=l>0?-1:1}}};
       for(const c of COL.cyl)if(c.y1>y+7&&c.y0<y+2)pruef(c.x,c.z,c.r,0);
       for(const b of COL.box)if(b.y1>y+7&&b.y0<y+2&&b.name!=='rumpf'){const p=Math.abs(vx)/flach*.5,q=Math.abs(vz)/flach*.5,wx=b.x1-b.x0,wz=b.z1-b.z0;pruef((b.x0+b.x1)/2,(b.z0+b.z1)/2,q*wx+p*wz,p*wx+q*wz)}
       if(weg)HI.fest=.4;
       if(!weg){let wand=-9;for(const t of [2.6,3.8,5.2]){const px=S.pos.x+vx*t,pz=S.pos.z+vz*t;wand=Math.max(wand,Math.atan2(oben(px,pz,hs*1.1,y,ground(px,pz))+3-rad,flach*t))}
-        if(wand>(HI.weg?.3:.5)){const hoch=s=>{const c=Math.cos(.8),q=Math.sin(.8)*s;let h=-1e9;for(const t of [1.2,2.4,4])h=Math.max(h,ground(S.pos.x+(vx*c-vz*q)*t,S.pos.z+(vx*q+vz*c)*t));return h},z=HI.weg||(Math.abs(inR)>.3?Math.sign(inR):0);weg=hoch(1)-hoch(-1)<z*12?1:-1}}
+        if(wand>(HI.weg?.3:.5)){const hoch=s=>{const c=Math.cos(.8),q=Math.sin(.8)*s;let h=-1e9;for(const t of [1.2,2.4,4])h=Math.max(h,ground(S.pos.x+(vx*c-vz*q)*t,S.pos.z+(vx*q+vz*c)*t));return h},z=HI.weg||(Math.abs(lk)>.3?Math.sign(lk):0);weg=hoch(1)-hoch(-1)<z*12?1:-1}}
       /* am Rand der Landschaft dreht es von selbst zurück zum Platz */
       if(!weg&&Math.hypot(S.pos.x,S.pos.z)>3500&&vx*S.pos.x+vz*S.pos.z>0)weg=HI.weg||(S.pos.x*vz-S.pos.z*vx>0?1:-1);
-      if(weg&&!(RUND&&Math.abs(inR)>.3)){HI.weg=weg;HI.wegT=.35}}      /* auf dem Rundkurs entscheidet, wer lenkt: manche Tore stehen dicht am Hang */
+      if(weg&&!(RUND&&Math.abs(lk)>.3)){if(HI.wegT<=0||!HI.weg||lw>hs*.7+1)HI.weg=weg;HI.wegT=.35}}      /* auf dem Rundkurs entscheidet, wer lenkt: manche Tore stehen dicht am Hang */
     const h=t=>{const x=rgt.x,z=rgt.z,l=Math.hypot(x,z)||1;bahn(t);const px=off.x,pz=off.z,oy=(t?off.y:y)+P.tipUp-.6-t*V*.025;return [1,-1].map(s=>oy-Math.max(ground(px+x/l*hs*s,pz+z/l*hs*s),WATER))},a=h(0),b=h(.5),c=h(1.1);HI.rR=Math.min(a[0],b[0],c[0]);HI.rL=Math.min(a[1],b[1],c[1])}
   /* Kurve: bei jeder Fahrt etwa gleich schnell herum, langsam flacher, und nie so schräg, dass eine Flächenspitze den Boden trifft. Steigt er seitlich an, weicht es aus */
   HI.fest-=dt;const auf=HI.fest>0?0:clamp((HI.vor-Math.asin(clamp(S.vel.y/Math.max(V,4),-1,1))-.07)/.3,0,1)*(1-clamp((HI.vor-.5)/.2,0,1))*(1-land),      /* muss es steil hochziehen, geht es flacher in die Kurve: der Auftrieb wird nach oben gebraucht */
-    max=Math.min(d.roll>4?1.24:1.12,Math.atan(.55*V/G),Math.acos(clamp(1/(.8*vv*vv),0,1)))*(1-.5*auf);let zb=(HI.wegT>0?HI.weg:inR)*max*(HI.hoch&&!(HI.wegT>0)?lerp(.4,1,clamp(agl/14,0,1)):1);HI.wegT-=dt;if(HI.wegT<=0)HI.weg=0;
+    max=Math.min(d.roll>4?1.24:1.12,Math.atan(.55*V/G),Math.acos(clamp(1/(.8*vv*vv),0,1)))*(1-.5*auf);let zb=(HI.wegT>0?HI.weg:lk)*max*(HI.hoch&&!(HI.wegT>0)?lerp(.4,1,clamp(agl/14,0,1)):1);HI.wegT-=dt;if(HI.wegT<=0)HI.weg=0;
+  /* in Schräglage weiter gezogen: die Kurve bleibt stehen und wird enger */
+  if(HI.weg||Math.abs(lk)>.12||inP<.15)HI.hz=false;else{if(!HI.hz){HI.hz=true;HI.hb=clamp(bk,-max,max)}zb=HI.hb}
   {let hi=Math.asin(clamp(HI.rR/hs,-.45,.96)),lo=-Math.asin(clamp(HI.rL/hs,-.45,.96));if(lo>hi)hi=lo=(lo+hi)/2;const m=Math.max(max,.12);HI.zb=clamp(clamp(zb,lo,hi),-m,m)}
   /* Steigen und Sinken; nach dem Start geht es von selbst auf gut zwanzig Meter. Ohne Gas reicht der Schwung nur für wenig Höhe */
   HI.mT-=dt;HI.vor=Math.max(HI.nb,HI.mT>-.25&&land<.6?Math.atan2(HI.mH-S.pos.y+P.gear,flach*Math.max(HI.mT,.35)):-9);
@@ -1997,9 +2001,38 @@ function lage(V,agl,bk,dt){
     grenze=lerp(lerp(-.24,.12,clamp((vq-1.22)/.35,0,1)),(HI.vor>.62?.95:.62)*clamp((vq-1.12)/.45,0,1)-.35*Math.max(0,1.3-vq),clamp(S.pw*1.8,0,1));
   if(HI.hoch&&(agl>22||inP<-.2||S.pw<.5))HI.hoch=false;
   let g=S.pw>.42?.01:-.17*(1-S.pw/.42);if(HI.hoch)g=.24;
-  g=inP>0?lerp(g,.62,inP):lerp(g,-ab,-inP);
+  g=inP>0?lerp(g,.62*Math.cos(clamp(bk,-1.3,1.3)),inP):lerp(g,-ab,-inP);
   g=Math.max(Math.min(Math.max(g,HI.vor),grenze),Math.min(HI.vor,0),-ab);
   HI.gz=g}
+/* In Gedanken abfangen: kurz besinnen, aufrichten, voll ziehen. Mit durch wird erst weitergezogen, bis die Kabine wieder oben ist, wie am Ende eines
+   Loopings; kopf rechnet so, als läge es schon auf dem Rücken. Zurück kommt, wie viel Luft dabei unter dem Modell bleibt; unter null kommt etwas in die Quere */
+const kL=new T.Vector3(),kV=new T.Vector3(),kU=new T.Vector3(),kP=new T.Vector3(),kX=new T.Vector3();
+function luft(durch,kopf){
+  const d=P.def,hs=P.span*.5,h=.18,wr=d.roll*.95*h;let los=.25,min=1e9;kV.copy(S.vel);kP.copy(S.pos);kL.copy(lift);if(kopf)kL.negate();
+  for(let i=0;i<24;i++){
+    const v=Math.max(kV.length(),4),s=clamp(kV.y/v,-1,1),c=Math.sqrt(Math.max(1-s*s,1e-4)),k=v*v/(d.vS*d.vS);let a=0;
+    kU.set(0,1,0).addScaledVector(kV,-s/v).multiplyScalar(1/c);let q=clamp(kL.dot(kU),-1,1);      /* kU: oben, quer zur Bahn. q: 1 aufrecht, -1 auf dem Rücken */
+    if(los>0)los-=h;else{
+      if(s>-.84&&q<.999&&!(durch&&q<.2)){const w=Math.acos(q),n=Math.min(w,wr);kX.copy(kV).multiplyScalar(1/v).cross(kL);const sg=kX.dot(kU)<0?-1:1;kL.multiplyScalar(Math.cos(n)).addScaledVector(kX,sg*Math.sin(n));q=Math.cos(w-n)}
+      if(s>.42&&q>.6)a=G*c;else if(s<=-.84||q>.6||durch)a=G*Math.min(.74*k,durch?10:5)}
+    kV.multiplyScalar(1+((d.aT0*S.pw*Math.max(0,1-v/d.vP)*(s<-.3?.4:1)-G*k*(a>G*1.5?.09:.033))*h)/v);
+    kV.addScaledVector(kL,a*h);kV.y-=G*h;kP.addScaledVector(kV,h);kL.addScaledVector(kV,-kL.dot(kV)/Math.max(kV.lengthSq(),1)).normalize();
+    const b=Math.max(ground(kP.x,kP.z),WATER),y=kP.y-P.gear-2-hs*c*Math.sqrt(Math.max(1-q*q,0));min=Math.min(min,y-oben(kP.x,kP.z,hs*.8,kP.y,b));if(min<-60)break}
+  return min}
+/* Kurz gedrückt gibt eine Kurve. Voll ausgeschlagen und gehalten wird daraus die ganze Rolle oder der ganze Looping, an den Knüppeln nach einem Moment am Anschlag.
+   Beim Loslassen dreht sich das Modell von selbst wieder aufrecht, ebenso wenn der Platz bis zum Boden knapp wird. Danach zählt erst ein neuer Druck.
+   HI.fig: 0 Kurve und Steigen, 1 frei, 2 richtet sich auf */
+function figur(V,agl,bk,ga,dt){
+  const d=P.def,R=Math.abs(inR),am=touch.on||pad.act?.4:0;HI.tR=R>.93?HI.tR+dt:0;HI.tP=inP>.93?HI.tP+dt:0;if(R<.3)HI.sR=false;if(inP<.3)HI.sP=false;
+  if(HI.fig===1){let zu=R<.15&&Math.abs(inP)<.15;
+    if(zu||S.ti===0){const a=luft(false),b=lift.y<0&&ga<-.2?luft(true):-99;HI.dz=a<1&&b>a;if(!zu&&(HI.wegT>0&&Math.abs(ga)<.7||Math.max(a,inP>.5?b:-9)<0))zu=HI.sR=HI.sP=true}
+    if(zu)HI.fig=2}
+  else if(HI.tR>0&&!HI.sR||HI.tP>0&&!HI.sP){
+    /* für den Looping muss der Schwung bis oben reichen: Fahrt und Schub gegen die Höhe von zwei Radien */
+    const fr=S.air>2&&HI.wegT<=0&&HI.vor<.3&&luft(false)>0,r=d.vS*d.vS/(.74*G),sw=V*V+5*r*d.aT0*S.pw*Math.max(0,1-V/d.vP)>4*G*r+1.6*d.vS*d.vS;
+    if(HI.tR>0&&!HI.sR){if(!fr||V<1.3*d.vS||HI.vor>.04+agl*.005||Math.min(HI.rR,HI.rL)<P.span*.5+4||luft(false,true)<0)HI.sR=true;else if(HI.tR>am)HI.fig=1}
+    if(HI.tP>am&&!HI.sP&&fr&&sw&&agl>8+r*.15)HI.fig=1}
+  if(HI.fig===2){if(HI.dz&&Math.abs(bk)<1.2)HI.dz=false;if(Math.abs(bk)<(HI.vor>.2?.35:.9)&&Math.abs(ga)<.6)HI.fig=0}}
 /* tiefster Punkt unter dem Schwerpunkt bei angehobener oder gesenkter Nase: so versinkt beim Hochziehen kein Heck im Boden */
 const low=a=>P.low(a);
 const qi=new T.Quaternion(),dwn=new T.Vector3(),vM=new T.Vector3(),off=new T.Vector3(),FX={t:9,size:1};
@@ -2131,7 +2164,7 @@ function passGate(i){
 /* Flughilfe am Boden: solange niemand lenkt, bleibt das Modell auf der Mittellinie und rollt gerade. Ohne sie dreht der Seitenwind die Nase nach links */
 const spurhalten=()=>{if(S.thr<.3&&S.gs<6||Math.abs(inY+inR)>.05||Math.abs(S.pos.x)>(SC.ship?30:RW.wid/2+8))return 0;const n=Math.cos(S.psi)>=0,w=n?S.psi:S.psi-Math.PI,e=Math.atan2(Math.sin(w),Math.cos(w));return Math.abs(e)>(SC.ship?.15:.45)?0:clamp((e-clamp(S.pos.x*.012,-.12,.12)*(n?1:-1))*7,-1,1)};
 function rolling(dt){
-  const d=P.def;S.bh=undefined;
+  const d=P.def;S.bh=undefined;HI.fig=0;HI.sR=HI.sP=true;
   fH.set(-Math.sin(S.psi),0,-Math.cos(S.psi));rH.set(Math.cos(S.psi),0,-Math.sin(S.psi));
   const hw=-WIND.v.dot(fH)*.55,cw=WIND.v.dot(rH)*.55;            /* Gegen- und Seitenwind, am Boden schwächer */
   const ua=S.gs+hw,rw=onRunway(S.pos.x,S.pos.z)||!!SC.ship,qd=G*ua*Math.abs(ua)/(d.vS*d.vS)/CLMAX;
@@ -2215,17 +2248,23 @@ function flying(dt){
     const c=lift.y,ga=Math.asin(clamp(S.vel.y/Math.max(S.vel.length(),1),-1,1)),still=1-clamp(Math.abs(inP)*3.5,0,1),g0=(S.pw-.5)*.15;
     const nL=c>0?c+sstep(.2,.55,c)*(1/Math.max(c,.42)-c)*.9*(S.ground?0:1)-sstep(.15,.6,c)*(1-sstep(.75,1.15,Math.abs(ga)))*clamp(ga-g0,-.35,.35)*(.35+.6*still):c;
     aN=lerp(A0,clamp(G*nL/qd/CLA-AZ,-.105,AS-.035),c>0?lerp(.5,1,clamp((V/d.vS-1.2)/.6,0,1))*(1-.6*clamp((-va.y/V-.3)/.5,0,1)):.2)}
-  if(HI.an){lage(V,agl,Math.atan2(-rgt.y,upv.y),dt);if(V>1.5){const c=lift.y,ga=Math.asin(clamp(S.vel.y/Math.max(S.vel.length(),1),-1,1)),cg=Math.cos(ga);
-    aN=clamp(G*(c>.05?clamp((cg*cg+V*(HI.gz-ga)/(.6*G))/Math.max(c,.3),-1,5):.3)/qd/CLA-AZ,-.105,AS-.035)}}
+  if(HI.an){const bk=Math.atan2(-rgt.y,upv.y);S.qs=-qd*.9*beta*Math.max(upv.y,0);lage(V,agl,bk,dt);if(V>1.5){const c=lift.y,ga=Math.asin(clamp(S.vel.y/Math.max(S.vel.length(),1),-1,1)),cg=Math.cos(ga);figur(V,agl,bk,ga,dt);
+    const zi=clamp(HI.vor,.04,.7),bahn=c=>G*clamp(cg+V*(Math.min(zi,.25)-ga)/(.6*G),.2,2.4)*c/(c*c+.12);      /* so viel Auftrieb, dass die Rolle auf ihrer Bahn bleibt, auch auf dem Rücken */
+    if(HI.fig===1){const w=1-sstep(.45,.9,Math.abs(ga));aN=clamp((w*bahn(c)+(1-w)*G*c*.6)/qd/CLA-AZ,-.16,AS-.035)}
+    else if(HI.fig===2){const cq=cg>.25?c/cg:1;aN=ga<-1||HI.dz?AS-.04:clamp((cq>.4?G*clamp((cg*cg+V*(zi-ga)/(.45*G))/Math.max(c,.3),-3,9):Math.abs(ga)<1?bahn(c):.15*G)/qd/CLA-AZ,-.2,AS-.035)}
+    else aN=clamp(G*(c>.05?clamp((cg*cg+V*(HI.gz-ga)/(.6*G)+qd*.9*beta*rgt.y/G)/Math.max(c,.3),-1,5):.3)/qd/CLA-AZ,-.105,AS-.035)}}
   /* wer langsam fliegt und zieht, reißt die Strömung ab: unter etwa dem Anderthalbfachen der Abrissfahrt reicht voller Höhenruderausschlag über den kritischen Winkel */
-  const pull=lerp(AS+.09,AS-.04,clamp((V/d.vS-1)/.65,0,1))-aN,aT=HI.an?aN:aN+(inP>0?inP*pull:inP*.17);
+  const pull=lerp(AS+.09,AS-.04,clamp((V/d.vS-1)/.65,0,1))-aN,aT=HI.an?(HI.fig===1?aN+(inP>0?inP*(AS-.04-aN):inP*.17):aN):aN+(inP>0?inP*pull:inP*.17);
   const qc=V>4?clamp((qd*CLA*(aT+AZ)-G*upv.y)/V,-1.5,3):0;                    /* Nickrate, die zu diesem Anstellwinkel gehört */
   /* im Propellerstrahl ist das Leitwerk wirksamer und flacher angeströmt; das Ruder rechnet das mit ein */
   const wash=d.wash*S.pw*1.3*d.vS*d.vS,ft=uf>0?Math.sqrt(uf*uf+wash):uf,ftc=Math.max(ft,.6),tr=uf>1?clamp(uf/ft,.3,1):1;
   const de=clamp(ae.h*CLA*(aT+AZ)/ae.tv*tr*tr-aT*tr+.35*(aT+AZ)-qc*(ae.lt/Vs*tr+CQ*ae.kP2/(Vs*ae.tv)*tr*tr),-.42,.42);
-  let Fx=0,Fy=0,Fz=0,Mx=0,My=0,Mz=0,stS=0,bufS=0,quer=inR,dB=0;
-  if(HI.an){dB=HI.zb-Math.atan2(-rgt.y,upv.y);dB-=Math.round(dB/6.2832)*6.2832;
-    const rm=d.roll*(Math.abs(inR)>.05?.62:.45),soll=clamp(dB*2.8,-rm,rm);quer=HI.eR=clamp(soll/(d.roll*Math.max(V/d.vS,1)*.7)+(soll-S.w.x)*.1,-1,1)}
+  let Fx=0,Fy=0,Fz=0,Mx=0,My=0,Mz=0,stS=0,bufS=0,quer=inR,dB=0,fl=1;
+  if(HI.an){let soll=inR*d.roll*1.15;
+    if(HI.fig!==1){dB=(HI.fig?0:HI.zb)-Math.atan2(-rgt.y,upv.y);dB-=Math.round(dB/6.2832)*6.2832;
+      if(HI.fig){if(HI.dz)dB=0;if(Math.abs(dB)>1.7&&dB*S.w.x<0&&Math.abs(S.w.x)>.6)dB+=Math.sign(S.w.x)*6.2832;fl=clamp(2.4*Math.hypot(rgt.y,upv.y)-.6,0,1)}      /* angefangene Rollen dreht es zu Ende; steil nach oben oder unten gibt es kein Schräg */
+      const rm=d.roll*(HI.fig?1.15:Math.abs(inR)>.05?.62:.45);soll=clamp(dB*2.8,-rm,rm)*fl}
+    quer=HI.eR=clamp(soll/(d.roll*Math.max(V/d.vS,1)*.7)+(soll-S.w.x)*.1,-1,1)}
   /* Fläche: vier Stücke. Die äußeren tragen die Querruder und sind leicht geschränkt, Böen treffen links und rechts verschieden */
   const gst=(Math.sin(WIND.t*1.7+1)+Math.sin(WIND.t*4.3))*.0007*clamp(WIND.speed/4.2,0,1.6);
   for(let i=0;i<4;i++){const y=ae.y[i],sg=y>0?1:-1,out=i===0||i===3;
@@ -2254,7 +2293,7 @@ function flying(dt){
   if(V>1.5)acc.addScaledVector(va,-qd*CDb/V).addScaledVector(rgt,-qd*.9*beta);
   S.gl=lerp(S.gl===undefined?1:S.gl,acc.dot(upv)/G,1-Math.exp(-9*dt));
   {const m=acc.length();if(m>12*G)acc.multiplyScalar(12*G/m)}
-  acc.y-=G;acc.addScaledVector(fwd,d.aT0*S.pw*Math.max(0,1-uf/d.vP)*(HI.an?clamp((HI.v-V)/8+.5,0,1):1));      /* mit Flughilfe nimmt die F2 bei gut 300 km/h das Gas zurück, so bleibt im Tal Platz zum Wenden */
+  acc.y-=G;acc.addScaledVector(fwd,d.aT0*S.pw*Math.max(0,1-uf/d.vP)*(HI.an?clamp((HI.v-V)/8+.5,0,1)*(HI.fig===2&&S.vel.y<-.3*V?.3:1):1));      /* mit Flughilfe nimmt die F2 bei gut 300 km/h das Gas zurück, so bleibt im Tal Platz zum Wenden */
   S.vel.addScaledVector(acc,dt);S.pos.addScaledVector(S.vel,dt);
   /* Drehung: Hebel der Flächenkräfte, dazu Dämpfung von Rumpf und Fläche, das Nachkippen der abgerissenen Fläche,
      und der Propeller: Gegendrehmoment, Drall des Strahls, P-Faktor bei hoher Nase und Kreiselwirkung */
@@ -2262,7 +2301,7 @@ function flying(dt){
   const aP=Mx/ae.kP2-CQ*A*V*ox-stS*2.6*clamp(qd/G,0,1.5)*Math.sign(alpha)+(Math.random()-.5)*shake*7;
   const aY=My/ae.kY2-CY*A*V*oy+tq*(2.2*slow+1.4*clamp(alpha*4,-1,1)*(1-clamp(V/(3*d.vS),0,1)))-tq*2*ox;
   /* losgelassen hält das Modell seine Schräglage; kleine Schräglagen richten sich von selbst auf */
-  const bk=Math.atan2(-rgt.y,upv.y);let lev=0;if(HI.an){S.bh=undefined;lev=clamp(dB,-.3,.3)*16*clamp((V/d.vS-.7)*1.7,0,1)}else if(Math.abs(inR)>.04||Math.abs(S.w.x)>(S.bhOn?1.5:.35)||stS>.2||upv.y<.15||S.bh===undefined){S.bh=bk;S.bhOn=false}else{S.bhOn=true;if(Math.abs(S.bh)<.24)S.bh*=Math.exp(-.55*dt);lev=clamp(S.bh-bk,-.3,.3)*28*clamp((V/d.vS-.9)*1.7,0,1)}
+  const bk=Math.atan2(-rgt.y,upv.y);let lev=0;if(HI.an&&HI.fig!==1){S.bh=undefined;lev=fl*clamp(dB,-.3,.3)*16*clamp((V/d.vS-.7)*1.7,0,1)}else if(Math.abs(inR)>.04||Math.abs(S.w.x)>(S.bhOn?1.5:.35)||stS>.2||upv.y<.15||S.bh===undefined){S.bh=bk;S.bhOn=false}else{S.bhOn=true;if(Math.abs(S.bh)<.24)S.bh*=Math.exp(-.55*dt);lev=clamp(S.bh-bk,-.3,.3)*28*clamp((V/d.vS-.9)*1.7,0,1)}
   const aR=-Mz/ae.kR2-tq*.8*slow+lev+(Math.random()-.5)*shake*10+(vnoise(WIND.t*1.7,7.3)-.5)*bufS*(1-.6*stS)*clamp(qd/G,0,1)*6;
   S.w.x=clamp(S.w.x+aR*dt,-14,14);S.w.y=clamp(S.w.y+aP*dt,-9,9);S.w.z=clamp(S.w.z+aY*dt,-7,7);
   S.Q.multiply(dq.setFromEuler(eul.set(S.w.y*dt,S.w.z*dt,-S.w.x*dt,'XYZ'))).normalize();
@@ -2466,13 +2505,13 @@ function whoosh(){
 function toggleSound(){SND.on=!SND.on;if(SND.on)audioInit();$('#b-snd').setAttribute('aria-pressed',SND.on);say(SND.on?'Ton an':'Ton aus');try{localStorage.setItem('lw-fliegen-ton',SND.on?'1':'0')}catch(e){}}
 
 /* ---------- Bild ---------- */
-const CK={el:$('#clock'),t:$('#ck-t'),g:$('#ck-g')};let hudT=0,spin=0;CK.el.hidden=!RUND;
+const PADR=$('#pad-r'),CK={el:$('#clock'),t:$('#ck-t'),g:$('#ck-g')};let hudT=0,spin=0;CK.el.hidden=!RUND;
 /* Fluganzeige: Fahrt, Lage und Höhe. Die Fahrt wird rot, wenn das Flugzeug bald zu langsam zum Fliegen ist */
 const ANZ={v:$('#h-v b'),vk:$('#h-v'),h:$('#h-a b'),r:$('#h-r'),g:$('#h-g'),tief:false,f:new T.Vector3(),q:new T.Vector3(),u:new T.Vector3()};
 function anzeige(dt,alt){hudT+=dt;
   if(!coarse){const f=ANZ.f.set(0,0,-1).applyQuaternion(S.Q),r=ANZ.q.set(1,0,0).applyQuaternion(S.Q),u=ANZ.u.set(0,1,0).applyQuaternion(S.Q),ro=-Math.atan2(-r.y,u.y)*57.2958,ni=Math.asin(clamp(f.y,-1,1))*57.2958;
     ANZ.r.setAttribute('transform','rotate('+ro.toFixed(1)+' 50 50) translate(0 '+(clamp(ni,-60,60)*1.3).toFixed(1)+')');ANZ.g.style.transform='scaleX('+S.thr.toFixed(3)+')'}
-  if(hudT<.1)return;hudT=0;touch.draw();LERN.update(.1);
+  if(hudT<.1)return;hudT=0;touch.draw();if(coarse)PADR.classList.toggle('figur',HI.fig===1);LERN.update(.1);
   ANZ.v.textContent=Math.round(S.crashed?0:S.va*3.6);ANZ.h.textContent=Math.round(alt);
   const tief=!HI.an&&!S.ground&&!S.crashed&&S.va<P.def.vS*1.2;if(tief!==ANZ.tief){ANZ.tief=tief;ANZ.vk.classList.toggle('tief',tief)}
   if(RUND){const run=S.lap0!==null;CK.t.textContent=run?fmtT(S.clock-S.lap0):S.last?fmtH(S.last):'0:00,0';CK.g.textContent=run?'Tor '+(S.next+1)+' von '+COL.gates.length:S.best?'Bestzeit '+fmtH(S.best):'Start an Tor 1'}}
@@ -2517,7 +2556,7 @@ function camUpdate(dt){if(CV.regie){CV.regie(dt);return}      /* Filmaufnahmen: 
   }else{
     /* folgt der Flugrichtung, nicht der Fluglage: bei Rolle und Looping bleibt das Bild ruhig */
     let want=camYaw,rate=0;const hs=Math.hypot(S.vel.x,S.vel.z),hk=hs/Math.max(sp,1);
-    if(S.ground||S.crashed){if(!S.crashed)want=Math.atan2(fwd.x,fwd.z);rate=4}else if(hs>3){want=Math.atan2(S.vel.x,S.vel.z);rate=3.2*hk*hk}
+    if(S.ground||S.crashed){if(!S.crashed)want=Math.atan2(fwd.x,fwd.z);rate=4}else if(hs>3){want=Math.atan2(S.vel.x,S.vel.z);CV.ru=upv.set(0,1,0).applyQuaternion(S.Q).y<.1?(CV.ru||0)+dt:0;rate=3.2*hk*hk*(CV.ru>0?clamp((CV.ru-3.4)*2,0,1):1)}
     if(CV.snap){camYaw=want=S.crashed?camYaw:Math.atan2(fwd.x,fwd.z);CV.vs.copy(S.vel);CV.el=0;CV.roll=0;CV.snap=false}
     let dy=want-camYaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));camYaw+=dy*(1-Math.exp(-rate*dt));
     const ga=S.ground||S.crashed?0:Math.asin(clamp(S.vel.y/Math.max(sp,6),-1,1));CV.el=lerp(CV.el,clamp(ga*.62,-.62,.55),1-Math.exp(-2.8*dt));
