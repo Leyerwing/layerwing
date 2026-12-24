@@ -84,7 +84,8 @@ body{--leg:0px}.con{--leg:48px}
 /* Auswahl: eine Tafel am unteren Rand, darüber steht das gewählte Flugzeug frei im Bild */
 .card{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}
 .card>*{pointer-events:auto}
-.titel{padding:0 var(--rand) 16px;text-shadow:0 2px 24px rgba(0,0,0,.4);pointer-events:none}
+.titel{position:relative;padding:0 var(--rand) 16px;text-shadow:0 2px 24px rgba(0,0,0,.4);pointer-events:none}
+.titel::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:calc(100% + 48px);background:linear-gradient(to top,rgba(19,20,18,.6),rgba(19,20,18,.32) 45%,rgba(19,20,18,0))}
 .titel h1{font-size:clamp(3rem,7.4vw,6.4rem);font-weight:700;line-height:.95;letter-spacing:-.045em}
 .titel p{margin-top:8px;font-size:17px;font-weight:500}
 .blatt{max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;padding:18px max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) var(--rand);background:var(--tafel)}
@@ -860,7 +861,7 @@ const belag=(mat,deck)=>{mat.envMap=ENV;mat.envMapIntensity=deck?.35:.34;mat.rou
      b=mix(b,vec3(0.15,0.088,0.056),smoothstep(0.6,0.95,texture2D(uNz,bP/47.0+0.6).a)*0.3);float oe=smoothstep(0.62,0.92,texture2D(uNz,bP/33.0+0.2).r);b=mix(b,vec3(0.035),oe*0.4);bR=mix(1.0,0.6,oe);`
     :`float lx=bP.x+${(RW.wid/2).toFixed(1)},ln=floor(lx/11.5),lt=fract(sin(ln*12.99+3.0)*43758.5453)-0.5;b=vec3(0.103,0.112,0.121)*(1.0+0.13*lt)*(0.80+0.40*a1.r)*(0.92+0.16*a2.g);
      float dn=abs(mod(lx+5.75,11.5)-5.75);b*=1.0-0.30*(1.0-smoothstep(0.03,0.11+bD*0.0012,dn))*bM;`}
-    ${DET.on?`{vec4 q1=dtQ(bP/${deck?'8.4':'4.9'},${deck?'9.0':'8.0'}),q2=texture(uDt,vec3(mat2(0.8,-0.6,0.6,0.8)*bP/${deck?'37.0':'29.0'}+0.21,${deck?'9.0':'8.0'}),3.0);float fk=1.0-smoothstep(40.0,260.0,bD);b*=mix(vec3(1.0),dtC(q1,${deck?9:8}),${deck?'0.2+0.4*fk':'0.18+0.42*fk'})*mix(vec3(1.0),dtC(q2,${deck?9:8}),${deck?'0.15':'0.22'});bG=(q1.b-0.502)*fk;bH=(q1.a-0.502)*fk;}`:''}
+    ${DET.on?`{vec4 q1=dtQ(bP/${deck?'8.4':'4.9'},${deck?'9.0':'8.0'}),q2=texture(uDt,vec3(mat2(0.8,-0.6,0.6,0.8)*bP/${deck?'37.0':'29.0'}+0.21,${deck?'9.0':'8.0'}),3.0);float fk=1.0-smoothstep(40.0,260.0,bD);${deck?'fk*=0.22+0.78*smoothstep(0.42,0.72,texture2D(uNz,bP/19.0+0.7).b);':''}b*=mix(vec3(1.0),dtC(q1,${deck?9:8}),${deck?'0.12+0.36*fk':'0.18+0.42*fk'})*mix(vec3(1.0),dtC(q2,${deck?9:8}),${deck?'0.15':'0.22'});bG=(q1.b-0.502)*fk;bH=(q1.a-0.502)*fk;}`:''}
     {float gu=gummi(bP,uNz);b=mix(b,vec3(0.021),gu*0.92);bR*=1.0-0.22*gu;}
     diffuseColor.rgb=b*(1.0-0.3*texture2D(uCs,(bP+vec2(uCt*7.0,uCt*3.0))/4300.0).r);bR*=0.86+0.28*a2.a;}`)
    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*bR,0.25,1.0);')
