@@ -9,3 +9,4 @@ So ist die Kasse eingerichtet (Payhip: Kaufen-Knopf eines Produkts öffnen, ange
 - „Powered by Payhip“ ausgeblendet
 
 Mail und Rechnung: Settings, Advanced Settings, „Add your logo on invoices and email receipts“ mit `logo-dunkel.png`.
+- `konto.css`: Farben und Logo fürs Kundenkonto. Öffnen: payhip.com/LayerWing/b-account, Zahnrad unten rechts, Custom CSS, Publish Changes.
