@@ -5,7 +5,7 @@ body{background-color:#F3F2EC!important;color:#131412}
 #header .header-title-text a::before{content:"";flex:none;width:44px;height:25px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 20' fill='none'%3E%3Cpath d='M2 12C8 4 20 3 34 10 20 12 10 14 2 12Z' stroke='%23F3F2EC' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M6 16.5h22M11 19h12' stroke='%23F4C61F' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat}
 #header nav.header-nav-list .header-nav-item-level0 a{color:#F3F2EC!important}
 #header nav.header-nav-list .header-nav-item-level0 a.active{background-image:linear-gradient(to right,#F4C61F 100%,#F4C61F 0)!important}
-#header .header-actions-action button,#header .header-actions-action svg.svg-icon,#header .header-burger button{color:#F3F2EC!important}
+#header .header-actions-action button,#header .header-actions-action svg.svg-icon,#header .header-actions-action svg.icon-login,#header .header-burger button{color:#F3F2EC!important}
 #header .header-actions-action svg.svg-icon path,#header .header-burger svg.svg-icon path{fill:#F3F2EC!important}
 #header .live-search-form button,#header .live-search-form svg.svg-icon{color:#131412!important}
 #header .live-search-form svg.svg-icon path{fill:#131412!important}
@@ -23,7 +23,7 @@ body{background-color:#F3F2EC!important;color:#131412}
 .section-wrapper input:focus,.section-wrapper textarea:focus,.section-wrapper select:focus{border-color:#131412!important;box-shadow:0 0 0 3px rgba(244,198,31,.55)!important}
 .slideshow-block .slideshow-wrapper{border-radius:14px;overflow:hidden}
 .slideshow-block .slideshow-button-prev,.slideshow-block .slideshow-button-next{background-color:rgba(19,20,18,.62)!important}
-.section-wrapper[data-section-key="about-me"] .section-background{background:#1B1D19 url("https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1kajlmje4dlp9qa1bnl19i31r3oi.jpg") 100% 50%/cover no-repeat!important}
+.section-wrapper[data-section-key="about-me"] .section-background{background:linear-gradient(90deg,rgba(23,25,21,.82) 0,rgba(23,25,21,.55) 36%,rgba(23,25,21,0) 60%),#1B1D19 url("https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1kajlmje4dlp9qa1bnl19i31r3oi.jpg") 100% 50%/cover no-repeat!important}
 .section-wrapper[data-section-key="about-me"],.section-wrapper[data-section-key="about-me"] .richtext,.section-wrapper[data-section-key="about-me"] h2,.section-wrapper[data-section-key="about-me"] h3,.section-wrapper[data-section-key="about-me"] .custom-style-color-text-heading,.section-wrapper[data-section-key="about-me"] a:not(.btn),.section-wrapper[data-section-key="about-me"] i{color:#F3F2EC!important}
 .section-wrapper[data-section-key="about-me"] svg path{fill:#F3F2EC}
 @media (min-width:800px){
@@ -35,7 +35,7 @@ body{background-color:#F3F2EC!important;color:#131412}
 .product-list-block .card-wrapper:only-child .price{font-size:1.5rem!important;font-weight:600!important;color:#131412!important;margin-top:1rem}
 }
 @media (max-width:799px){
-.section-wrapper[data-section-key="about-me"] .section-background{background-size:auto 200px!important;background-position:86% 0!important}
+.section-wrapper[data-section-key="about-me"] .section-background{background:#1B1D19 url("https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1kajlmje4dlp9qa1bnl19i31r3oi.jpg") 97% 0/auto 200px no-repeat!important}
 .section-wrapper[data-section-key="about-me"] .section-contents{padding-top:190px!important}
 #header .header-title-text a{gap:.5rem}
 #header .header-title-text a::before{width:34px;height:19px}
