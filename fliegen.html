@@ -728,7 +728,7 @@ const LIGHT={at:()=>1};let TERC=null;const HT={U:{uHt:{value:null},uHv:{value:nu
    vec3 rc=mix(uRa,uRb,nB.a)*(0.78+0.44*nC.a);rc*=1.0-uMix.z*0.5+uMix.z*texture2D(uNz,vec2(hh/170.0+nA.g*0.6,(P.x+P.y)/1300.0)).b;
    rc*=0.72;tc=mix(tc,rc,rk);
    float sn=smoothstep(uSnow.x,uSnow.y,hh+(nB.a-0.5)*150.0+(nA.a-0.5)*110.0)*(1.0-0.8*smoothstep(0.3,0.5,slope+(nB.g-0.5)*0.15));tc=mix(tc,uSn*vec3(0.46,0.515,0.61)*(0.9+0.2*nC.g),sn);
-   float bea=max(1.0-smoothstep(${SC.fields?'1.05,1.24':'1.15,1.6'},length((P-uLake.xy)/uLake.zw)),uMix.w*(1.0-smoothstep(60.0,230.0,P.x+780.0+170.0*sin(P.y/900.0)+80.0*sin(P.y/310.0+1.3))))*smoothstep(uBeach.x,uBeach.y,hh+(nB.r-0.5)*uMix.w*3.0)*(1.0-rk);tc=mix(tc,uSh,bea);
+   float bea=max(1.0-smoothstep(${SC.fields?'1.05,1.24':'1.15,1.6'},length((P-uLake.xy)/uLake.zw)),uMix.w*(1.0-smoothstep(60.0,230.0,P.x+780.0+170.0*sin(P.y/900.0)+80.0*sin(P.y/310.0+1.3))))*smoothstep(uBeach.x,uBeach.y,hh+(nB.r-0.5)*uMix.w*3.0)*(1.0-rk);${WATER>-1e5?`bea=max(bea,(1.0-smoothstep(${(WATER+.2).toFixed(1)},${(WATER+1.3).toFixed(1)},hh+(nD.g-0.5)*0.9))*(1.0-rk));`:''}tc=mix(tc,uSh,bea);
    ${WATER>-1e5&&!SC.sea?`{float sb=(1.0-smoothstep(1.38,1.5,length((P-uLake.xy)/uLake.zw)))*smoothstep(${(WATER+.45).toFixed(2)},${(WATER+.85).toFixed(2)},hh)*(1.0-smoothstep(${(WATER+1.7).toFixed(2)},${(WATER+2.5).toFixed(2)},hh+(nD.g-0.5)*1.6));sb*=smoothstep(0.43,0.55,nC.b);tc=mix(tc,vec3(0.158,0.132,0.066)*(0.6+0.8*nD.g),sb*0.8);bea*=1.0-sb;}`:''}
    tc=mix(tc,gr,vColor.b);
    {float fl=(1.0-smoothstep(10.0,34.0,hh))*(1.0-rk);vec2 cl=floor((P+(nB.gb-0.5)*130.0)/vec2(340.0,250.0));float pr=fract(sin(dot(cl,vec2(12.9898,78.233)))*43758.5453);
@@ -860,13 +860,14 @@ const belag=(mat,deck)=>{mat.envMap=ENV;mat.envMapIntensity=deck?.35:.34;mat.rou
     ${deck?`b=vec3(0.108,0.114,0.124)*(0.80+0.40*a1.r)*(0.88+0.24*texture2D(uNz,vec2(bP.x/8.0,bP.y/210.0)).g);
      vec2 pl=abs(mod(bP,23.0)-11.5);float ds=11.5-max(pl.x,pl.y);b*=1.0-0.42*(1.0-smoothstep(0.05,0.2+bD*0.0014,ds))*bM;
      vec2 zp=mod(bP+5.75,11.5)-5.75;float zr=length(zp),zk=1.0-smoothstep(60.0,240.0,bD);b=mix(b,vec3(0.022),(1.0-smoothstep(0.44,0.56,zr))*zk);b=mix(b,vec3(0.3),(1.0-smoothstep(0.05,0.12,min(abs(zp.x),abs(zp.y))))*(1.0-smoothstep(0.4,0.46,zr))*zk);
-     b=mix(b,vec3(0.15,0.088,0.056),smoothstep(0.6,0.95,texture2D(uNz,bP/47.0+0.6).a)*0.3);float oe=smoothstep(0.62,0.92,texture2D(uNz,bP/33.0+0.2).r);b=mix(b,vec3(0.035),oe*0.4);bR=mix(1.0,0.6,oe);`
+     b=mix(b,vec3(0.15,0.088,0.056),smoothstep(0.6,0.95,texture2D(uNz,bP/47.0+0.6).a)*0.3);float oe=smoothstep(0.62,0.92,texture2D(uNz,bP/33.0+0.2).r);b=mix(b,vec3(0.035),oe*0.4);bR=mix(1.0,0.86,oe);`
     :`float lx=bP.x+${(RW.wid/2).toFixed(1)},ln=floor(lx/11.5),lt=fract(sin(ln*12.99+3.0)*43758.5453)-0.5;b=vec3(0.103,0.112,0.121)*(1.0+0.13*lt)*(0.80+0.40*a1.r)*(0.92+0.16*a2.g);
      float dn=abs(mod(lx+5.75,11.5)-5.75);b*=1.0-0.30*(1.0-smoothstep(0.03,0.11+bD*0.0012,dn))*bM;`}
     ${DET.on?`{vec4 q1=dtQ(bP/${deck?'8.4':'4.9'},${deck?'9.0':'8.0'}),q2=texture(uDt,vec3(mat2(0.8,-0.6,0.6,0.8)*bP/${deck?'37.0':'29.0'}+0.21,${deck?'9.0':'8.0'}),3.0);float fk=1.0-smoothstep(40.0,260.0,bD);${deck?'fk*=0.22+0.78*smoothstep(0.42,0.72,texture2D(uNz,bP/19.0+0.7).b);':''}b*=mix(vec3(1.0),dtC(q1,${deck?9:8}),${deck?'0.12+0.36*fk':'0.18+0.42*fk'})*mix(vec3(1.0),dtC(q2,${deck?9:8}),${deck?'0.15':'0.22'});bG=(q1.b-0.502)*fk;bH=(q1.a-0.502)*fk;}`:''}
     {float gu=gummi(bP,uNz);b=mix(b,vec3(0.021),gu*0.92);bR*=1.0-0.22*gu;}
-    diffuseColor.rgb=b*(1.0-0.3*texture2D(uCs,(bP+vec2(uCt*7.0,uCt*3.0))/4300.0).r);bR*=0.86+0.28*a2.a;}`)
-   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*bR,0.25,1.0);')
+    diffuseColor.rgb=b*(1.0-0.3*texture2D(uCs,(bP+vec2(uCt*7.0,uCt*3.0))/4300.0).r);bR*=0.95+0.09*a2.a;}`)
+   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*bR,0.45,1.0);')
+   .replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.directSpecular*='+(deck?'0.42':'0.5')+';')
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+(coarse?'':'normal=normalize(normal+(viewMatrix*vec4(bG,0.0,bH,0.0)).xyz*'+(deck?'0.30':'0.26')+');'))};
  mat.customProgramCacheKey=()=>'belag'+(deck?1:0);return mat};
 /* Farbe auf der Bahn ist abgefahren: dort scheint der Belag durch */
@@ -1063,7 +1064,7 @@ const TREE=new Map();                             /* Bäume in einem Raster, dam
   for(let z=-300;z<=400;z+=70)if(Math.abs(z-250)>60&&Math.abs(z+170)>60){box(7,.5,52,darkM,132.5,-2.6,z);for(let k=0;k<4;k++){const c=new T.Mesh(new T.CylinderGeometry(1.5,1.5,4.6,10),whiteM);c.rotation.x=Math.PI/2;c.position.set(131,-6.5,z-18+k*12);scene.add(c)}}
   for(let z=-130;z<=140;z+=68)if(Math.abs(z-10)>66)box(7,.5,52,darkM,-154.5,-2.6,z);
   for(const [gx,gz] of [[112,-470],[-98,-500],[116,540],[-92,548]]){box(12,2,12,hull2,gx,-7,gz);const c=new T.Mesh(new T.CylinderGeometry(2.6,3.2,7,14),whiteM);c.position.set(gx,-2.5,gz);scene.add(c);const d2=new T.Mesh(new T.SphereGeometry(2.6,14,10),whiteM);d2.position.set(gx,1,gz);scene.add(d2);box(.7,.7,6,darkM,gx,-1.5,gz-4.5)}
-  for(const z of [-360,-60,330,520])box(.5,26,.5,darkM,-(z>300?100:148)+0,13,z);
+  for(const z of [-360,-60,330,520]){let x=0;DECK.forEach((a,i)=>{const b=DECK[(i+1)%DECK.length];if((a[1]-z)*(b[1]-z)<0)x=Math.min(x,a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1]))});box(.45,26,.45,darkM,x-1.6,12,z);box(5,.7,2.6,darkM,x-.6,-1.1,z)}
   /* Schlepper und Gerät an Deck, neben der Insel abgestellt */
   for(const [vx,vz,ry] of [[61,122,.2],[72,136,-.15],[56,-140,1.4]]){const g=new T.Group(),a=(geo,m,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);g.add(o)};a(new T.BoxGeometry(8,2.6,13),yelM,0,2.5,0);a(new T.BoxGeometry(6,2.4,5),yelM,0,4.8,-2.6);a(new T.BoxGeometry(6.2,1.4,3),glassM,0,5,-1.4);for(const [wx,wz] of [[-4,4],[4,4],[-4,-4],[4,-4]]){const w=new T.Mesh(new T.CylinderGeometry(1.5,1.5,1.2,12),darkM);w.rotation.z=Math.PI/2;w.position.set(wx,1.5,wz);g.add(w)}g.position.set(vx,0,vz);g.rotation.y=ry;scene.add(g);COL.box.push({x0:vx-7,x1:vx+7,y0:0,y1:6.4,z0:vz-7,z1:vz+7,name:'schlepper'})}
   /* ---- Leben an Deck: geparkte Jets mit hochgeklappten Flächen, Fangseile, Deckscrew in bunten Westen ---- */
