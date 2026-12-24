@@ -325,6 +325,8 @@ let GRAFIK='auto';try{const g=localStorage.getItem('lw-fliegen-grafik');if(g==='
 /* starke Grafikkarten bekommen von Anfang an vierfache Kantenglättung und die volle Auflösung; wird es doch zäh, nimmt die Regelung unten zurück */
 const STARK=!coarse&&GRAFIK!=='sparsam'&&(()=>{try{const g=renderer.getContext(),e=g.getExtension('WEBGL_debug_renderer_info'),n=String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER));return /\bRTX\b|GTX (9[78]0|1[06]\d0)|RX (5[67]|6[5-9]|7[6-9]|90)\d\d|Radeon Pro|Apple M\d|Intel\S* Arc/i.test(n)}catch(e){return false}})();
 const ULTRA=(GRAFIK==='hoch'||STARK)&&HDR&&MSAA>0&&!coarse;
+/* feine Böden und feiner Himmel: am Computer immer, am Handy nur, wenn Speicher und Datentarif es hergeben */
+const FEIN=!coarse||(navigator.deviceMemory||8)>=6&&(navigator.hardwareConcurrency||8)>=4&&!(navigator.connection&&navigator.connection.saveData);
 /* so viele Bildpunkte werden höchstens gerechnet: ein großes Fenster bekommt dieselbe Bildrate wie ein kleines, das Filmbild schärft nach */
 let mehr=1;      /* schnelle Geräte dürfen mehr Bildpunkte rechnen, siehe QL.messen */
 const prMax=()=>{const w=window.innerWidth,h=window.innerHeight,p=window.devicePixelRatio||1;return Math.min(coarse?Math.min(p,mehr>1?2.5:2):Math.min(Math.max(p,ULTRA?1.35:filmOK?1.25:1),2),Math.sqrt((coarse?1.45e6:ULTRA?8.4e6:3.3e6)*mehr/(w*h)))};
@@ -454,7 +456,7 @@ const SKY={ready:null,env:()=>null};
  /* Rundumspiegelung aus derselben Kuppel; unter dem Horizont die Farbe der Landschaft */
  SKY.env=()=>{try{const pm=new T.PMREMGenerator(renderer),es=new T.Scene(),em=mat.clone();em.uniforms.uWk=mat.uniforms.uWk;em.uniforms.uWt=mat.uniforms.uWt;em.uniforms.gnd.value=new T.Color(SC.envG).convertSRGBToLinear();em.uniforms.uG.value=1;const g=new T.SphereGeometry(40,24,14);es.add(new T.Mesh(g,em));const t=pm.fromScene(es,0,.1,100).texture;pm.dispose();g.dispose();em.dispose();return t}catch(e){return null}};
  ENV=SKY.env();
- const pic=(name,fmt)=>new Promise(ok=>{const im=new Image();im.onerror=()=>ok(null);im.onload=()=>{const t=new T.Texture(im);t.format=fmt;t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.wrapS=T.RepeatWrapping;t.needsUpdate=true;renderer.initTexture(t);ok(t)};im.src='/images/spiel/'+name+'.webp'}),nm='himmel-'+sk[0]+(coarse||renderer.capabilities.maxTextureSize<4096?'-k':ULTRA&&renderer.capabilities.maxTextureSize>=8192?'-g':'');
+ const pic=(name,fmt)=>new Promise(ok=>{const im=new Image();im.onerror=()=>ok(null);im.onload=()=>{const t=new T.Texture(im);t.format=fmt;t.minFilter=t.magFilter=T.LinearFilter;t.generateMipmaps=false;t.wrapS=T.RepeatWrapping;t.needsUpdate=true;renderer.initTexture(t);ok(t)};im.src='/images/spiel/'+name+'.webp'}),nm='himmel-'+sk[0]+(!FEIN||renderer.capabilities.maxTextureSize<4096?'-k':ULTRA&&renderer.capabilities.maxTextureSize>=8192?'-g':'');
  SKY.ready=Promise.all([pic(nm,T.RGBFormat),pic(nm+'-t',T.LuminanceFormat)]).then(([a,b])=>{if(!a||!b)return;mat.uniforms.uWk.value=a;mat.uniforms.uWt.value=b;const e=SKY.env();if(e){for(const m of ENVM)if(m.envMap){m.envMap=e;m.needsUpdate=true}ENV=e}});}
 
 /* ---------- Gelände: Tal mit Landebahn, drumherum Berge ---------- */
@@ -592,7 +594,7 @@ const SHW=GL2?`uniform highp sampler2DShadow uS1,uS2,uS3;uniform mat4 uM1,uM2,uM
    Zwölf Böden als Stapel kachelbarer Bilder (werkzeuge/pflanzen/boden3d.py): Wiese, Getreide, Raps, Acker, Schotter, Fels, Sand, Waldboden, Asphalt, Decksbelag, Kiesweg, Wüstenboden. Gespeichert ist nur, wie jede
    Stelle vom Mittel abweicht (heller, dunkler, wärmer, kühler) und wie sie geneigt ist; die Grundfarbe kommt weiter aus der Landschaft. ---------- */
 const DET={U:{uDt:{value:null}},on:GL2,ready:Promise.resolve()};
-if(GL2){const FEIN=!coarse||(navigator.deviceMemory||8)>=6&&(navigator.hardwareConcurrency||8)>=4&&!(navigator.connection&&navigator.connection.saveData),S=FEIN?512:256,nm=FEIN?'boden':'boden-k',none=new T.DataTexture2DArray(new Uint8Array(12*4).fill(128),1,1,12);none.format=T.RGBAFormat;none.needsUpdate=true;DET.U.uDt.value=none;
+if(GL2){const S=FEIN?512:256,nm=FEIN?'boden':'boden-k',none=new T.DataTexture2DArray(new Uint8Array(12*4).fill(128),1,1,12);none.format=T.RGBAFormat;none.needsUpdate=true;DET.U.uDt.value=none;
  const pic=n=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=S*4;cv.height=S*3;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,S*4,S*3);ok(x.getImageData(0,0,S*4,S*3).data)};im.onerror=no;im.src='/images/spiel/'+n+'.webp'});
  DET.ready=Promise.all([pic(nm),pic(nm+'-h'),pic('boden-f')]).then(([a,h,f])=>{const d=new Uint8Array(S*S*12*4),W=S*4,st=[1.1,1.5,1.6,2.6,4,4.6,1.4,1.7,1.1,1.2,3,2.4];
    for(let k=0;k<12;k++){const x0=(k&3)*S,y0=(k>>2)*S,H=(x,y)=>h[((y0+((y+S)%S))*W+x0+((x+S)%S))*4]/255,q=st[k]*(FEIN?1:.6);
@@ -831,7 +833,7 @@ const LIGHT={at:()=>1};let TERC=null;const HT={U:{uHt:{value:null},uHv:{value:nu
     float f=0.1+0.9*pow(1.0-max(dot(n,v),0.0),3.2);      // spiegelt schon bei steilem Blick deutlich
     vec3 rf;
     if(uR>0.5){vec4 q=uTM*vec4(wp,1.0);vec2 u=q.xy/q.w,vd=normalize(v.xz+0.0001),o=vec2(dot(n.xz,vec2(-vd.y,vd.x))*0.09,-dot(n.xz,vd)*mix(0.26,0.72,uSea));      // eine zum Betrachter geneigte Welle spiegelt höheren Himmel: das Bild zieht sich in Blickrichtung in die Länge
-     vec2 s=vec2(0.0,mix(0.007,0.026,smoothstep(20.0,600.0,cd))*mix(0.35,1.0,uSea));rf=spg(u+o)*0.4+spg(u+o*1.3+s)*0.3+spg(u+o*0.7-s)*0.3;}
+     vec2 s=vec2(0.0,mix(${coarse?'0.0012':'0.007'},0.026,smoothstep(${coarse?'8.0,420.0':'20.0,600.0'},cd))*mix(0.35,1.0,uSea));rf=spg(u+o)*0.4+spg(u+o*1.3+s)*0.3+spg(u+o*0.7-s)*0.3;}
     else rf=mix(hazeL(r),sky,smoothstep(0.02,0.4,r.y));
     vec3 body=mix(shal,deep,1.0-exp(-dp*mix(0.35,0.16,uSea)))*(0.55+0.45*lit)*clamp(1.0+2.6*dot(n.xz,normalize(v.xz+0.0001)),0.45,1.8);
     vec3 c=mix(body,rf,clamp(f*1.15,0.0,1.0));
@@ -1231,7 +1233,7 @@ const WOOD={n:0,P:[],V:[],C:[],hedges:[],grid:new Map(),near:coarse?230:STARK?43
  /* Wedel: eine Karte mit einem Zweig, die am Ast ansetzt (B), nach außen zeigt (D) und sich zur Spitze hin neigt */
  const wedel=(m,B,D,N0,L,W,dr,uv,nf,af,wd)=>{const S=nz(cr(D,N0)),k=coarse?1:2;for(let i=0;i<=k;i++){const t=i/k,C=V(V(B,D,L*t),[0,-1,0],dr*L*t*t),v=uv[3]+(uv[1]-uv[3])*t;for(const s of [-.5,.5]){const p=V(C,S,W*s);m.p.push(...p);m.n.push(...nf(p,N0));m.u.push(s<0?uv[0]:uv[2],v);m.x.push(af(p),wd*(.4+.6*t),.8)}if(i){const o=m.p.length/3-4;m.i.push(o,o+1,o+3,o,o+3,o+2)}}};
  /* Fichte: die Äste laufen in einer Spirale den Stamm hinauf, jeder eine liegende Karte und ein hängender Vorhang; unten hängen sie, oben streben sie hinauf */
- const fichte=(sd,slim,dens)=>{const m=mesh();let c=0;const r=()=>hash(sd*3.17+c*.731,(c++)*1.13+sd),nb=Math.round((coarse?96:STARK?128:108)*dens);rod(m,[0,-.03,0],[0,.97,0],.0115,.002,6,.3,.5);
+ const fichte=(sd,slim,dens)=>{const m=mesh();let c=0;const r=()=>hash(sd*3.17+c*.731,(c++)*1.13+sd),nb=Math.round((coarse?96:STARK?128:108)*dens);rod(m,[0,-.03,0],[0,.97,0],.0115,.002,6,.06,.5);
    const Rad=y=>.275*slim*Math.pow(Math.max(0,1-y),.82)+.012;
    for(let i=0;i<nb;i++){const t=(i+.5)/nb,y=.05+.9*Math.pow(t,.88),R=Rad(y),kurz=r()<.16?.66:1,a=i*2.39996+(r()-.5)*.8,L=R*(.84+.36*r())*1.1*kurz,dr=lerp(-.5,.46,Math.pow(t,1.15))+(r()-.5)*.3,O=[0,y+(r()-.5)*.012,0],D=[Math.cos(a)*Math.cos(dr),Math.sin(dr),Math.sin(a)*Math.cos(dr)],S0=[-Math.sin(a),0,Math.cos(a)],U0=nz(cr(S0,D)).map(q=>q),up=U0[1]<0?U0.map(q=>-q):U0,ro=(r()-.5)*.9,S=nz(V(S0.map(q=>q*Math.cos(ro)),up,Math.sin(ro))),h=L*(.29+.08*r()),hf=.74+.36*r();
      const nf=p=>{const q=Math.hypot(p[0],p[2])||1e-3,k=Math.min(1,q/Rad(Math.min(.97,Math.max(0,p[1]))));return nz([p[0]/q*k,.42+.25*(1-k),p[2]/q*k])},af=p=>{const k=Math.min(1,Math.hypot(p[0],p[2])/(R*.95));return Math.min(1,(.2+.8*k*k)*(.72+.28*p[1])*hf)};
@@ -1277,7 +1279,7 @@ WOOD.bake=()=>{const n=WOOD.types.length,cw=coarse?192:384,ch=coarse?256:512,P={
   vertexShader:'attribute vec3 aX;uniform float uV;varying vec2 vU;varying vec3 vN,vX,vP;void main(){vU=uv;vX=aX;vec3 p=position,n=normal;if(uV>0.5){p.xz=vec2(p.z,-p.x);n.xz=vec2(n.z,-n.x);}vN=n;vP=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.0);}',
   fragmentShader:`uniform sampler2D uLb;uniform float uM;varying vec2 vU;varying vec3 vN,vX,vP;
    ${BLATTN}
-   void main(){vec4 t=texture2D(uLb,vU,-1.0);${GL2?'if(vX.z>0.5&&vX.z<0.9)t.a*=smoothstep(0.05,0.32,abs(normalize(cross(dFdx(vP),dFdy(vP))).z));':''}if(t.a<0.45)discard;vec3 n=normalize(vN);${LAUB.rel?'n=blattN(vP,vU,n,vec3(0.0,0.0,1.0),vX.z>0.5?0.42:0.5);':''}gl_FragColor=uM<0.5?vec4(sqrt(t.rgb*t.rgb*(0.305*t.rgb+0.695)),1.0):vec4(n*0.5+0.5,vX.x);}`});
+   void main(){vec4 t=texture2D(uLb,vU,-1.0);${GL2?'if(vX.z>0.5&&vX.z<0.9)t.a*=smoothstep(0.05,0.32,abs(normalize(cross(dFdx(vP),dFdy(vP))).z));':''}if(t.a<0.45)discard;vec3 n=normalize(vN);${LAUB.rel?'n=blattN(vP,vU,n,vec3(0.0,0.0,1.0),vX.z>0.5?0.42:0.5);':''}gl_FragColor=uM<0.5?vec4(sqrt(t.rgb*t.rgb*(0.305*t.rgb+0.695)*(vX.z<0.5?min(1.0,0.3+1.15*vX.x):1.0)),1.0):vec4(n*0.5+0.5,vX.x);}`});
  const sc=new T.Scene(),cm=new T.OrthographicCamera(-1,1,1,0,-3,3),ac=renderer.autoClear,cc=new T.Color(),ca=renderer.getClearAlpha();renderer.getClearColor(cc);cm.position.set(0,0,0);cm.updateMatrixWorld();renderer.autoClear=false;
  for(const [rt,md] of [[A,0],[B,1]]){m.uniforms.uM.value=md;renderer.setRenderTarget(rt);rt.scissorTest=false;rt.viewport.set(0,0,cw*n,ch*2);renderer.setRenderTarget(rt);renderer.setClearColor(md?0x80C0B0:0x3E4A2A,md?.6:0);renderer.clear();
   WOOD.types.forEach(([g,w],i)=>{const g2=new T.BufferGeometry();for(const k of ['position','normal','uv','aX'])g2.setAttribute(k,g.attributes[k]);g2.setIndex(g.index);const o=new T.Mesh(g2,m);o.frustumCulled=false;sc.add(o);cm.left=-w/2;cm.right=w/2;cm.top=1.03;cm.bottom=-.01;cm.updateProjectionMatrix();
@@ -1288,7 +1290,7 @@ WOOD.bake=()=>{const n=WOOD.types.length,cw=coarse?192:384,ch=coarse?256:512,P={
 WOOD.add=(x,y,z,s,ty,tint)=>{const i=WOOD.n++,l=LIGHT.at(x,z);WOOD.P.push(x,y,z,s);WOOD.V.push(hash(i,3.7)*6.283,l,hash(i,8.3),ty);WOOD.C.push(tint.r,tint.g,tint.b);
  const k=(Math.floor(x/120)+64)*256+Math.floor(z/120)+64;if(!WOOD.grid.has(k))WOOD.grid.set(k,[]);WOOD.grid.get(k).push(i)};
 /* aus der Liste die Netze bauen */
-WOOD.build=()=>{const N=WOOD.types.length,BI=`vec2 bi(vec3 u){float z=floor(u.z+0.5),r=mod(z,2.0);return vec2((clamp(u.x,0.004,0.996)+(z-r)*0.5)/${N}.0,(clamp(u.y,0.003,0.997)+r)*0.5);}`,W=WOOD.types.map(t=>t[1]),wl='float bw(float t){return '+W.map((w,i)=>i<N-1?`t<${i}.5?${w.toFixed(3)}:`:w.toFixed(3)).join('')+';}',near=WOOD.near;
+WOOD.build=()=>{const N=WOOD.types.length,CZ=coarse?'vec2(192.0,256.0)':'vec2(384.0,512.0)',BI=`vec2 bi(vec3 u,float l){float z=floor(u.z+0.5),r=mod(z,2.0);vec2 e=min((0.5*exp2(l+0.7)+0.3)/${CZ},0.2);return vec2((clamp(u.x,e.x,1.0-e.x)+(z-r)*0.5)/${N}.0,(clamp(u.y,e.y,1.0-e.y)+r)*0.5);}`,W=WOOD.types.map(t=>t[1]),wl='float bw(float t){return '+W.map((w,i)=>i<N-1?`t<${i}.5?${w.toFixed(3)}:`:w.toFixed(3)).join('')+';}',near=WOOD.near;
  WOOD.U.uNF.value.set(near-WOOD.fade,near);const U=Object.assign({},LAUB.U,WOOD.U,SHD?SHD.U:{});
  /* Nähe */
  /* Hecken: die Krone läuft in weichen Wellen durch, und jedes Stück liegt mit beiden Enden am Boden. So bleibt zwischen den Stücken keine Stufe */
@@ -1307,7 +1309,7 @@ WOOD.build=()=>{const N=WOOD.types.length,BI=`vec2 bi(vec3 u){float z=floor(u.z+
    ${BLATTN}
    void main(){vec4 t=texture2D(uLb,vU);${GL2?'if(vX.y>0.5&&vX.y<0.9)t.a*=smoothstep(0.05,0.32,abs(dot(normalize(cross(dFdx(vP),dFdy(vP))),normalize(cameraPosition-vP))));':''}      // von der Kante gesehen verschwindet die Karte
     ${ULTRA?'float dk=clamp((t.a-0.44)/max(fwidth(t.a),0.0001)+0.5,0.0,1.0);if(dk<uKd||ignq(gl_FragCoord.xy)>=vX.w)discard;':'const float dk=1.0;if(t.a<0.44||ignq(gl_FragCoord.xy)>=vX.w)discard;'}
-    vec3 al=t.rgb*t.rgb*(0.305*t.rgb+0.695);float lf=vX.y>0.5?1.0:0.0;al*=mix(vec3(1.0),vC,lf);al=mix(dot(al,vec3(0.32,0.6,0.08))*vec3(1.08,1.0,0.76),al,1.0-0.2*lf);      // etwas weniger bunt, wie auf einem Foto
+    vec3 al=t.rgb*t.rgb*(0.305*t.rgb+0.695);float lf=vX.y>0.5?1.0:0.0;al*=mix(vec3(min(1.0,0.3+1.15*vX.x)),vC,lf);al=mix(dot(al,vec3(0.32,0.6,0.08))*vec3(1.08,1.0,0.76),al,1.0-0.2*lf);      // etwas weniger bunt, wie auf einem Foto
    
     vec3 v=normalize(cameraPosition-vP),n=normalize(vN);${LAUB.rel?'n=blattN(vP,vU,n,v,lf>0.5?0.42:0.5);':''}float sh=${coarse?'mix(worldVis(vP+HZ_S*1.4),worldVis(vP+HZ_S*(vSz*0.42)),0.72)*vX.z':'mix(worldVis(vP+HZ_S*1.0),worldVis(vP+HZ_S*2.4),0.4)*vX.z'};
     vec3 c=gruen(al,n,v,vX.x,sh,lf);${LAUB.rel?'c+=G_S*(lf*sh*vX.x*0.045*pow(max(dot(n,normalize(v+HZ_S)),0.0),14.0));':''}c=mix(c,vF.rgb,vF.a);gl_FragColor=vec4(FILM(c),dk);
@@ -1340,14 +1342,14 @@ WOOD.build=()=>{const N=WOOD.types.length,BI=`vec2 bi(vec3 u){float z=floor(u.z+
   fragmentShader:`uniform sampler2D uImA,uImN;uniform float uKd;varying vec3 vU;varying vec3 vC,vR,vUp,vD;varying vec4 vF,vX;
    ${BI}
    ${GRUEN}
-   void main(){vec2 uv=bi(vU);vec2 px=uv*vec2(${N}.0*${coarse?'192.0,512.0':'384.0,1024.0'});float lod=max(0.0,0.5*log2(max(dot(dFdx(px),dFdx(px)),dot(dFdy(px),dFdy(px)))));
+   void main(){vec2 px=vU.xy*${CZ};float lod=max(0.0,0.5*log2(max(dot(dFdx(px),dFdx(px)),dot(dFdy(px),dFdy(px)))));vec2 uv=bi(vU,lod);      // je kleiner das Bild, desto weiter bleibt die Abtastung vom Nachbarfeld weg
     vec4 t=texture2D(uImA,uv);float ta=t.a*(1.0+0.28*lod);${ULTRA?'float dk=clamp((ta-0.5)/max(fwidth(ta),0.0001)+0.5,0.0,1.0);if(dk<uKd||ignq(gl_FragCoord.xy)<1.0-vX.y)discard;':'const float dk=1.0;if(ta<0.5||ignq(gl_FragCoord.xy)<1.0-vX.y)discard;'}
     vec4 m=texture2D(uImN,uv);vec3 q=m.xyz*2.0-1.0,n=normalize(vR*q.x+vUp*q.y+vD*q.z);
     vec3 al=t.rgb*t.rgb/max(t.a,0.3)*vC;al=mix(dot(al,vec3(0.32,0.6,0.08))*vec3(1.08,1.0,0.76),al,0.8);vec3 c=gruen(al,n,vD,m.a,vX.x*(0.42+0.58*smoothstep(-0.25,0.65,dot(n,HZ_S)))*mix(0.6,1.0,m.a),1.0);c=mix(c,vF.rgb,vF.a);gl_FragColor=vec4(FILM(c),dk);
     #include <encodings_fragment>
    }`});
  mF.alphaToCoverage=ULTRA;const rs=new T.Vector3(SUN.z,0,-SUN.x).normalize(),mS=new T.ShaderMaterial({side:T.DoubleSide,uniforms:U,vertexShader:`attribute vec4 aP,aV;uniform vec4 uNS;varying vec3 vU;${wl}void main(){if(uNS.w>0.5&&distance(aP.xz,uNS.xy)<=uNS.z){gl_Position=vec4(2.0,2.0,2.0,1.0);return;}vec3 p=aP.xyz+vec3(${rs.x.toFixed(5)},0.0,${rs.z.toFixed(5)})*(position.x*bw(aV.w)*aP.w)+vec3(0.0,(position.y*1.04-0.01)*aP.w,0.0);vU=vec3(position.x*(aV.z<0.5?-1.0:1.0)+0.5,position.y,aV.w*2.0+step(0.5,fract(aV.z*2.0)));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.0);}`,
-  fragmentShader:`uniform sampler2D uImA;varying vec3 vU;${BI}void main(){if(texture2D(uImA,bi(vU),-0.5).a<0.42)discard;gl_FragColor=vec4(1.0);}`});
+  fragmentShader:`uniform sampler2D uImA;varying vec3 vU;${BI}void main(){if(texture2D(uImA,bi(vU,2.0),-0.5).a<0.42)discard;gl_FragColor=vec4(1.0);}`});
  const by=new Map();for(let i=0;i<WOOD.n;i++){const k=Math.floor(WOOD.P[i*4]/1200)*64+Math.floor(WOOD.P[i*4+2]/1200);if(!by.has(k))by.set(k,[]);by.get(k).push(i)}
  for(const a of by.values()){const g=quad(),n=a.length,P=new Float32Array(n*4),V=new Float32Array(n*4),C=new Float32Array(n*3),c=new T.Vector3(),b=[1e9,-1e9,1e9,-1e9];let r=0;
   a.forEach((i,j)=>{for(let k=0;k<4;k++){P[j*4+k]=WOOD.P[i*4+k];V[j*4+k]=WOOD.V[i*4+k]}for(let k=0;k<3;k++)C[j*3+k]=WOOD.C[i*3+k];c.x+=P[j*4];c.y+=P[j*4+1]+P[j*4+3]*.5;c.z+=P[j*4+2]});c.divideScalar(n);
