@@ -1942,7 +1942,7 @@ let ctl={da:0,de:0,dr:0},inR=0,inP=0,inY=0;
    Eingeschaltet gibt der Knüppel die Lage vor und nicht die Drehung: zur Seite heißt Kurve, ziehen heißt steigen, drücken heißt sinken. Losgelassen fliegt
    das Modell geradeaus weiter. Es kann nicht abreißen, weicht steigendem Boden aus und setzt mit wenig Gas von selbst weich auf.
    Ausgeschaltet ist alles frei: Rolle, Looping, Rückenflug. */
-const HI={an:true,hoch:false,vor:-9,nb:-9,zb:0,gz:0,eR:0,rR:9,rL:9,vd:0,v0:0,weg:0,wegT:0,mH:0,mT:-1};try{HI.an=localStorage.getItem('lw-fliegen-hilfe')!=='0'}catch(e){}hilfText();
+const HI={an:true,v:84,fest:0,grat:new Float32Array(48),gi:0,hoch:false,vor:-9,nb:-9,zb:0,gz:0,eR:0,rR:9,rL:9,vd:0,v0:0,weg:0,wegT:0,mH:0,mT:-1};try{HI.an=localStorage.getItem('lw-fliegen-hilfe')!=='0'}catch(e){}hilfText();
 /* Höchste Kante rund um einen Punkt: Boden, Bäume, Gebäude, Masten. Was das Flugzeug weit überragt, bleibt außen vor, da hilft nur eine Kurve */
 function oben(x,z,r,y,h){
   for(const b of COL.box)if(b.y1>h&&b.y1<y+18&&b.y0<y+6&&x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r)h=b.y1;
@@ -1955,24 +1955,29 @@ function lage(V,agl,bk,dt){
   if(S.air<.1)HI.vd=0;else HI.vd=lerp(HI.vd,(V-HI.v0)/dt,1-Math.exp(-4*dt));HI.v0=V;
   /* Vorausschau: Boden und Hindernisse auf der gekrümmten Bahn, dazu der Boden unter beiden Flächenspitzen */
   if(S.ti%3===0){const w=G*Math.tan(clamp(bk,-1.2,1.2))/Math.max(V,6),y=S.pos.y,bahn=t=>{const a=w*t*.5,c=Math.cos(a),s=Math.sin(a);off.set(S.pos.x+(S.vel.x*c-S.vel.z*s)*t,y+S.vel.y*t,S.pos.z+(S.vel.x*s+S.vel.z*c)*t);return off};
-    if(S.ti===0){let n=-9;const rad=y-P.gear,vx=S.vel.x,vz=S.vel.z;
-      for(const t of [.5,1.1,1.8,2.6,3.6]){bahn(t);const px=off.x,pz=off.z,s=hs*1.25/flach,b=Math.max(ground(px,pz),WATER);let q=b+2.5*(1-land)-rad;
+    if(S.ti===0){let n=-9;let ga=-9,gx=0,gz=0,gh=0;const rad=y-P.gear,vx=S.vel.x,vz=S.vel.z,b0=Math.max(ground(S.pos.x,S.pos.z),WATER);
+      for(const t of [.3,.7,1.1,1.6,2.2,2.9,3.7]){bahn(t);const px=off.x,pz=off.z,s=hs*1.25/flach,b=Math.max(ground(px,pz),WATER);let q=b+(2.5+clamp((b-b0)*.3,0,V*.11))*(1-land)-rad;      /* über steigendem Gelände mehr Luft als über der Ebene */
         if(land<.6){const o=oben(px,pz,hs*1.1,y,b);if(o>b+1){const a=Math.atan2(o+4.5-rad,flach*t);n=Math.max(n,a);if(HI.mT<-.25||a>Math.atan2(HI.mH-rad,flach*Math.max(HI.mT,.35))){HI.mH=o+4.5;HI.mT=t}}      /* gemerkt, bis es überflogen ist */
           if(t<3)for(const k of [-s,s])q=Math.max(q,ground(px+vz*k,pz-vx*k)+1.5-y-P.tipUp)}
-        n=Math.max(n,Math.atan2(q,flach*t))}
+        const a=Math.atan2(q,flach*t);n=Math.max(n,a);if(t>.6&&a>ga){ga=a;gx=px;gz=pz;gh=q+rad}}
+      if(land<.6){const g=HI.grat,i=HI.gi=(HI.gi+3)%48;g[i]=gx;g[i+1]=gz;g[i+2]=gh;
+        for(let k=0;k<48;k+=3)if(g[k+2]){const a=g[k]-S.pos.x,b=g[k+1]-S.pos.z,f=(a*vx+b*vz)/flach,t=f/flach;if(f<1||Math.abs((b*vx-a*vz)/flach-.5*w*flach*t*t)>hs*1.2+3+.12*f)g[k+2]=0;else n=Math.max(n,Math.atan2(g[k+2]-rad,f))}}
+      else HI.grat.fill(0);
       HI.nb=n-.04*land;
       /* Masten, Türme und Wände, über die es nicht mehr reicht: zur freien Seite ausweichen */
       let weg=0,nah=flach*2.6+8;const pruef=(cx,cz,r,e)=>{const a=cx-S.pos.x,b=cz-S.pos.z,f=(a*vx+b*vz)/flach;if(f+e>-2&&f-e<nah){const t=Math.max(f-e,0)/flach,l=(b*vx-a*vz)/flach-.5*w*flach*t*t;if(Math.abs(l)<r+hs*1.15+2.5){nah=f-e;weg=l>0?-1:1}}};
       for(const c of COL.cyl)if(c.y1>y+7&&c.y0<y+2)pruef(c.x,c.z,c.r,0);
       for(const b of COL.box)if(b.y1>y+7&&b.y0<y+2&&b.name!=='rumpf'){const p=Math.abs(vx)/flach*.5,q=Math.abs(vz)/flach*.5,wx=b.x1-b.x0,wz=b.z1-b.z0;pruef((b.x0+b.x1)/2,(b.z0+b.z1)/2,q*wx+p*wz,p*wx+q*wz)}
+      if(weg)HI.fest=.4;
       if(!weg){let wand=-9;for(const t of [2.6,3.8,5.2]){const px=S.pos.x+vx*t,pz=S.pos.z+vz*t;wand=Math.max(wand,Math.atan2(oben(px,pz,hs*1.1,y,ground(px,pz))+3-rad,flach*t))}
-        if(wand>(HI.weg?.3:.5)){const hoch=s=>{const c=Math.cos(.8),q=Math.sin(.8)*s;let h=-1e9;for(const t of [2.2,4])h=Math.max(h,ground(S.pos.x+(vx*c-vz*q)*t,S.pos.z+(vx*q+vz*c)*t));return h};weg=HI.weg||(Math.abs(inR)>.3?Math.sign(inR):hoch(1)<hoch(-1)?1:-1)}}
+        if(wand>(HI.weg?.3:.5)){const hoch=s=>{const c=Math.cos(.8),q=Math.sin(.8)*s;let h=-1e9;for(const t of [1.2,2.4,4])h=Math.max(h,ground(S.pos.x+(vx*c-vz*q)*t,S.pos.z+(vx*q+vz*c)*t));return h},z=HI.weg||(Math.abs(inR)>.3?Math.sign(inR):0);weg=hoch(1)-hoch(-1)<z*12?1:-1}}
       /* am Rand der Landschaft dreht es von selbst zurück zum Platz */
       if(!weg&&Math.hypot(S.pos.x,S.pos.z)>3500&&vx*S.pos.x+vz*S.pos.z>0)weg=HI.weg||(S.pos.x*vz-S.pos.z*vx>0?1:-1);
       if(weg&&!(RUND&&Math.abs(inR)>.3)){HI.weg=weg;HI.wegT=.35}}      /* auf dem Rundkurs entscheidet, wer lenkt: manche Tore stehen dicht am Hang */
     const h=t=>{const x=rgt.x,z=rgt.z,l=Math.hypot(x,z)||1;bahn(t);const px=off.x,pz=off.z,oy=(t?off.y:y)+P.tipUp-.6-t*V*.025;return [1,-1].map(s=>oy-Math.max(ground(px+x/l*hs*s,pz+z/l*hs*s),WATER))},a=h(0),b=h(.5),c=h(1.1);HI.rR=Math.min(a[0],b[0],c[0]);HI.rL=Math.min(a[1],b[1],c[1])}
   /* Kurve: bei jeder Fahrt etwa gleich schnell herum, langsam flacher, und nie so schräg, dass eine Flächenspitze den Boden trifft. Steigt er seitlich an, weicht es aus */
-  const max=Math.min(d.roll>4?1.24:1.12,Math.atan(.55*V/G),Math.acos(clamp(1/(.8*vv*vv),0,1)));let zb=(HI.wegT>0?HI.weg:inR)*max*(HI.hoch&&!(HI.wegT>0)?lerp(.4,1,clamp(agl/14,0,1)):1);HI.wegT-=dt;if(HI.wegT<=0)HI.weg=0;
+  HI.fest-=dt;const auf=HI.fest>0?0:clamp((HI.vor-Math.asin(clamp(S.vel.y/Math.max(V,4),-1,1))-.07)/.3,0,1)*(1-clamp((HI.vor-.5)/.2,0,1))*(1-land),      /* muss es steil hochziehen, geht es flacher in die Kurve: der Auftrieb wird nach oben gebraucht */
+    max=Math.min(d.roll>4?1.24:1.12,Math.atan(.55*V/G),Math.acos(clamp(1/(.8*vv*vv),0,1)))*(1-.5*auf);let zb=(HI.wegT>0?HI.weg:inR)*max*(HI.hoch&&!(HI.wegT>0)?lerp(.4,1,clamp(agl/14,0,1)):1);HI.wegT-=dt;if(HI.wegT<=0)HI.weg=0;
   {let hi=Math.asin(clamp(HI.rR/hs,-.45,.96)),lo=-Math.asin(clamp(HI.rL/hs,-.45,.96));if(lo>hi)hi=lo=(lo+hi)/2;const m=Math.max(max,.12);HI.zb=clamp(clamp(zb,lo,hi),-m,m)}
   /* Steigen und Sinken; nach dem Start geht es von selbst auf gut zwanzig Meter. Ohne Gas reicht der Schwung nur für wenig Höhe */
   HI.mT-=dt;HI.vor=Math.max(HI.nb,HI.mT>-.25&&land<.6?Math.atan2(HI.mH-S.pos.y+P.gear,flach*Math.max(HI.mT,.35)):-9);
@@ -2235,7 +2240,7 @@ function flying(dt){
   if(V>1.5)acc.addScaledVector(va,-qd*CDb/V).addScaledVector(rgt,-qd*.9*beta);
   S.gl=lerp(S.gl===undefined?1:S.gl,acc.dot(upv)/G,1-Math.exp(-9*dt));
   {const m=acc.length();if(m>12*G)acc.multiplyScalar(12*G/m)}
-  acc.y-=G;acc.addScaledVector(fwd,d.aT0*S.pw*Math.max(0,1-uf/d.vP));
+  acc.y-=G;acc.addScaledVector(fwd,d.aT0*S.pw*Math.max(0,1-uf/d.vP)*(HI.an?clamp((HI.v-V)/8+.5,0,1):1));      /* mit Flughilfe nimmt die F2 bei gut 300 km/h das Gas zurück, so bleibt im Tal Platz zum Wenden */
   S.vel.addScaledVector(acc,dt);S.pos.addScaledVector(S.vel,dt);
   /* Drehung: Hebel der Flächenkräfte, dazu Dämpfung von Rumpf und Fläche, das Nachkippen der abgerissenen Fläche,
      und der Propeller: Gegendrehmoment, Drall des Strahls, P-Faktor bei hoher Nase und Kreiselwirkung */
