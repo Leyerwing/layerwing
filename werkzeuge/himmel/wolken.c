@@ -85,6 +85,15 @@ int main(int ac,char**av){const char*ps=ac>1?av[1]:"heiter";int W=ac>2?atoi(av[2
     for(int k=0;k<NZ;k++){F fk=k+sh;int k0=(int)fk;F w=fk-k0;for(int j=0;j<NY;j++){F up=0;if(k0<NZ-1)up=OD[ID(ip,j,k0)]*(1-w)+OD[ID(ip,j,k0+1)]*w,up+=(E[ID(ip,j,k0)]*(1-w)+E[ID(ip,j,k0+1)]*w)*step*.5f;OD[ID(ii,j,k)]=up+E[ID(ii,j,k)]*step*.5f;}}}
 #pragma omp parallel for
   for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){F a=0;for(int k=NZ-1;k>=0;k--){a+=E[ID(i,j,k)]*DZ;OU[ID(i,j,k)]=a;}}
+  /* Hülle zum Überspringen der leeren Luft: um die Reichweite der Verwirbelung (350 m zur Seite, 180 m in der Höhe) aufgeweitet.
+     Ohne das endeten manche Wolken an den Würfelkanten des Gitters, als gerade Schnittkante am Himmel */
+  uint8_t*HU=calloc(n,1),*H2=calloc(n,1);{const int RX=10,RZ=6;
+#pragma omp parallel for
+    for(int k=0;k<NZ;k++)for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){uint8_t v=0;for(int q=-RX;q<=RX&&!v;q++)v=D[ID(((i+q)%NX+NX)%NX,j,k)]>.003f;HU[ID(i,j,k)]=v;}
+#pragma omp parallel for
+    for(int k=0;k<NZ;k++)for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){uint8_t v=0;for(int q=-RX;q<=RX&&!v;q++)v=HU[ID(i,((j+q)%NY+NY)%NY,k)];H2[ID(i,j,k)]=v;}
+#pragma omp parallel for
+    for(int k=0;k<NZ;k++)for(int j=0;j<NY;j++)for(int i=0;i<NX;i++){uint8_t v=0;for(int q=-RZ;q<=RZ&&!v;q++)if(k+q>=0&&k+q<NZ)v=H2[ID(i,j,k+q)];HU[ID(i,j,k)]=v;}}
   F*O=calloc((size_t)W*H*3,4);F sx=cosf(SEL),sz=sinf(SEL),TOP=NZ*DZ;
 #pragma omp parallel for schedule(dynamic,4)
   for(int y=0;y<H;y++){F v=1-(y+.5f)/H;F el=(-1.5f+91.5f*powf(v,1.6f))*0.0174533f,ce=cosf(el),se=sinf(el);if(se<.0045f)se=.0045f;
@@ -92,7 +101,8 @@ int main(int ac,char**av){const char*ps=ac>1?av[1]:"heiter";int W=ac>2?atoi(av[2
       F ph[4]={phase(c,1.f),phase(c,.55f),phase(c,.3f),phase(c,.16f)};
       F T=1,S=0,A=0;F t0=BASE/dz,t1=(BASE+TOP)/dz;if(t1>70000)t1=70000;F t=t0;uint32_t hh=h3(x,y,3);t+=((hh&255)/255.f)*24;int empty=0;
       while(t<t1&&T>.012f){F ds=cl(t*.0021f,13,110);F px=dx*t+L/2,py=dy*t+L/2,pz=dz*t-BASE;
-        F g=gs(D,px,py,pz);if(g<=.003f){t+=ds*2.2f;empty=1;continue;}if(empty){t-=ds*1.1f;empty=0;px=dx*t+L/2;py=dy*t+L/2;pz=dz*t-BASE;}
+        int hi=(int)floorf(px/DX),hj=(int)floorf(py/DX),hk=(int)(pz/DZ);hi=(hi%NX+NX)%NX;hj=(hj%NY+NY)%NY;if(hk<0)hk=0;if(hk>=NZ)hk=NZ-1;
+        if(!HU[ID(hi,hj,hk)]){t+=ds*2.2f;empty=1;continue;}if(empty){t-=ds*1.1f;empty=0;px=dx*t+L/2;py=dy*t+L/2;pz=dz*t-BASE;}
         F d=dens(px,py,pz,1);if(d>.002f){F od=gs(OD,px,py,pz);
           /* kurzer Weg zur Sonne mit feiner Zeichnung: gibt den Rändern Licht und Schatten */
           F s2=0,l=11;for(int q=0;q<4;q++){s2+=dens(px+sx*l,py,pz+sz*l,q<3)*(q<3?14:22);l+=16+q*7;}od=od*.72f+s2*SIG*.9f;
