@@ -641,49 +641,50 @@ const FLD={on:!!SC.fields,c:Math.cos(.3),s:Math.sin(.3),bw:560,bh:400,path:3.6,a
 for(let i=0;i<64*64*4;i++)FLD.rb[i]=Math.floor(hash(i*.731+3.1,(i%97)*1.37+.7)*256);
 FLD.tex=new T.DataTexture(FLD.rb,64,64,T.RGBAFormat);FLD.tex.wrapS=FLD.tex.wrapT=T.RepeatWrapping;FLD.tex.magFilter=FLD.tex.minFilter=T.NearestFilter;FLD.tex.generateMipmaps=false;FLD.tex.needsUpdate=true;
 FLD.off=FLD.path+5;FLD.hedge=(i,j,d)=>FLD.rnd(i*7+1+d*13,j*3+2+d*5,2)>.64;      /* an gut einem Drittel der Feldränder steht eine Hecke */
+/* Rundwege: einer um den Platz (Abstand um), einer um den See. In sie münden alle Feldwege, keiner endet stumpf in der Wiese */
+FLD.um=34;FLD.dr=(x,z)=>Math.hypot(Math.max(Math.abs(x)-FLD.ax,0),Math.max(Math.abs(z)-FLD.az,0));
+FLD.see=(x,z)=>{const a=(x-LAKE.x)/LAKE.rx,b=(z-LAKE.z)/LAKE.rz,f=Math.hypot(a,b);return (f-1.52)*f/Math.max(Math.hypot(a/LAKE.rx,b/LAKE.rz),1e-6)};
 FLD.rnd=(i,j,k)=>FLD.rb[((((j%64)+64)%64)*64+(((i%64)+64)%64))*4+k]/255;
 /* liefert [Art, Abstand zum Feldrand, Zufallswert, Abstand zur Blockgrenze]; Art: 0 Wiese, 1 Raps, 2 Getreide, 3 Acker, 4 Feldweg */
 function landuse(x,z){
   if(!FLD.on)return [0,99,.5,99];
-  if(lakeD(x,z)<1.52)return [0,9,.5,99];      /* rund um den See liegt Wiese, kein Weg läuft ins Wasser */
-  if(x>FLD.rx0&&x<FLD.rx1&&Math.abs(z-FLD.rz)<FLD.path)return [4,Math.abs(z-FLD.rz),.5,99];      /* Zufahrt */
-  const ax=FLD.ax-Math.abs(x),az=FLD.az-Math.abs(z);if(ax>0&&az>0)return [0,Math.min(ax,az),.5,99];
+  const sd=FLD.see(x,z),dr=FLD.dr(x,z),ax=FLD.ax-Math.abs(x),az=FLD.az-Math.abs(z);let w=Math.min(Math.abs(sd),Math.abs(dr-FLD.um));
+  if(x>FLD.rx0&&x<FLD.rx1)w=Math.min(w,Math.abs(z-FLD.rz));      /* Zufahrt */
+  if(sd<0||dr<FLD.um)return w<FLD.path?[4,w,.5,99]:[0,ax>0&&az>0?Math.min(ax,az):9,.5,99];      /* am See und bis zum Rundweg liegt Wiese */
   const fx=FLD.c*x+FLD.s*z,fy=-FLD.s*x+FLD.c*z,bx=Math.floor(fx/FLD.bw),by=Math.floor(fy/FLD.bh),lx=fx-bx*FLD.bw,ly=fy-by*FLD.bh;
   const n=1+Math.floor(FLD.rnd(bx,by,0)*2.99),sx=FLD.rnd(bx,by,1)>=.5,len=sx?FLD.bw:FLD.bh,u=(sx?lx:ly)/len*n,k=Math.min(Math.floor(u),n-1);
   const r=FLD.rnd(bx*3+k*17+5,by*5+k*29+11,0),t=r<.36?1:r<.58?0:r<.84?2:3;
   const eb=Math.min(lx,FLD.bw-lx,ly,FLD.bh-ly),es=Math.min(u-k,k+1-u)*len/n,da=Math.max(-ax,-az);
-  if(eb<FLD.path)return [4,eb,r,eb];
+  w=Math.min(w,eb);if(w<FLD.path)return [4,w,r,eb];
   const e=Math.min(eb-FLD.path-7,es,da-42),v=FLD.rnd(bx*3+k*17+5,by*5+k*29+11,1);return e<0?[0,Math.min(-e,9),v,eb]:[t,e,v,eb];      /* Feldrain: neben den Wegen und rund um den Platz bleibt ein Streifen Wiese für Bäume und Hecken */
 }
-/* die Zufahrt läuft vom Parkplatz nach Osten, bis sie auf einen Feldweg trifft */
-if(FLD.on){let x=FLD.ax+4;while(x<FLD.ax+900&&landuse(x,FLD.rz)[0]!==4)x+=1;FLD.rx1=x+FLD.path}
+FLD.rx1=FLD.ax+FLD.um;      /* die Zufahrt läuft vom Parkplatz nach Osten bis zum Rundweg */
 const LUSE=`uniform sampler2D uRnd;
  vec4 luR(vec2 i){return texture2D(uRnd,(i+0.5)/64.0);}
  /* x Art, y Abstand zum Feldrand (beim Weg: zur Wegmitte), z Zufallswert des Felds, w Koordinate quer zu den Saatreihen */
  vec4 landuse(vec2 P){
-  if(length((P-uLake.xy)/uLake.zw)<1.52)return vec4(0.0,9.0,0.5,P.x);
-  if(P.x>${FLD.rx0}.0&&P.x<${FLD.rx1.toFixed(1)}&&abs(P.y-${FLD.rz}.0)<${FLD.path})return vec4(4.0,abs(P.y-${FLD.rz}.0),0.5,P.x);
-  vec2 a=vec2(${FLD.ax}.0,${FLD.az}.0)-abs(P);if(a.x>0.0&&a.y>0.0)return vec4(0.0,min(a.x,a.y),0.5,P.x);
+  vec2 la=(P-uLake.xy)/uLake.zw,a=vec2(${FLD.ax}.0,${FLD.az}.0)-abs(P);float lf=length(la),sd=(lf-1.52)*lf/max(length(la/uLake.zw),1e-6),dr=length(max(-a,0.0)),w=min(abs(sd),abs(dr-${FLD.um}.0));
+  if(P.x>${FLD.rx0}.0&&P.x<${FLD.rx1}.0)w=min(w,abs(P.y-${FLD.rz}.0));
+  if(sd<0.0||dr<${FLD.um}.0)return w<${FLD.path}?vec4(4.0,w,0.5,P.x):vec4(0.0,a.x>0.0&&a.y>0.0?min(a.x,a.y):9.0,0.5,P.x);
   vec2 f=vec2(${FLD.c.toFixed(6)}*P.x+${FLD.s.toFixed(6)}*P.y,-${FLD.s.toFixed(6)}*P.x+${FLD.c.toFixed(6)}*P.y),sz=vec2(${FLD.bw}.0,${FLD.bh}.0),b=floor(f/sz),l=f-b*sz;
   vec4 rb=luR(b);float n=1.0+floor(rb.r*2.99),sx=step(0.5,rb.g),len=mix(sz.y,sz.x,sx),oth=mix(sz.x,sz.y,sx),u=mix(l.y,l.x,sx)/len*n,k=min(floor(u),n-1.0);
   vec4 rf=luR(vec2(b.x*3.0+k*17.0+5.0,b.y*5.0+k*29.0+11.0));
   float t=rf.r<0.36?1.0:rf.r<0.58?0.0:rf.r<0.84?2.0:3.0;
   float eb=min(min(l.x,sz.x-l.x),min(l.y,sz.y-l.y)),es=min(u-k,k+1.0-u)*len/n,da=max(-a.x,-a.y);
   float row=mix(mix(l.y,l.x,sx),mix(l.x,l.y,sx),step(oth,len/n));
-  if(eb<${FLD.path})return vec4(4.0,eb,rf.r,row);
+  w=min(w,eb);if(w<${FLD.path})return vec4(4.0,w,rf.r,row);
   float e=min(min(eb-${FLD.path}-7.0,es),da-42.0);return e<0.0?vec4(0.0,min(-e,9.0),rf.g,row):vec4(t,e,rf.g,row);}
 `;
 /* Wo steht ein Baum? Auf den Hügeln am Rand lockerer Laubwald, in den Wiesen ein paar Gruppen, sonst an den Hecken entlang der Feldwege */
-FLD.road=(x,z,m)=>x>FLD.rx0-m&&x<FLD.rx1+m&&Math.abs(z-FLD.rz)<FLD.path+m;
 FLD.snap=(x,z,i)=>{const h=ground(x,z);
   if(h>58)return vnoise(x/150+4,z/150+8)>.42?[x,z,1]:null;
   if(Math.abs(x)<FLD.ax+12&&Math.abs(z)<FLD.az+12)return null;
-  if(hash(i,23.1)>.9){x=-(FLD.ax+16+hash(i,41.1)*14);z=(hash(i,43.7)-.5)*2*FLD.az;return vnoise(z/70+9,1.3)>.38?[x,z,1.05]:null}
+  if(hash(i,23.1)>.9){x=-(FLD.ax+16+hash(i,41.1)*10);z=(hash(i,43.7)-.5)*2*FLD.az;return vnoise(z/70+9,1.3)>.38?[x,z,1.05]:null}
   if(hash(i,23.1)<.2){const l=landuse(x,z);return l[0]===0&&l[1]>12&&l[1]<70&&vnoise(x/90+1,z/90+3)>.55?[x,z,1]:null}
   const fx=FLD.c*x+FLD.s*z,fy=-FLD.s*x+FLD.c*z,bx=fx/FLD.bw,by=fy/FLD.bh,ix=Math.round(bx),iy=Math.round(by);let nx=fx,ny=fy;
   if(Math.abs(bx-ix)*FLD.bw<Math.abs(by-iy)*FLD.bh){if(!FLD.hedge(ix,Math.floor(by),0))return null;nx=ix*FLD.bw+FLD.off+(hash(i,31.3)-.5)*4}
   else{if(!FLD.hedge(Math.floor(bx),iy,1))return null;ny=iy*FLD.bh+FLD.off+(hash(i,31.3)-.5)*4}
-  x=FLD.c*nx-FLD.s*ny;z=FLD.s*nx+FLD.c*ny;if((Math.abs(x)<FLD.ax+12&&Math.abs(z)<FLD.az+12)||FLD.road(x,z,10))return null;
+  x=FLD.c*nx-FLD.s*ny;z=FLD.s*nx+FLD.c*ny;if(FLD.dr(x,z)<FLD.um+9||FLD.see(x,z)<9)return null;
   return [x,z,hash(i,37.7)<.3?1:.62]};
 /* Gelände: im Tal ein enges Netz, zu den fernen Bergen hin ein weites. Die Farbe entsteht erst im Shader aus Höhe, Steilheit und Rauschen,
    deshalb bleiben Felskanten und Schneegrenze aus jeder Entfernung scharf. Im Netz steckt nur das Licht: Schlagschatten der Berge und Mulden. */
@@ -1460,7 +1461,7 @@ WOOD.grassUpdate=()=>{if(!GRAS.U)return;const c=cam.position,U=GRAS.U,h=c.y-Math
    if(!coarse||hash(tr,8.8)<.4)for(let q=0;q<2;q++){const a=hash(tr,q+31.3)*6.283,r=s*(.42+.5*hash(tr,q+35.1)),x2=x+Math.cos(a)*r,z2=z+Math.sin(a)*r;if(FLD.on&&landuse(x2,z2)[0]===4)continue;WOOD.add(x2,ground(x2,z2)-.3,z2,4.2+hash(tr,q+39.9)*4,5,tone(SC.leafC,1.2,tr+q*31,1))}}
   /* Hecken: niedrige, dichte Wälle aus Laub entlang mancher Feldwege, an den Wegkreuzungen offen */
   if(FLD.on){const segs=[],seg=6.8*3.3*.8;
-   const put=(fx,fy,ang)=>{const x=FLD.c*fx-FLD.s*fy,z=FLD.s*fx+FLD.c*fy;if(Math.abs(x)>3600||Math.abs(z)>3600||(Math.abs(x)<FLD.ax+8&&Math.abs(z)<FLD.az+8)||FLD.road(x,z,12))return;const h=ground(x,z);if(h>56||h<WATER+1.5||lakeD(x,z)<1.5||courseDist(x,z)<34)return;segs.push([x,z,h,ang,reihe])};let reihe=0;
+   const put=(fx,fy,ang)=>{const x=FLD.c*fx-FLD.s*fy,z=FLD.s*fx+FLD.c*fy;if(Math.abs(x)>3600||Math.abs(z)>3600||FLD.dr(x,z)<FLD.um+16||FLD.see(x,z)<16)return;const h=ground(x,z);if(h>56||h<WATER+1.5||courseDist(x,z)<34)return;segs.push([x,z,h,ang,reihe])};let reihe=0;
    for(let ix=-9;ix<=9;ix++)for(let iy=-12;iy<=12;iy++){
     if(FLD.hedge(ix,iy,0)&&++reihe)for(let t=20;t<FLD.bh-20;t+=seg)put(ix*FLD.bw+FLD.off,iy*FLD.bh+t+seg/2,Math.atan2(FLD.s,-FLD.c)+Math.PI/2);
     if(FLD.hedge(ix,iy,1)&&++reihe)for(let t=20;t<FLD.bw-20;t+=seg)put(ix*FLD.bw+t+seg/2,iy*FLD.bh+FLD.off,Math.atan2(-FLD.s,FLD.c)+Math.PI)}
