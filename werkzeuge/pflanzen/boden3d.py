@@ -57,11 +57,11 @@ def b_getreide():
         dd=nz(d+sd*(s_*.55)[:,None]+o*R.normal(0,.35,k)[:,None]);pp=top+d*(t*L)[:,None];N.blatt(pp,dd,nz(np.cross(dd,o[None])+R.normal(0,.2,(k,3))),.0175,.0095,np.array([.40,.31,.125])*rnd(.78,1.16,k)[:,None],1.2,.6,.0,.5,0.,5);N.nadeln(pp+dd*.012,nz(d*1.6+sd*(s_*.45)[:,None]+R.normal(0,.12,(k,3))),rnd(.04,.065,k),.0016,np.array([.46,.37,.17])*rnd(.8,1.15,k)[:,None],.05)
     N=rund(N,M,.14);grund(N,M,(.05,.038,.022),(.09,.07,.042),.012,7);rechnen('getreide',N,M,0,.38,.12,.9)
 def b_raps():
-    M=1.03;N=Netz();n=74;p=kachel(n,M)
+    M=2.2;N=Netz();q0=21;n=q0*q0;y,x=np.mgrid[0:q0,0:q0];p=(np.stack([x.ravel(),y.ravel()],-1)+.5+R.uniform(-.46,.46,(n,2)))/q0*M-M/2;g=fbm(256,5,3,.55,31);gi=((p/M+.5)*256).astype(int)%256;gr=g[gi[:,1],gi[:,0]]
     for j in range(n):
-        h=rnd(.30,.44);k=rnd(.8,1.1);m=10;q=rnd(.1,.75,m);a=rnd(0,6.28,m);d=np.stack([np.cos(a),np.sin(a),rnd(-.2,.4,m)],-1);b=np.array([*p[j],0.]);N.blatt(b+np.stack([0*q,0*q,q*h],-1),d,np.broadcast_to([0,0,1.],(m,3)),rnd(.08,.17,m)*(1.2-q),rnd(.03,.06,m),np.array([.050,.098,.036])*rnd(.75,1.2,m)[:,None],1.1,.3,.35)
+        h=rnd(.33,.43)*(.80+.42*gr[j]);k=rnd(.8,1.1);m=7;q=rnd(.1,.75,m);a=rnd(0,6.28,m);d=np.stack([np.cos(a),np.sin(a),rnd(-.2,.4,m)],-1);b=np.array([*p[j],0.]);N.blatt(b+np.stack([0*q,0*q,q*h],-1),d,np.broadcast_to([0,0,1.],(m,3)),rnd(.08,.17,m)*(1.2-q),rnd(.03,.06,m),np.array([.050,.098,.036])*rnd(.75,1.2,m)[:,None],1.1,.3,.35)
         tr=[(b+[0,0,h],rnd(.07,.1))]
-        for i in range(R.integers(5,8)):q=rnd(.65,.95);a=rnd(0,6.28);l=rnd(.08,.17);e=b+[math.cos(a)*l*.62,math.sin(a)*l*.62,h*q+l*.8];N.rohr(np.stack([b+[0,0,h*q],e-[0,0,.004]]),[.0022]*2,np.array([.10,.155,.05])*k,4);tr.append((e,rnd(.05,.08)))
+        for i in range(R.integers(6,9)):q=rnd(.62,.95);a=rnd(0,6.28);l=rnd(.08,.18);e=b+[math.cos(a)*l*.62,math.sin(a)*l*.62,h*q+l*.8];N.rohr(np.stack([b+[0,0,h*q],e-[0,0,.004]]),[.0022]*2,np.array([.10,.155,.05])*k,4);tr.append((e,rnd(.05,.08)))
         for e,l in tr:
             m=R.integers(16,24);t=np.sort(rnd(0,1,m));a=np.arange(m)*2.4;r=(.024*(1-t)**.7+.005);c=e+np.stack([np.cos(a)*r,np.sin(a)*r,t*l-l*.25],-1);bl=np.array([.78,.52,.012])*rnd(.78,1.15,m)[:,None]
             for w in range(4):b_=a+w*math.pi/2;d=np.stack([np.cos(b_),np.sin(b_),rnd(-.1,.4,m)],-1);N.blatt(c+d*.0015,d,nz(np.stack([np.cos(a)*.7,np.sin(a)*.7,np.ones(m)],-1)+R.normal(0,.2,(m,3))),.0112,.0100,bl,.6,.2,.15,.6,0.,5)
