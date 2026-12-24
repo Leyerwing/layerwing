@@ -436,7 +436,7 @@ const SKY={ready:null,env:()=>null};
     col+=vec3(0.045,0.016,0.022)*smoothstep(0.1,1.0,-c)*exp(-pow((h-0.11)/0.09,2.0));                       // Gegendämmerung
     col+=vec3(1.0,0.66,0.36)*(pow(s,6.0)*0.09+pow(s,28.0)*0.26)*(1.0-0.55*h);
     col=scn(col);
-    float th=sqrt(max(0.0,2.0-2.0*c))*57.29578,disc=1.0-smoothstep(0.50,0.66,th);
+    float th=sqrt(max(0.0,2.0-2.0*c))*57.29578,disc=exp(-th*th*8.0)+0.11*exp(-th*2.3);
     vec3 hof=vec3(1.0,0.60,0.28)*(7.0*exp(-th/0.95)+1.5*exp(-th/3.6)+0.34*exp(-th/11.0));
     /* Wolken */
     vec2 a2=vec2(dot(n.xz,uAz.xy),(n.z*uAz.x-n.x*uAz.y)*uAz.z);
@@ -1296,7 +1296,8 @@ WOOD.build=()=>{const N=WOOD.types.length,BI=`vec2 bi(vec3 u){float z=floor(u.z+
    ${BLATTN}
    void main(){vec4 t=texture2D(uLb,vU);${GL2?'if(vX.y>0.5&&vX.y<0.9)t.a*=smoothstep(0.05,0.32,abs(dot(normalize(cross(dFdx(vP),dFdy(vP))),normalize(cameraPosition-vP))));':''}      // von der Kante gesehen verschwindet die Karte
     ${ULTRA?'float dk=clamp((t.a-0.44)/max(fwidth(t.a),0.0001)+0.5,0.0,1.0);if(dk<uKd||ignq(gl_FragCoord.xy)>=vX.w)discard;':'const float dk=1.0;if(t.a<0.44||ignq(gl_FragCoord.xy)>=vX.w)discard;'}
-    vec3 al=t.rgb*t.rgb*(0.305*t.rgb+0.695);float lf=vX.y>0.5?1.0:0.0;al*=mix(vec3(1.0),vC,lf);
+    vec3 al=t.rgb*t.rgb*(0.305*t.rgb+0.695);float lf=vX.y>0.5?1.0:0.0;al*=mix(vec3(1.0),vC,lf);al=mix(dot(al,vec3(0.32,0.6,0.08))*vec3(1.08,1.0,0.76),al,1.0-0.2*lf);      // etwas weniger bunt, wie auf einem Foto
+   
     vec3 v=normalize(cameraPosition-vP),n=normalize(vN);${LAUB.rel?'n=blattN(vP,vU,n,v,lf>0.5?0.42:0.5);':''}float sh=${coarse?'mix(worldVis(vP+HZ_S*1.4),worldVis(vP+HZ_S*(vSz*0.42)),0.72)*vX.z':'mix(worldVis(vP+HZ_S*1.0),worldVis(vP+HZ_S*2.4),0.4)*vX.z'};
     vec3 c=gruen(al,n,v,vX.x,sh,lf);${LAUB.rel?'c+=G_S*(lf*sh*vX.x*0.045*pow(max(dot(n,normalize(v+HZ_S)),0.0),14.0));':''}c=mix(c,vF.rgb,vF.a);gl_FragColor=vec4(FILM(c),dk);
     #include <encodings_fragment>
@@ -1331,7 +1332,7 @@ WOOD.build=()=>{const N=WOOD.types.length,BI=`vec2 bi(vec3 u){float z=floor(u.z+
    void main(){vec2 uv=bi(vU);vec2 px=uv*vec2(${N}.0*${coarse?'192.0,512.0':'384.0,1024.0'});float lod=max(0.0,0.5*log2(max(dot(dFdx(px),dFdx(px)),dot(dFdy(px),dFdy(px)))));
     vec4 t=texture2D(uImA,uv);float ta=t.a*(1.0+0.28*lod);${ULTRA?'float dk=clamp((ta-0.5)/max(fwidth(ta),0.0001)+0.5,0.0,1.0);if(dk<uKd||ignq(gl_FragCoord.xy)<1.0-vX.y)discard;':'const float dk=1.0;if(ta<0.5||ignq(gl_FragCoord.xy)<1.0-vX.y)discard;'}
     vec4 m=texture2D(uImN,uv);vec3 q=m.xyz*2.0-1.0,n=normalize(vR*q.x+vUp*q.y+vD*q.z);
-    vec3 al=t.rgb*t.rgb/max(t.a,0.3)*vC;vec3 c=gruen(al,n,vD,m.a,vX.x*(0.42+0.58*smoothstep(-0.25,0.65,dot(n,HZ_S)))*mix(0.6,1.0,m.a),1.0);c=mix(c,vF.rgb,vF.a);gl_FragColor=vec4(FILM(c),dk);
+    vec3 al=t.rgb*t.rgb/max(t.a,0.3)*vC;al=mix(dot(al,vec3(0.32,0.6,0.08))*vec3(1.08,1.0,0.76),al,0.8);vec3 c=gruen(al,n,vD,m.a,vX.x*(0.42+0.58*smoothstep(-0.25,0.65,dot(n,HZ_S)))*mix(0.6,1.0,m.a),1.0);c=mix(c,vF.rgb,vF.a);gl_FragColor=vec4(FILM(c),dk);
     #include <encodings_fragment>
    }`});
  mF.alphaToCoverage=ULTRA;const rs=new T.Vector3(SUN.z,0,-SUN.x).normalize(),mS=new T.ShaderMaterial({side:T.DoubleSide,uniforms:U,vertexShader:`attribute vec4 aP,aV;uniform vec4 uNS;varying vec3 vU;${wl}void main(){if(uNS.w>0.5&&distance(aP.xz,uNS.xy)<=uNS.z){gl_Position=vec4(2.0,2.0,2.0,1.0);return;}vec3 p=aP.xyz+vec3(${rs.x.toFixed(5)},0.0,${rs.z.toFixed(5)})*(position.x*bw(aV.w)*aP.w)+vec3(0.0,(position.y*1.04-0.01)*aP.w,0.0);vU=vec3(position.x*(aV.z<0.5?-1.0:1.0)+0.5,position.y,aV.w*2.0+step(0.5,fract(aV.z*2.0)));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.0);}`,
@@ -2635,9 +2636,9 @@ const POST=(()=>{
      float a=w>0.02?s/w:1.0;a=mix(1.0,a,uAo*(1.0-smoothstep(300.0,900.0,z)));col*=mix(vec3(a),vec3(1.0),0.55*smoothstep(0.25,1.1,lum(col)));}
     vec3 bl=texture2D(tB,vUv).rgb${HDR?'':'*8.0'};col=mix(col,bl,0.05);
     if(uRay>0.0)col+=texture2D(tR,vUv).rgb*uRay;
-    col=dev(col);
-    /* dunklere, leicht warme Bildecken und feines Korn */
-    vec2 e=(vUv-vec2(0.5,0.46))*vec2(1.0,1.18);float vg=smoothstep(0.4,1.0,length(e));col*=mix(vec3(1.0),vec3(0.62,0.57,0.55),vg);
+    /* dunklere, leicht warme Bildecken, noch im Licht gerechnet: helle Stellen bleiben hell, die Sonne wird am Rand nicht grau */
+    vec2 e=(vUv-vec2(0.5,0.46))*vec2(1.0,1.18);float vg=smoothstep(0.4,1.0,length(e));col*=mix(vec3(1.0),vec3(0.46,0.415,0.395),vg);
+    col=dev(col);      // danach feines Korn
     col+=(ign(gl_FragCoord.xy+fract(uT*7.13)*113.0)-0.5)*0.011;
     gl_FragColor=vec4(col*(1.0-uFade),1.0);}`,U0());
   o.quad=new T.Mesh(new T.PlaneGeometry(2,2),o.mF);o.quad.frustumCulled=false;o.sc.add(o.quad);
