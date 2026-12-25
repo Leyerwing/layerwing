@@ -109,7 +109,7 @@ vec3 CustomToneMapping(vec3 c){
      /* Achse rechts (0,.82,.57): + = Hinterkante runter. Achse links (0,-.82,.57): + = Hinterkante hoch.
         Höhe: beide Hinterkanten hoch. Seite links: beide Hinterkanten nach links. */
      controls:(set,r)=>{set('Querruder_rechts',-r.da);set('Querruder_links',-r.da);set('Ruder_rechts',-(r.de+r.dr));set('Ruder_links',r.de-r.dr)},
-     /* Servos aus der Fusion-Referenz (mm): Gehäusemitte, Größe, Abtriebsachse, Wellenpunkt, Hebelrichtung, Hebellänge, Ruderhornloch */
+     /* Servos aus der Konstruktion (mm): Gehäusemitte, Größe, Abtriebsachse, Wellenpunkt, Hebelrichtung, Hebellänge, Ruderhornloch */
      SERVOS:[
       {host:'Fluegel_rechts',ctl:'Querruder_rechts',c:[155,279.5,48.2],s:[12.2,22.8,22.5],a:[0,0,-1],S:[155,276.3,36],d:[0,1,0],r:13,H:[215.2,287.6,36.2]},
       {host:'Fluegel_links',ctl:'Querruder_links',c:[155,-279.5,48.2],s:[12.2,22.8,22.5],a:[0,0,-1],S:[155,-276.3,36],d:[0,-1,0],r:13,H:[215.2,-287.6,36.2]},
@@ -136,7 +136,7 @@ vec3 CustomToneMapping(vec3 c){
       Fahrwerksschuh:[0,0,-45,.06],Fahrwerksbuegel:[0,0,-95,.1],Rad_R:[0,75,-115,.16],Rad_L:[0,-75,-115,.16],Felge_R:[0,75,-115,.16],Felge_L:[0,-75,-115,.16],
       HLW_R:[135,60,-12,.14],HLW_L:[135,-60,-12,.14],Hoehenruder_R:[205,60,-12,.2],Hoehenruder_L:[205,-60,-12,.2],
       SLW:[135,0,65,.14],Seitenruder:[205,0,65,.2],Sporn:[160,0,-70,.18]},
-     /* Scharnierlinien aus den Scharnieraugen in Fusion (mm) */
+     /* Scharnierlinien aus den Scharnieraugen der Konstruktion (mm) */
      HINGE:{Querruder_R:[[373.5,0,108],[0,1,0]],Querruder_L:[[373.5,0,108],[0,1,0]],
       Hoehenruder_R:[[815,0,40],[0,1,0]],Hoehenruder_L:[[815,0,40],[0,1,0]],Seitenruder:[[815,0,0],[0,0,1]]},
      CTL:/^(Querruder|Hoehenruder|Seitenruder)/, MAT:{Motor:'motor',Rad_R:'dark',Rad_L:'dark'},

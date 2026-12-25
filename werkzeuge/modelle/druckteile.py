@@ -23,7 +23,7 @@ def roh(n):
     return np.frombuffer(b[84:84+50*k],dtype=np.dtype([('n','<3f4'),('v','<9f4'),('a','<u2')]))['v'].reshape(-1,3).astype(np.float64)
 def web(p):return np.stack([p[:,1]+X0,-p[:,0],p[:,2]],1)
 def matrix(p,m):
-    """Fusion schreibt die Matrix zeilenweise mit der Verschiebung in der letzten Zeile"""
+    """Das Zeichenprogramm schreibt die Matrix zeilenweise mit der Verschiebung in der letzten Zeile"""
     M=np.array(m,float).reshape(4,4);return p@M[:3,:3]+M[3,:3]
 def netz(n,mat=None,spiegel=False,einheit=1.0):
     p=roh(n)*einheit
