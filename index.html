@@ -425,6 +425,8 @@ html.nacht .auftakt::after{opacity:1}
 .start ol{list-style:none;margin:0;padding:0;counter-reset:s}
 .start li{padding:14px 0;border-top:1px solid var(--line);color:var(--muted);font-size:var(--t14)}
 .start li b{display:block;color:var(--ink);font-size:var(--t16);font-weight:650}
+.sicher{margin:clamp(24px,3vw,40px) 0 0;padding:18px 20px;border:1px solid var(--line-2);border-radius:var(--r-s);color:var(--muted);font-size:var(--t14);text-wrap:pretty}
+.sicher b{display:block;color:var(--ink);font-size:var(--t16);font-weight:650}
 @media (max-width:860px){.start{grid-template-columns:minmax(0,1fr)}.seite text{font-size:25px}}
 
 /* 4 Flugspiel */
@@ -858,6 +860,7 @@ const FRUEH=(()=>{const k=document.getElementById('film'),n=FILMART.hoch.matches
           <li><b>Vor dem ersten Flug</b>Registriere dich beim Luftfahrt-Bundesamt, das ist in Deutschland ab 250 g Startgewicht Pflicht. Du brauchst außerdem eine Haftpflichtversicherung, die Modellflug abdeckt.</li>
         </ol>
       </div>
+      <p class="sicher"><b>Sicherheitshinweis</b>Ein Flugmodell kann Menschen verletzen und Sachen beschädigen. Fliege nie über oder nahe bei Menschen. Prüfe vor jedem Flug Klebungen, Scharniere, Ruder, Schwerpunkt und Akku. Lade LiPo-Akkus nur unter Aufsicht. Kinder und Jugendliche bauen und fliegen nur zusammen mit einem Erwachsenen.</p>
     </div>
   </section>
 
@@ -1039,7 +1042,7 @@ const FRUEH=(()=>{const k=document.getElementById('film'),n=FILMART.hoch.matches
 
   <h3>§ 9 Haftung</h3>
   <p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit sowie nach dem Produkthaftungsgesetz. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.</p>
-  <p>Bau und Betrieb eines Flugmodells erfolgen in deiner eigenen Verantwortung. Bitte prüfe jedes Modell vor dem Erstflug sorgfältig (Schwerpunkt, Ruderausschläge, Festigkeit der Klebungen) und beachte die geltenden luftrechtlichen Vorschriften sowie die Pflicht zur Haftpflichtversicherung für Flugmodelle.</p>
+  <p>Du druckst, baust und fliegst das Modell selbst und bist dafür verantwortlich. Dazu gehören Druckqualität und Klebungen, Auswahl und Einbau der Elektronik, die Prüfung vor jedem Flug (Schwerpunkt, Ruder, Klebungen, Akku), das Einhalten der Flugregeln sowie Registrierung und Haftpflichtversicherung. Für Schäden, die dabei entstehen und nicht auf einem Fehler unserer Dateien oder Anleitung beruhen, haften wir nicht. Die Dateien sind nur für unbemannte Flugmodelle im Hobbybereich bestimmt. Änderst du Datei, Material, Druckeinstellungen oder Antrieb, musst du Festigkeit und Flugverhalten selbst prüfen. An unserer Haftung nach dem ersten Absatz ändert das nichts.</p>
 
   <h3>§ 10 Widerrufsrecht</h3>
   <p>Verbrauchern steht ein gesetzliches Widerrufsrecht zu, das bei digitalen Inhalten unter den in der <a href="#widerruf">Widerrufsbelehrung</a> genannten Voraussetzungen vorzeitig erlischt.</p>
