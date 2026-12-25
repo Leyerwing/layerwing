@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seite nicht gefunden | LayerWing</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#131412">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"DM Sans";font-style:normal;font-display:swap;font-weight:100 1000;src:url(/fonts/dm-sans-latin-opsz-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--rand:max(20px,env(safe-area-inset-left,0px))}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;position:relative;isolation:isolate;background:#131412;color:#F3F2EC;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.0625rem;line-height:1.55;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid #F4C61F;outline-offset:3px;border-radius:4px}
+.bild{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.bild img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 26%,rgba(19,20,18,.72) 62%,#131412 92%)}
+header,main,footer{width:100%;max-width:1400px;margin-inline:auto;padding-inline:var(--rand)}
+header{padding-block:18px}
+.logo{display:inline-flex;align-items:center;gap:10px;color:#171814;text-decoration:none;font-weight:700;font-size:1.3125rem;letter-spacing:-.025em}
+.logo svg{flex:none;width:32px;height:auto}
+main{align-self:end;padding-block:44svh 36px}
+h1{margin:0;max-width:12em;font-weight:650;font-size:clamp(2.3rem,6.4vw,5rem);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+p{margin:18px 0 0;max-width:46ch;text-wrap:pretty}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 26px;border:1px solid rgba(243,242,236,.5);border-radius:8px;font-weight:600;line-height:1.2;text-decoration:none;transition:background-color .2s,transform .16s}
+.btn:active{transform:scale(.98)}
+.gelb{background:#F4C61F;border-color:#F4C61F;color:#17150A}
+@media (hover:hover){.btn:hover{background:rgba(243,242,236,.1)}.gelb:hover{background:#FFD739}}
+footer{padding-block:18px calc(20px + env(safe-area-inset-bottom,0px));font-size:.9375rem;color:#ABACA0}
+footer nav{display:flex;flex-wrap:wrap;gap:2px 22px;padding-top:12px;border-top:1px solid #31322B}
+footer a{padding:7px 0;text-decoration:none}
+@media (hover:hover){footer a:hover{color:#F3F2EC;text-decoration:underline;text-underline-offset:3px}}
+@media (min-width:1000px){:root{--rand:40px}}
+/* Hochformat: das Bild liegt oben, der Text steht darunter auf Dunkel */
+@media (max-aspect-ratio:1/1){.bild{height:62svh;bottom:auto}.bild img{object-position:50% 34%}.bild::after{background:linear-gradient(180deg,transparent 34%,rgba(19,20,18,.86) 70%,#131412 98%)}}
+@media (max-width:480px){main{padding-block:calc(44svh - 20px) 28px}.btn{flex:1 1 100%;min-height:50px}.knoepfe{margin-top:22px}}
+/* Handy quer: links dunkel, rechts fliegt der BF1 */
+@media (max-height:520px) and (min-aspect-ratio:1/1){.logo{color:#F3F2EC}main{padding-block:6svh 14px}h1{font-size:2.2rem}p{margin-top:10px}.knoepfe{margin-top:16px}.btn{min-height:46px;padding:10px 20px}.bild::after{background:linear-gradient(90deg,rgba(19,20,18,.92) 30%,transparent 78%),linear-gradient(180deg,transparent 40%,#131412 96%)}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="bild" aria-hidden="true"><picture>
+  <source media="(max-aspect-ratio:1/1)" type="image/avif" srcset="/images/film/auftakt-hoch-1296.avif">
+  <source media="(max-aspect-ratio:1/1)" srcset="/images/film/auftakt-hoch-1080.webp">
+  <source type="image/avif" srcset="/images/film/auftakt-1600.avif 1600w, /images/film/auftakt-2560.avif 2560w" sizes="100vw">
+  <img src="/images/film/auftakt-1920.webp" width="1920" height="1080" alt="">
+</picture></div>
+<header><a class="logo" href="/" aria-label="LayerWing Startseite"><svg viewBox="0 0 36 20" aria-hidden="true"><path d="M2 12 C 8 4, 20 3, 34 10 C 20 12, 10 14, 2 12 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 16.5h22M11 19h12" stroke="currentColor" stroke-width="1.6"/></svg>LayerWing</a></header>
+<main>
+  <h1>Diese Seite gibt es nicht</h1>
+  <p>Vielleicht ist die Adresse falsch geschrieben oder der Link ist veraltet. Alle Modelle und die Bauanleitung findest du auf der Startseite.</p>
+  <div class="knoepfe"><a class="btn gelb" href="/">Zur Startseite</a><a class="btn" href="/fliegen.html">Im Browser probefliegen</a></div>
+</main>
+<footer><nav aria-label="Rechtliches"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a><a href="/#agb">AGB</a><a href="/#widerruf">Widerrufsbelehrung</a><a href="/#widerrufen">Vertrag widerrufen</a><a href="mailto:info@layerwing.de">info@layerwing.de</a></nav></footer>
+</body>
+</html>
