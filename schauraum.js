@@ -194,9 +194,9 @@ vec3 CustomToneMapping(vec3 c){
     let t0=performance.now();const out=[];let at=0;
     for(const [name,nv,nt,ne] of X.h){
       const q=new Int16Array(buf,at,nv*3);at+=nv*6;const pos=new Float32Array(nv*3);for(let i=0;i<pos.length;i++)pos[i]=q[i]*X.q;const idx=new Uint16Array(buf.slice(at,at+nt*6));at+=nt*6;
-      /* Teile, die mit der Innenseite nach außen gespeichert sind, erkennt man am Vorzeichen des Volumens; sie werden umgestülpt */
+      /* Teile, die mit der Innenseite nach außen gespeichert sind, erkennt man am Vorzeichen des Volumens; sie werden umgestülpt. Steht r in der Datei, ist schon alles richtig herum */
       let vol=0;for(let i=0;i<idx.length;i+=3){const a=idx[i]*3,b=idx[i+1]*3,c=idx[i+2]*3;vol+=pos[a]*(pos[b+1]*pos[c+2]-pos[b+2]*pos[c+1])-pos[a+1]*(pos[b]*pos[c+2]-pos[b+2]*pos[c])+pos[a+2]*(pos[b]*pos[c+1]-pos[b+1]*pos[c])}
-      if(vol<0)for(let i=0;i<idx.length;i+=3){const t=idx[i+1];idx[i+1]=idx[i+2];idx[i+2]=t}
+      if(vol<0&&!X.r)for(let i=0;i<idx.length;i+=3){const t=idx[i+1];idx[i+1]=idx[i+2];idx[i+2]=t}
       const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setIndex(new T.BufferAttribute(idx,1));g.computeVertexNormals();g.computeBoundingSphere();
       if(ne!==undefined){const el=new Uint16Array(buf.slice(at,at+ne*4));at+=ne*4;const ge=new T.BufferGeometry();ge.setAttribute('position',g.getAttribute('position'));ge.setIndex(new T.BufferAttribute(el,1));g.userData.edge=ge}
       out.push([name,g]);if(performance.now()-t0>8){await atem();t0=performance.now()}
@@ -211,7 +211,7 @@ vec3 CustomToneMapping(vec3 c){
     const add=(name,obj)=>{const g=new T.Group();g.add(obj);model.add(g);partG[name]=g;parts.push({name,obj:g,off:M.OFF[name]||[0,0,0,0]})};
     const P=M.prop();add('Prop',P.group);(P.more||[]).forEach(([n,o])=>add(n,o));
     Object.assign(M,{plane,model,parts,ctl,ziele,spin:P.prop,disc:P.disc});
-    return M.ready=fetch('/data/'+M.id+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(decode).then(async list=>{
+    return M.ready=fetch('/data/'+M.id+'.json?v=2').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(decode).then(async list=>{
       let t0=performance.now();
       for(const [name,g] of list){
         if(performance.now()-t0>8){await atem();t0=performance.now()}

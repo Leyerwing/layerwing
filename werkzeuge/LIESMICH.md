@@ -7,8 +7,11 @@ Damit sind die Bilder in `images/spiel`, die Kacheln und der Film entstanden. Da
 | `himmel` | `himmel-heiter`, `himmel-dramatisch`, `himmel-klar` | `gcc -O3 -march=native -ffast-math -fopenmp wolken.c -lm -o wolken`, dann je Himmel `./wolken heiter 4096 1024 heiter.raw`, zuletzt `python3 enc.py` |
 | `pflanzen` | `laub`: Zweige, Blätter, Gras und Feldfrüchte. `boden`: zwölf Böden aus der Nähe. `haus`: Ansichten der Modellflughalle | erst in Blender rechnen, dann packen und zur Tafel zusammensetzen, siehe unten |
 | `rauch` | `rauch`: acht Rauchballen | `gcc -O3 -march=native -ffast-math -fopenmp puff.c -lm -o puff && ./puff`, dann `python3 enc.py` |
-| `modelle` | die feinen Linien an Stößen und Rudern in `data/*.json` | `python3 kanten.py bf1 busch f2 c160 vl3 vektor7`, nach jedem neuen Modell |
-| `modelle` | `data/vektor7.json` aus den STL-Dateien und der `plan.json` der Konstruktion | `python3 druckteile.py <stl-Ordner> <plan.json> ../../data/vektor7.json`, dann `kanten.py vektor7`, zuletzt `druckteile.py ordnen ../../data/vektor7.json` |
+| `modelle` | die Linien an Stößen und Rudern in den feinen Netzen | `FEIN=<privater Ordner> python3 kanten.py bf1 busch f2 c160 vl3 vektor7`, vor `grob.py` |
+| `modelle` | feines Netz der Vektor 7 aus den STL-Dateien und der `plan.json` der Konstruktion | `python3 druckteile.py <stl-Ordner> <plan.json> <privater Ordner>/vektor7.json`, dann `druckteile.py ordnen <privater Ordner>/vektor7.json` |
+| `modelle` | `data/*.json` für Website und Spiel: grobes Schaubild aus den feinen Netzen | `python3 grob.py <privater Ordner mit den feinen Netzen> ../../data bf1 busch c160 f2 vektor7 vl3` |
+
+**Wichtig:** `data/` ist öffentlich. Dort liegt nur ein grobes Schaubild: offene Haut ohne Taschen, Schlitze und Innenleben, 0,4 mm ungenau und in Schuppen zerlegt, damit niemand die Modelle daraus druckt. Feine Netze, STL-, 3MF- und CAD-Dateien gehören nie in dieses Verzeichnis, auch nicht vorübergehend.
 
 Die Filme der Startseite (`index.html`), die Kacheln der Plätze und das Vorschaubild `images/fliegen/teilen.jpg` entstehen in [startfilme](startfilme/LIESMICH.md), die übrigen Standbilder in [bilder](bilder/LIESMICH.md).
 
