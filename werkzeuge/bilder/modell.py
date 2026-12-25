@@ -1,4 +1,4 @@
-"""Alle fünf Modelle für die Fotos: Netze, Werkstoffe, Ruder, Luftschrauben"""
+"""Alle sechs Modelle für die Fotos: Netze, Werkstoffe, Ruder, Luftschrauben"""
 import sys,re;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from szene import *
 CFG={
@@ -9,7 +9,9 @@ CFG={
  'c160':dict(pivot=(470,0,35),ctl=r'^(Querruder|Hoehenruder|Seitenruder|Riegel)',mat={'Motor_R':'motor','Motor_L':'motor','Regler_R':'dunkel','Regler_L':'dunkel','Servo_Quer_R':'dunkel','Servo_Quer_L':'dunkel','Servo_Hoehe':'dunkel','Servo_Seite':'dunkel','Servo_Heckklappe':'dunkel','Empfaenger':'dunkel','Akku':'dunkel'},duenn=r'^(Fluegel_[MAB]|HLW|SLW)',git=None,prop=[(101.6,299.5,180,45,1),(101.6,299.5,-180,45,1)],spin=1,
    schar={'Heckklappe':((706.67,0,-35.33),(0,1,0)),'Hoehenruder_L':((981.33,-60,42.67),(0,1,0)),'Hoehenruder_R':((981.33,60,42.67),(0,1,0)),'Querruder_L':((535,-488,81.3),(.0022,.99954,-.0303)),'Querruder_R':((535,488,81.3),(.0022,.99954,.0303)),'Seitenruder':((985.07,0,56.67),(.3098,0,.9508))},vz=dict(Querruder_R=('a',-1),Querruder_L=('a',1),Hoehenruder_R=('e',-1),Hoehenruder_L=('e',-1),Seitenruder=('r',-1),Heckklappe=('k',1))),
  'vl3':dict(pivot=(330,0,0),ctl=r'^(Querruder|Hoehenruder|Seitenruder)',mat={'Motor':'motor','Spinner':'gelb','Haube':'glas','Akku':'dunkel','Regler':'dunkel','Empfaenger':'dunkel','Servo_Hoehe':'dunkel','Servo_Seite':'dunkel','Servo_Quer_R':'dunkel','Servo_Quer_L':'dunkel'},duenn=r'^(Fluegel_\d|HLW|SLW)',git=(38,1.8),prop=[(114.3,30,0,0,1)],spin=0,
-   schar={'Querruder_R':((393.35,484.07,-18.05),(-.0563,.9967,.058)),'Querruder_L':((393.35,-484.07,-18.05),(.0563,.9967,-.058)),'Hoehenruder_R':((836,105,5.41),(0,1,-.0047)),'Hoehenruder_L':((836,-105,5.41),(0,1,.0047)),'Seitenruder':((831.67,-4.43,100.75),(.3465,.0183,.9379))},vz=dict(Querruder_R=('a',-1),Querruder_L=('a',1),Hoehenruder_R=('e',-1),Hoehenruder_L=('e',-1),Seitenruder=('r',-1)))}
+   schar={'Querruder_R':((393.35,484.07,-18.05),(-.0563,.9967,.058)),'Querruder_L':((393.35,-484.07,-18.05),(.0563,.9967,-.058)),'Hoehenruder_R':((836,105,5.41),(0,1,-.0047)),'Hoehenruder_L':((836,-105,5.41),(0,1,.0047)),'Seitenruder':((831.67,-4.43,100.75),(.3465,.0183,.9379))},vz=dict(Querruder_R=('a',-1),Querruder_L=('a',1),Hoehenruder_R=('e',-1),Hoehenruder_L=('e',-1),Seitenruder=('r',-1))),
+ 'vektor7':dict(pivot=(406,0,-5),ctl=r'^(Querruder|Hoehenruder|Seitenruder|Riegel)',mat={'Haube':'dunkel','Kufe_R':'dunkel','Kufe_L':'dunkel','Impeller':'dunkel','Rotor':'motor','CFK_Rohr':'dunkel','Akku':'dunkel','Regler':'dunkel','Empfaenger':'dunkel','Servo_Hoehe':'dunkel','Servo_Seite':'dunkel','Servo_Quer_R':'dunkel','Servo_Quer_L':'dunkel'},duenn=r'^(Fluegel_|HLW|SLW)',git=(38,1.8),prop=[],spin=0,
+   schar={'Querruder_R':((471.32,201.5,-29.39),(.17363,.98481,-.00228)),'Querruder_L':((471.32,-201.5,-29.39),(-.17363,.98481,.00228)),'Seitenruder':((770.96,0,56),(.36597,0,.93063)),**{'Hoehenruder_'+n:((817.88,0,31.28),(0,1,0)) for n in ('innen_R','innen_L','aussen_R','aussen_L')}},vz=dict(Querruder_R=('a',-1),Querruder_L=('a',1),Seitenruder=('r',-1),**{'Hoehenruder_'+n:('e',-1) for n in ('innen_R','innen_L','aussen_R','aussen_L')}))}
 def modell(mid,glut=.4,stehend=False,scheiben=True):
     M=stoffe(glut);M['glas']=stoff('glas',(.012,.014,.018),.06)
     if mid=='bf1':
