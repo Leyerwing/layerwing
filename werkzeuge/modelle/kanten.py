@@ -1,10 +1,10 @@
 """Kantenlinien der Modelle durchkämmen.  kanten.py bf1 busch f2 c160 vl3 vektor7
-   In data/<modell>.json liegen neben den Netzen feine Linien für Stöße, Klappen und Ruder. Aus der Verschneidung der Druckteile bleiben dort auch tausende
+   In den feinen Netzen (<modell>.json, nicht öffentlich) liegen neben den Netzen feine Linien für Stöße, Klappen und Ruder. Aus der Verschneidung der Druckteile bleiben dort auch tausende
    winzige Kanten übrig, die im Bild wie Gekritzel aussehen. Behalten wird eine Kante nur, wenn beide Nachbarflächen groß genug sind und sie zu einem langen Zug gehört.
    Zweimal angewendet ändert sich nichts mehr."""
 import json,base64,zlib,sys,os,numpy as np
 from collections import defaultdict
-D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','data')
+D=os.environ.get('FEIN') or sys.exit('FEIN=<privater Ordner mit den feinen Netzen> setzen')
 def lies(m):
     X=json.load(open(os.path.join(D,m+'.json')));b=zlib.decompress(base64.b64decode(X['d']));at=0;T=[]
     for row in X['h']:

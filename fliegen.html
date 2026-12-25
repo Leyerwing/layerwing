@@ -277,7 +277,7 @@ const K=.01;                       /* Maßstab: eine Einheit in der Welt sind 10
 
 /* Modelle: Schwerpunkt (x, z in mm), Ruderachsen und Luftschrauben wie in der 3D-Ansicht der Startseite, dazu Flugwerte: um wie viel früher eine Fläche abreißt, wie viel Auftrieb danach bleibt, härtestes Aufsetzen ohne Bruch (ohne Flughilfe), Abreißgeschwindigkeit, Höchstfahrt, Schub zu Gewicht, Roll- und Gierrate, Drehmoment der Luftschraube, Eigenstabilität um die Längsachse */
 const PLANES=[
- {id:'bf1',name:'BF1',txt:'748 mm Spannweite, 730 g (berechnet)',pivot:[153,35],kipp:0.01,rest:0.76,hart:3.1,vS:16,vMax:68,twr:.85,roll:3.6,yaw:1.1,tq:.22,dih:.3,ar:7.5,wo:.008,wash:1,
+ {id:'bf1',name:'BF1',txt:'748 mm Spannweite, 730 g (berechnet)',pivot:[153,35],auge:83.5,kipp:0.01,rest:0.76,hart:3.1,vS:16,vMax:68,twr:.85,roll:3.6,yaw:1.1,tq:.22,dih:.3,ar:7.5,wo:.008,wash:1,
   gear:{trv:.16,sag:.05,legs:[{t:'oleo',a:[42,0,-27],b:[38,0,-84],R:18,w:11,fork:1},{t:'bow',a:[186,20,-29],b:[190,100,-80],R:22,w:13,mir:1}]},
   HINGE:{Querruder_rechts:[[209.8,125-7*S5,30+7*C5],[0,C5,S5]],Querruder_links:[[209.8,-(125-7*S5),30+7*C5],[0,-C5,S5]],Ruder_rechts:[[477.3,10.95,20.66],[0,.8192,.5736]],Ruder_links:[[477.3,-10.95,20.66],[0,-.8192,.5736]]},
   CTL:/^(Querruder|Ruder)_/,MAT:{Motor_A2212:'dark'},props:[[80,-37,0,0,2,true]],
@@ -294,14 +294,14 @@ const PLANES=[
   CTL:/^(QR|HR)_/,MAT:{Motor:'dark',Spinner:'dark',Schiene_R:'dark',Schiene_L:'dark',Haube_Glas_Druck:'glass'},props:[[101.6,1124,0,0,2,false]],
   snd:{f0:72,f1:262,motors:1,detune:1,whine:5.03},
   controls:(set,r)=>{set('QR_R',-r.da);set('QR_L',r.da);set('HR_R',-r.de);set('HR_L',-r.de)}},
- {id:'c160',name:'C-160',txt:'1.369 mm Spannweite, 1.690 g (berechnet)',ramp:'Heckklappe',open:/^(Rumpf_[345]|Heckklappe)$/,pivot:[461,35],kipp:0.014,rest:0.7,hart:2.7,vS:20,vMax:75,twr:.66,roll:2.3,yaw:.9,tq:0,dih:.25,ar:9,wo:.012,wash:.5,
+ {id:'c160',name:'C-160',txt:'1.369 mm Spannweite, 1.690 g (berechnet)',ramp:'Heckklappe',pivot:[461,35],kipp:0.014,rest:0.7,hart:2.7,vS:20,vMax:75,twr:.66,roll:2.3,yaw:.9,tq:0,dih:.25,ar:9,wo:.012,wash:.5,
   gear:{retract:1,trv:.14,sag:.05,legs:[{t:'oleo',a:[112,0,-62],b:[112,0,-86],R:18,w:9,twin:9,fold:['y',1.5]},{t:'oleo',a:[440,74,-66],b:[440,74,-82],R:22,w:13,lift:30,mir:1},{t:'oleo',a:[512,74,-66],b:[512,74,-82],R:22,w:13,lift:30,mir:1}]},
   HINGE:{Heckklappe:[[706.67,0,-35.33],[0,1,0]],Hoehenruder_L:[[981.33,-60,42.67],[0,1,0]],Hoehenruder_R:[[981.33,60,42.67],[0,1,0]],Querruder_L:[[535,-488,81.3],[.0022,.99954,-.0303]],Querruder_R:[[535,488,81.3],[.0022,.99954,.0303]],Seitenruder:[[985.07,0,56.67],[.3098,0,.9508]]},
   CTL:/^(Querruder|Hoehenruder|Seitenruder)/,MAT:{Motor_R:'dark',Motor_L:'dark',Regler_R:'dark',Servo_Quer_R:'dark',Regler_L:'dark',Servo_Quer_L:'dark',Servo_Hoehe:'dark',Servo_Seite:'dark',Servo_Heckklappe:'dark',Empfaenger:'dark',Akku:'dark'},
   props:[[101.6,299.5,180,45,2,false],[101.6,299.5,-180,45,2,false]],
   snd:{f0:46,f1:150,motors:2,detune:1.034,whine:3.02},
   controls:(set,r)=>{set('Querruder_R',-r.da);set('Querruder_L',r.da);set('Hoehenruder_R',-r.de);set('Hoehenruder_L',-r.de);set('Seitenruder',-r.dr)}},
- {id:'vl3',name:'VL3',txt:'1.200 mm Spannweite, 995 g (berechnet)',pivot:[324,-18],kipp:0.017,rest:0.64,hart:2.8,vS:15,vMax:80,twr:.85,roll:3.4,yaw:1,tq:.2,dih:.22,ar:7.4,wo:.012,wash:1,
+ {id:'vl3',name:'VL3',txt:'1.200 mm Spannweite, 995 g (berechnet)',pivot:[324,-18],auge:183.5,kipp:0.017,rest:0.64,hart:2.8,vS:15,vMax:80,twr:.85,roll:3.4,yaw:1,tq:.2,dih:.22,ar:7.4,wo:.012,wash:1,
   gear:{retract:1,trv:.2,sag:.07,legs:[{t:'oleo',a:[104,0,-48],b:[98,0,-104],R:24,w:13,fork:1,fold:['y',-1.5]},{t:'oleo',a:[372,125,-50],b:[374,150,-98],R:30,w:15,fold:['x',1.5],mir:1}]},
   HINGE:{Querruder_R:[[393.35,484.07,-18.05],[-0.0563,0.9967,0.058]],Querruder_L:[[393.35,-484.07,-18.05],[0.0563,0.9967,-0.058]],Hoehenruder_R:[[836.0,105.0,5.41],[0.0,1.0,-0.0047]],Hoehenruder_L:[[836.0,-105.0,5.41],[-0.0,1.0,0.0047]],Seitenruder:[[831.67,-4.43,100.75],[0.3465,0.0183,0.9379]]},
   CTL:/^(Querruder|Hoehenruder|Seitenruder)/,MAT:{Motor:'dark',Spinner:'dark',Haube:'glass',Akku:'dark',Regler:'dark',Empfaenger:'dark',Servo_Hoehe:'dark',Servo_Seite:'dark',Servo_Quer_R:'dark',Servo_Quer_L:'dark'},props:[[114.3,30,0,0,2,false]],
@@ -1670,8 +1670,8 @@ async function decode(X){
     const pos=new Float32Array(nv*3);for(let i=0;i<pos.length;i++)pos[i]=q[i]*X.q;
     const idx=new Uint16Array(buf.slice(at,at+nt*6));at+=nt*6;
     /* manche Teile sind mit der Innenseite nach außen gespeichert: dann sähe man in das Teil hinein, und es läge im eigenen Schatten.
-       Das Vorzeichen des umschlossenen Volumens verrät es; solche Teile werden umgestülpt. */
-    {let vol=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<pos.length;i+=3){x0=Math.min(x0,pos[i]);x1=Math.max(x1,pos[i]);y0=Math.min(y0,pos[i+1]);y1=Math.max(y1,pos[i+1]);z0=Math.min(z0,pos[i+2]);z1=Math.max(z1,pos[i+2])}
+       Das Vorzeichen des umschlossenen Volumens verrät es; solche Teile werden umgestülpt. Steht r in der Datei, ist schon alles richtig herum. */
+    if(!X.r){let vol=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<pos.length;i+=3){x0=Math.min(x0,pos[i]);x1=Math.max(x1,pos[i]);y0=Math.min(y0,pos[i+1]);y1=Math.max(y1,pos[i+1]);z0=Math.min(z0,pos[i+2]);z1=Math.max(z1,pos[i+2])}
      const cx=(x0+x1)/2,cy=(y0+y1)/2,cz=(z0+z1)/2;
      for(let t=0;t<idx.length;t+=3){const a=idx[t]*3,b=idx[t+1]*3,c=idx[t+2]*3,ax=pos[a]-cx,ay=pos[a+1]-cy,az=pos[a+2]-cz,bx=pos[b]-cx,by=pos[b+1]-cy,bz=pos[b+2]-cz,qx=pos[c]-cx,qy=pos[c+1]-cy,qz=pos[c+2]-cz;vol+=ax*(by*qz-bz*qy)+ay*(bz*qx-bx*qz)+az*(bx*qy-by*qx)}
      if(vol/6<-.01*(x1-x0)*(y1-y0)*(z1-z0)){for(let t=0;t<idx.length;t+=3){const k=idx[t+1];idx[t+1]=idx[t+2];idx[t+2]=k}}}
@@ -1714,15 +1714,16 @@ function lampen(fit,list){if(!LED.geo){LED.geo=new T.SphereGeometry(1,14,10)}
   fragmentShader:`varying vec2 vU;varying vec3 vC;void main(){float r=dot(vU,vU);if(r>1.0)discard;float a=1.0-r;gl_FragColor=vec4(vC*a*a*a,1.0);}`}));m.frustumCulled=false;m.renderOrder=5;m.userData.lamp=true;fit.add(m);return m}
 async function build(def){
   if(cache[def.id])return cache[def.id];
-  const r=await fetch('/data/'+def.id+'.json');if(!r.ok)throw new Error('Modell '+def.id+': '+r.status);
+  const r=await fetch('/data/'+def.id+'.json?v=2');if(!r.ok)throw new Error('Modell '+def.id+': '+r.status);
   const list=await decode(await r.json());
   const fit=new T.Group();fit.matrixAutoUpdate=false;
   fit.matrix.copy(BASIS).multiply(new T.Matrix4().makeScale(K,K,K)).multiply(new T.Matrix4().makeTranslation(-def.pivot[0],0,-def.pivot[1]));
   /* Glatter, seidig glänzender Druck: der Himmel spiegelt sich flach gesehen deutlich. Die Flächen liegen etwas hinter den Kantenlinien, die Ruder vor der Fläche. */
-  const L=LACK[def.id],body=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.52,clearcoat:.28,clearcoatRoughness:.3,envMap:ENV,envMapIntensity:.5,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}),ctl=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.52,clearcoat:.28,clearcoatRoughness:.3,envMap:ENV,envMapIntensity:.45,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),lineMat=new T.LineBasicMaterial({color:0x4A4946,transparent:true,opacity:.3});      /* Ruder liegen sauber vor der Fläche, statt mit ihr zu flimmern */
+  /* Die Netze sind nur eine Haut mit offenen Taschen: beide Seiten zeichnen, sonst sähe man durch eine Öffnung hindurch in den Himmel */
+  const L=LACK[def.id],body=new T.MeshPhysicalMaterial({side:T.DoubleSide,shadowSide:T.BackSide,color:0xffffff,roughness:.52,clearcoat:.28,clearcoatRoughness:.3,envMap:ENV,envMapIntensity:.5,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}),ctl=new T.MeshPhysicalMaterial({side:T.DoubleSide,shadowSide:T.BackSide,color:0xffffff,roughness:.52,clearcoat:.28,clearcoatRoughness:.3,envMap:ENV,envMapIntensity:.45,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),lineMat=new T.LineBasicMaterial({color:0x4A4946,transparent:true,opacity:.3});      /* Ruder liegen sauber vor der Fläche, statt mit ihr zu flimmern */
   /* die Linien ein Haar zur Kamera hin ziehen, sonst verschwinden sie stückweise in der Fläche */
   lineMat.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nmvPosition.xyz*=0.9982;gl_Position=projectionMatrix*mvPosition;')};
-  const M0={},parts=[],hinge={},box=new T.Box3(),wheels=[],bodyIn=body.clone(),acc=ctl.clone();bodyIn.side=T.DoubleSide;for(const [,g] of list)box.union(g.boundingBox);
+  const M0={},parts=[],hinge={},box=new T.Box3(),wheels=[],acc=ctl.clone();for(const [,g] of list)box.union(g.boundingBox);
   const LU={uPa:{value:HEXL(filOf(L.a))},uPb:{value:HEXL(filOf(L.b))},uBnc:BNC.u,uYm:{value:(box.max.y+box.min.y)/2},uDn:{value:def.duenn||[34,1]}};
   const paintJob=(m,kind)=>{m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,LU);
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 aLy;varying vec3 vMp,vMn,vLy,vLv,vLw;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMp=position;vMn=normal;vLy=aLy;vLv=normalMatrix*aLy;').replace('#include <project_vertex>','#include <project_vertex>\nvLw=(modelMatrix*vec4(transformed,1.0)).xyz;');
@@ -1743,9 +1744,9 @@ async function build(def){
      #endif
      }`);
     sh.fragmentShader=f};keepSharp(m,'lack'+kind)};
-  paintJob(body,'body');paintJob(bodyIn,'body');paintJob(ctl,'ctl');paintJob(acc,'acc');ENVM.push(body,bodyIn,ctl,acc);
+  paintJob(body,'body');paintJob(ctl,'ctl');paintJob(acc,'acc');ENVM.push(body,ctl,acc);
   for(const [name,g] of list){
-    const mesh=new T.Mesh(g,def.MAT[name]==='glass'?matGlass:def.MAT[name]==='accent'?acc:def.MAT[name]?matDark:def.CTL.test(name)?ctl:def.open&&def.open.test(name)?bodyIn:body),outer=new T.Group(),holder=new T.Group();mesh.castShadow=mesh.receiveShadow=true;
+    const mesh=new T.Mesh(g,def.MAT[name]==='glass'?matGlass:def.MAT[name]==='accent'?acc:def.MAT[name]?matDark:def.CTL.test(name)?ctl:body),outer=new T.Group(),holder=new T.Group();mesh.castShadow=mesh.receiveShadow=true;
     {const b=g.boundingBox,s=[b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z],k=s.indexOf(Math.max(...s)),n=g.attributes.position.count,a=new Int8Array(n*3);for(let i=0;i<n;i++)a[i*3+k]=1;g.setAttribute('aLy',new T.BufferAttribute(a,3))}      /* gedruckt wird stehend: die Schichten liegen quer zur längsten Seite */
     const H=def.HINGE[name];
     const c=g.boundingBox.getCenter(new T.Vector3());outer.position.copy(c);        /* Drehpunkt für Trümmer: die Mitte des Teils */
@@ -1787,8 +1788,8 @@ async function build(def){
     for(let k=0;k<61;k++){const a=(k-30)*.05236,v=dx*Math.sin(a)-dz*Math.cos(a);if(v>lowT[k])lowT[k]=v;if(v>lowM[k])lowM[k]=v}}}
   /* Bordkamera: ein Viertel der Nasenlänge vor dem Schwerpunkt, knapp über dem höchsten Punkt des Rumpfs dort und davor */
   const augeX=def.pivot[0]-(def.pivot[0]-box.min.x)*.25;let hNah=-1e9,hVorn=-1e9;
-  for(const [,g] of list){const q=g.attributes.position;for(let i=0;i<q.count;i++){if(Math.abs(q.getY(i))>60)continue;const x=q.getX(i),z=q.getZ(i);if(x>augeX+50)continue;if(z>hVorn)hVorn=z;if(x>augeX-170&&z>hNah)hNah=z}}
-  const auge=Math.max(hNah+78,hVorn+42)-def.pivot[1];
+  for(const [n,g] of list){if(/^(Fluegel|W\d)/.test(n))continue;const q=g.attributes.position;for(let i=0;i<q.count;i++){if(Math.abs(q.getY(i))>60)continue;const x=q.getX(i),z=q.getZ(i);if(x>augeX+50)continue;if(z>hVorn)hVorn=z;if(x>augeX-170&&z>hNah)hNah=z}}
+  const auge=def.auge||Math.max(hNah+78,hVorn+42)-def.pivot[1];
   const lowAt=a=>{const f=clamp(a/.05236+30,0,60),i=Math.min(59,Math.floor(f));return (lowT[i]+(lowT[i+1]-lowT[i])*(f-i))*K+.02};
   const hullAt=a=>{const f=clamp(a/.05236+30,0,60),i=Math.min(59,Math.floor(f));return (lowM[i]+(lowM[i+1]-lowM[i])*(f-i))*K};
   let aTail=.1;while(aTail<.3&&lowAt(aTail+.01)<=lowAt(0)+.1)aTail+=.01;      /* ab diesem Winkel setzt am Boden das Heck auf */

@@ -1597,7 +1597,7 @@ const SCHAU=(()=>{
   $('#punkte').innerHTML=FARBEN.map(f=>`<button type="button" data-f="${f[0]}" style="--c:${f[2]}" aria-label="${f[1]}" title="${f[1]}" aria-pressed="false"></button>`).join('');
   const malen=()=>{const c=gewaehlt(cur);document.querySelectorAll('#punkte button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===c[was]));if(S)S.farbe(wert(c[0]),wert(c[1]))};
   const skript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error(src));document.head.appendChild(s)});
-  const bereit=()=>laden||(laden=(async()=>{try{if(!window.THREE)await skript('/vendor/three.min.js');await skript('/schauraum.js');
+  const bereit=()=>laden||(laden=(async()=>{try{if(!window.THREE)await skript('/vendor/three.min.js');await skript('/schauraum.js?v=2');
     S=window.LWSchau($('#schau3d'),{teil:(n,x,y)=>{if(!n){teil.classList.remove('an');return}teil.textContent=n;const w=buehne.clientWidth,b=teil.offsetWidth;teil.style.transform=`translate(${Math.max(8,Math.min(w-b-8,x+14))}px,${Math.max(8,y-38)}px)`;teil.classList.add('an')}});window.__schau=S}catch(e){laden=null;throw e}})());
   const stellen=v=>{regler.value=v;regler.style.setProperty('--w',v+'%')};
   async function rein(){
