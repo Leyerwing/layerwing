@@ -982,6 +982,7 @@ const FRUEH=(()=>{const k=document.getElementById('film'),n=FILMART.hoch.matches
 
   <h3>8. Online-Widerrufsfunktion</h3>
   <p>Wenn du über die Schaltfläche „Vertrag widerrufen“ einen Widerruf erklärst, verarbeiten wir deinen Namen, die Bestellnummer und deine E-Mail-Adresse. Wir nutzen diese Daten nur, um den Widerruf deiner Bestellung zuzuordnen, ihn zu bearbeiten und dir den Eingang zu bestätigen (Art. 6 Abs. 1 lit. c DSGVO). Die Daten werden zusammen mit den Bestellunterlagen aufbewahrt und nach Ablauf der gesetzlichen Fristen gelöscht.</p>
+  <p>Für den Versand der Eingangsbestätigung nutzen wir EmailJS (EmailJS Pte. Ltd., Singapur). Erst wenn du auf „Widerruf bestätigen“ klickst, werden deine Angaben, der Zeitpunkt und technisch bedingt deine IP-Adresse an EmailJS übertragen. EmailJS verarbeitet diese Daten in unserem Auftrag auf Servern in den USA; Grundlage der Übermittlung sind nach Angaben des Anbieters die EU-Standardvertragsklauseln. Die Angaben aus dem Formular werden dort nicht im Versandverlauf gespeichert. Die E-Mails laufen über unser Postfach bei der INWX GmbH, Deutschland; eine Kopie wird an unser Postfach bei WEB.DE weitergeleitet.</p>
 
   <h3>9. Speicherdauer</h3>
   <p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck nötig ist. Rechnungen und Buchungsbelege müssen wir nach Handels- und Steuerrecht aufbewahren, in der Regel acht Jahre (§ 147 AO).</p>
@@ -1086,7 +1087,7 @@ const FRUEH=(()=>{const k=document.getElementById('film'),n=FILMART.hoch.matches
   <a class="back" href="#top">← Zurück zum Shop</a>
   <h2>Vertrag widerrufen</h2>
   <p class="stand">Online-Widerrufsfunktion</p>
-  <p>Hier kannst du den Widerruf eines Kaufvertrags erklären. Wir brauchen nur die Angaben, mit denen wir deine Bestellung finden. Beim Absenden öffnet sich dein E-Mail-Programm mit einer fertigen Nachricht an info@layerwing.de. Wir bestätigen dir den Eingang per E-Mail.</p>
+  <p>Hier kannst du den Widerruf eines Kaufvertrags erklären. Wir brauchen nur die Angaben, mit denen wir deine Bestellung finden. Mit „Widerruf bestätigen“ geht deine Erklärung direkt an uns. Du bekommst sofort eine E-Mail, die den Eingang mit Inhalt, Datum und Uhrzeit bestätigt.</p>
   <p>Bitte beachte: Hast du beim Kauf dem sofortigen Download zugestimmt, ist das Widerrufsrecht mit Bereitstellung der Dateien erloschen (siehe <a href="#widerruf">Widerrufsbelehrung</a>).</p>
   <form class="wd-form" id="wd-form" novalidate>
     <label for="wd-name">Name<input id="wd-name" type="text" autocomplete="name" required></label>
@@ -1794,9 +1795,24 @@ document.addEventListener('submit',e=>{
   else if(!m.value||!m.checkValidity())msg='Bitte gib eine gültige E-Mail-Adresse für die Eingangsbestätigung an.';
   if(msg){err.textContent=msg;err.hidden=false;return}
   err.hidden=true;
-  const body=`Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über den Kauf der folgenden Dateien.\n\nName: ${n.value.trim()}\nBestellnummer: ${o.value.trim()}\nE-Mail: ${m.value.trim()}\nDatum: ${new Date().toLocaleDateString('de-DE')}`;
-  location.href='mailto:info@layerwing.de?subject='+encodeURIComponent('Widerruf Bestellung '+o.value.trim())+'&body='+encodeURIComponent(body);
-  $('#wd-result').innerHTML=`<div class="notice"><strong>Fast fertig</strong>Dein E-Mail-Programm hat sich mit dem Widerruf geöffnet. Bitte schick die Nachricht ab. Falls sich nichts geöffnet hat, schreib einfach an info@layerwing.de.</div>`;
+  const btn=e.target.querySelector('button[type=submit]'),res=$('#wd-result');
+  if(btn.disabled)return;
+  const name=n.value.trim(),best=o.value.trim(),mail=m.value.trim();
+  const zeit=new Date().toLocaleString('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' Uhr (deutsche Zeit)';
+  const melde=(titel,text)=>{const d=document.createElement('div'),t=document.createElement('strong');d.className='notice';d.setAttribute('role','status');t.textContent=titel;d.append(t,text);res.replaceChildren(d);return d};
+  btn.disabled=true;btn.textContent='Wird gesendet';res.replaceChildren();
+  /* Versand über EmailJS: Eingangsbestätigung an den Kunden, Kopie an info@layerwing.de. Der Schlüssel ist öffentlich. */
+  const ab=new AbortController(),uhr=setTimeout(()=>ab.abort(),20000);
+  fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},signal:ab.signal,
+    body:JSON.stringify({service_id:'service_u4pwzgh',template_id:'template_z1fxpr1',user_id:'Bej6P57O-M1eLyLDm',template_params:{name,bestellnummer:best,email:mail,zeitpunkt:zeit}})})
+  .then(a=>{if(!a.ok)throw new Error(a.status);
+    melde('Dein Widerruf ist abgeschickt','Eingegangen am '+zeit+'. Die Bestätigung geht an '+mail+'. Schau auch im Spam-Ordner nach, falls sie nicht gleich ankommt.');
+    e.target.reset();
+  }).catch(()=>{
+    const text='Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über den Kauf der folgenden digitalen Dateien.\n\nName: '+name+'\nBestellnummer: '+best+'\nE-Mail: '+mail+'\nZeitpunkt: '+zeit;
+    const d=melde('Das Senden hat nicht geklappt','Dein Widerruf wurde wahrscheinlich nicht übermittelt. Bitte versuch es noch einmal oder schick ihn uns per E-Mail: ');
+    const a=document.createElement('a');a.href='mailto:info@layerwing.de?subject='+encodeURIComponent('Widerruf Bestellung '+best)+'&body='+encodeURIComponent(text);a.textContent='Widerruf als E-Mail an info@layerwing.de öffnen';d.append(a);
+  }).finally(()=>{clearTimeout(uhr);btn.disabled=false;btn.textContent='Widerruf bestätigen'});
 });
 document.addEventListener('keydown',e=>{
   if($('#modal').hidden)return;
