@@ -7,7 +7,8 @@ Damit sind die Bilder in `images/spiel`, die Kacheln und der Film entstanden. Da
 | `himmel` | `himmel-heiter`, `himmel-dramatisch`, `himmel-klar` | `gcc -O3 -march=native -ffast-math -fopenmp wolken.c -lm -o wolken`, dann je Himmel `./wolken heiter 4096 1024 heiter.raw`, zuletzt `python3 enc.py` |
 | `pflanzen` | `laub`: Zweige, Blätter, Gras und Feldfrüchte. `boden`: zwölf Böden aus der Nähe. `haus`: Ansichten der Modellflughalle | erst in Blender rechnen, dann packen und zur Tafel zusammensetzen, siehe unten |
 | `rauch` | `rauch`: acht Rauchballen | `gcc -O3 -march=native -ffast-math -fopenmp puff.c -lm -o puff && ./puff`, dann `python3 enc.py` |
-| `modelle` | die feinen Linien an Stößen und Rudern in `data/*.json` | `python3 kanten.py bf1 busch f2 c160 vl3`, nach jedem neuen Modell |
+| `modelle` | die feinen Linien an Stößen und Rudern in `data/*.json` | `python3 kanten.py bf1 busch f2 c160 vl3 vektor7`, nach jedem neuen Modell |
+| `modelle` | `data/vektor7.json` aus den STL-Dateien und der `plan.json` der Konstruktion | `python3 druckteile.py <stl-Ordner> <plan.json> ../../data/vektor7.json`, dann `kanten.py vektor7`, zuletzt `druckteile.py ordnen ../../data/vektor7.json` |
 
 Die Filme der Startseite (`index.html`), die Kacheln der Plätze und das Vorschaubild `images/fliegen/teilen.jpg` entstehen in [startfilme](startfilme/LIESMICH.md), die übrigen Standbilder in [bilder](bilder/LIESMICH.md).
 

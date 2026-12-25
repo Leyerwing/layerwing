@@ -89,9 +89,9 @@ body{--leg:0px}.con{--leg:48px}
 .titel h1{font-size:clamp(3rem,7.4vw,6.4rem);font-weight:700;line-height:.95;letter-spacing:-.045em}
 .titel p{margin-top:8px;font-size:17px;font-weight:500}
 .blatt{max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;padding:18px max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) var(--rand);background:var(--tafel)}
-.wahlen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:clamp(20px,3vw,48px);align-items:end}
+.wahlen{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr) auto;gap:clamp(20px,3vw,48px);align-items:end}
 .wahlen h2{margin-bottom:8px;font-size:14px;font-weight:600;color:var(--leise)}
-.reihe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.reihe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#planes{grid-template-columns:repeat(6,minmax(0,1fr))}
 .kachel{position:relative;display:flex;flex-direction:column;gap:7px;padding:0 0 9px;border:0;background:none;font-size:14px;font-weight:600;line-height:1.2;text-align:center;hyphens:manual}
 .kachel img{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:8px;object-fit:cover}
 #planes .kachel img{object-fit:contain;padding:5px;background:rgba(243,242,236,.08)}
@@ -147,19 +147,19 @@ body{--leg:0px}.con{--leg:48px}
  .con .pad{display:none}.con .hud{bottom:auto}
 }
 @media (max-width:1080px){
- .wahlen{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ab{grid-column:1/-1;grid-template-columns:auto auto auto;align-items:center;justify-content:start;gap:10px 22px}.gelb{width:auto}
+ .wahlen{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}.ab{grid-column:1/-1;grid-template-columns:auto auto auto;align-items:center;justify-content:start;gap:10px 22px}.gelb{width:auto}
 }
 @media (max-width:760px){
  .titel{padding-bottom:12px}.titel p{font-size:15px}
  .wahlen{grid-template-columns:minmax(0,1fr);gap:14px}
- .reihe{gap:6px}.kachel{font-size:12px;gap:5px;padding-bottom:7px}.kachel img{border-radius:7px}
+ .reihe{gap:6px}.kachel{font-size:12px;gap:5px;padding-bottom:7px}#planes .kachel{font-size:min(12px,3.1vw)}.kachel img{border-radius:7px}
  .ab{display:grid;grid-template-columns:1fr;justify-items:center;gap:6px;min-width:0}.gelb{width:100%}
  #mehr{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-height:560px){
  .titel h1{font-size:2.4rem}.titel{padding-bottom:8px}.titel p{display:none}
- .blatt{padding-top:12px}.wahlen{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:20px}.ab{grid-column:auto;grid-template-columns:1fr;min-width:170px;gap:4px;justify-items:center}.gelb{width:100%;min-height:46px}.ab .hilf{display:none}
- .kachel{font-size:12px;gap:4px;padding-bottom:6px}.kachel img{aspect-ratio:16/9}
+ .blatt{padding-top:12px}.wahlen{grid-template-columns:minmax(0,6fr) minmax(0,5fr) auto;gap:20px}.ab{grid-column:auto;grid-template-columns:1fr;min-width:170px;gap:4px;justify-items:center}.gelb{width:100%;min-height:46px}.ab .hilf{display:none}
+ .kachel,#planes .kachel{font-size:min(12px,1.36vw);gap:4px;padding-bottom:6px}.kachel img{aspect-ratio:16/9}
  .pad{width:128px;height:128px;bottom:max(28px,calc(env(safe-area-inset-bottom) + 10px))}.extra{bottom:calc(max(28px,env(safe-area-inset-bottom) + 10px) + 164px)}
 }
 @media (max-width:760px) and (pointer:fine){.note{top:78px}.uhr{top:128px}.extra,.con .extra{bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--leg) + 122px)}}
@@ -304,7 +304,15 @@ const PLANES=[
   HINGE:{Querruder_R:[[393.35,484.07,-18.05],[-0.0563,0.9967,0.058]],Querruder_L:[[393.35,-484.07,-18.05],[0.0563,0.9967,-0.058]],Hoehenruder_R:[[836.0,105.0,5.41],[0.0,1.0,-0.0047]],Hoehenruder_L:[[836.0,-105.0,5.41],[-0.0,1.0,0.0047]],Seitenruder:[[831.67,-4.43,100.75],[0.3465,0.0183,0.9379]]},
   CTL:/^(Querruder|Hoehenruder|Seitenruder)/,MAT:{Motor:'dark',Spinner:'dark',Haube:'glass',Akku:'dark',Regler:'dark',Empfaenger:'dark',Servo_Hoehe:'dark',Servo_Seite:'dark',Servo_Quer_R:'dark',Servo_Quer_L:'dark'},props:[[114.3,30,0,0,2,false]],
   snd:{f0:48,f1:160,motors:1,detune:1,whine:3.52},
-  controls:(set,r)=>{set('Querruder_R',-r.da);set('Querruder_L',r.da);set('Hoehenruder_R',-r.de);set('Hoehenruder_L',-r.de);set('Seitenruder',-r.dr)}}
+  controls:(set,r)=>{set('Querruder_R',-r.da);set('Querruder_L',r.da);set('Hoehenruder_R',-r.de);set('Hoehenruder_L',-r.de);set('Seitenruder',-r.dr)}},
+ /* Vektor 7: der Impeller sitzt im Rumpf. Er dreht träger hoch als eine Luftschraube, bläst kein Ruder an und zieht nicht zur Seite, dafür läuft das Modell schnell.
+    Am echten Modell sind Kufen unter dem Bauch; für die Bahn bekommt es ein Einziehfahrwerk. */
+ {id:'vektor7',name:'Vektor 7',kn:'Vektor\u00A07',txt:'968 mm Spannweite, 1.029 g',pivot:[406,-5],kipp:0.012,rest:0.72,hart:2.9,vS:18,vMax:104,twr:.74,lauf:[.8,.7],roll:4.2,yaw:.9,tq:0,dih:.14,ar:6.7,wo:.01,wash:0,duenn:[112,1],
+  gear:{retract:1,trv:.2,sag:.07,legs:[{t:'oleo',a:[156,0,-26],b:[150,0,-92],R:19,w:11,fork:1,fold:['y',-1.5]},{t:'oleo',a:[438,92,-34],b:[442,106,-94],R:23,w:13,fold:['x',1.5],mir:1}]},
+  HINGE:{Querruder_R:[[471.32,201.5,-29.39],[.17363,.98481,-.00228]],Querruder_L:[[471.32,-201.5,-29.39],[-.17363,.98481,.00228]],Hoehenruder_innen_R:[[817.88,0,31.28],[0,1,0]],Hoehenruder_innen_L:[[817.88,0,31.28],[0,1,0]],Hoehenruder_aussen_R:[[817.88,0,31.28],[0,1,0]],Hoehenruder_aussen_L:[[817.88,0,31.28],[0,1,0]],Seitenruder:[[770.96,0,56],[.36597,0,.93063]]},
+  CTL:/^(Querruder|Hoehenruder|Seitenruder|Riegel)/,MAT:{Haube:'glass',Impeller:'dark',Rotor:'dark',Kufe_R:'dark',Kufe_L:'dark',CFK_Rohr:'dark',Akku:'dark',Regler:'dark',Empfaenger:'dark',Servo_Hoehe:'dark',Servo_Seite:'dark',Servo_Quer_R:'dark',Servo_Quer_L:'dark'},props:[],
+  snd:{f0:120,f1:560,motors:1,detune:1,whine:2.01,rausch:2.6},
+  controls:(set,r)=>{set('Querruder_R',-r.da);set('Querruder_L',r.da);for(const n of ['innen_R','innen_L','aussen_R','aussen_L'])set('Hoehenruder_'+n,-r.de);set('Seitenruder',-r.dr)}}
 ];
 
 /* ---------- Bühne ---------- */
@@ -1642,7 +1650,7 @@ const BNC={u:{value:new T.Color(0,0,0)},t:new T.Color(),g:new T.Color(SC.pal[0])
    Gedruckt wird aus farbigem Filament: eine Farbe für Rumpf und Flächen, eine für die Ruder, beide frei wählbar. Die Haut ist dünn: Steht die Sonne dahinter,
    scheint sie durch, und man sieht das Gitter im Inneren. Ganz nah erkennt man die feinen Druckschichten. ---------- */
 const FIL=[['weiss','Weiß','#E3E0D8'],['grau','Lichtgrau','#A7ACB1'],['anthrazit','Anthrazit','#34373C'],['gelb','Gelb','#F4C61F'],['orange','Orange','#EE6C17'],['rot','Rot','#C5261C'],['blau','Blau','#1D59B4'],['hell','Himmelblau','#74B5E2'],['gruen','Grün','#2C8A4A'],['oliv','Oliv','#646A45']];
-const LACK={bf1:{a:'weiss',b:'gelb'},busch:{a:'weiss',b:'gelb'},f2:{a:'weiss',b:'gelb'},c160:{a:'weiss',b:'gelb'},vl3:{a:'weiss',b:'gelb'}};
+const LACK={bf1:{a:'weiss',b:'gelb'},busch:{a:'weiss',b:'gelb'},f2:{a:'weiss',b:'gelb'},c160:{a:'weiss',b:'gelb'},vl3:{a:'weiss',b:'gelb'},vektor7:{a:'weiss',b:'gelb'}};
 const HEXL=h=>new T.Color(h).convertSRGBToLinear(),filOf=id=>(FIL.find(f=>f[0]===id)||FIL[0])[2];
 const farben=id=>{const L=LACK[id];let a=L.a,b=L.b;try{const s=(localStorage.getItem('lw-fliegen-farbe-'+id)||'').split(',');if(FIL.some(f=>f[0]===s[0]))a=s[0];if(FIL.some(f=>f[0]===s[1]))b=s[1]}catch(e){}return [a,b]};
 /* Farben ins Modell geben */
@@ -1840,7 +1848,7 @@ function reset(){
   camYaw=Math.PI;camPos.set(S.pos.x,S.pos.y+6,S.pos.z+30);stumm();ZS.reset();
   if(P){S.rk=P.mounts.length;P.mounts.forEach(m=>{m.rocket.visible=true});RK.pool.forEach(r=>{r.on=false;r.g.visible=false});$('#b-fire').hidden=!S.rk;$('#b-fire').disabled=false;$('#i-r').textContent=S.rk;$('#b-ramp').hidden=!P.def.ramp;$('#b-ramp').setAttribute('aria-pressed','false')}
 }
-/* Auswahl unten im Bild: fünf Flugzeuge, fünf Plätze. Ein anderes Flugzeug steht sofort da, ein anderer Platz lädt die Seite neu */
+/* Auswahl unten im Bild: sechs Flugzeuge, fünf Plätze. Ein anderes Flugzeug steht sofort da, ein anderer Platz lädt die Seite neu */
 const wahl=(box,id,src,text,label,f)=>{const b=document.createElement('button'),im=new Image();b.type='button';b.className='kachel';b.dataset.id=id;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',label);im.src=src;im.alt='';im.width=480;im.height=300;im.decoding='async';b.append(im,text);b.addEventListener('click',()=>f(id));$(box).appendChild(b);return b};
 PLANES.forEach(p=>wahl('#planes',p.id,'/images/oben/'+p.id+'.webp',p.kn||p.name,p.name,id=>choose(id)));
 for(const id of ['felder','alpen','kueste','wueste','traeger'])wahl('#places',id,'/images/plaetze/'+id+'.webp',id==='traeger'?'Flugzeug\u00ADträger':SCENES[id].name,SCENES[id].name+': '+SCENES[id].sub,q=>{if(q===SID){start();return}$('#lade').textContent=SCENES[q].name+' lädt';ladeNeu(q)}).setAttribute('aria-pressed',id===SID);
@@ -2401,7 +2409,7 @@ function step(dt){
   if(touch.on||pad.act){inR=lerp(inR,r,kt);inP=lerp(inP,p,kt)}else{inR=ramp(inR,r,dt);inP=HI.an||p*inP<0||Math.abs(inP)<.45||!p?ramp(inP,p,dt):ramp(inP,p,dt*.42)}
   inY=touch.ron||pad.act?lerp(inY,y,kt):ramp(inY,y,dt);
   if(touch.thr!==null){if(pad.g)touch.thr=clamp(touch.thr+pad.g*.75*dt,0,1);S.thr=touch.thr}else S.thr=clamp(S.thr+((keys.w?1:0)-(keys.s?1:0)+pad.g)*.75*dt,0,1);
-  S.pw=lerp(S.pw,S.crashed?0:S.thr,1-Math.exp(-dt/(S.thr>S.pw?.32:.55)));      /* der Motor braucht einen Moment, bis er hochgedreht hat oder ausläuft */
+  {const h=d.lauf||[.32,.55];S.pw=lerp(S.pw,S.crashed?0:S.thr,1-Math.exp(-dt/(S.thr>S.pw?h[0]:h[1])))}      /* der Motor braucht einen Moment, bis er hochgedreht hat oder ausläuft */
   rockets(dt);
   if(S.crashed){S.crashed+=dt;
     const agl=S.pos.y-ground(S.pos.x,S.pos.z),px=d.pivot[0],pz=d.pivot[1];
@@ -2485,10 +2493,10 @@ function audioUpdate(dt){
   if(camMode===1||camMode===3){const dx=S.pos.x-cam.position.x,dy=S.pos.y-cam.position.y,dz=S.pos.z-cam.position.z,dist=Math.max(1,Math.hypot(dx,dy,dz));
     vol=clamp(1.15/(1+dist/70),.1,1);dop=clamp(1/(1+(S.vel.x*dx+S.vel.y*dy+S.vel.z*dz)/dist/240),.82,1.22)}
   const wob=1+.005*Math.sin(t*11.3)+.003*Math.sin(t*29.7);                 /* die Drehzahl steht nie ganz still */
-  SND.v.forEach((v,i)=>{const f=(q.f0+(q.f1-q.f0)*SND.rpm)*(i?q.detune:1)*dop*wob,on=i<q.motors?vol/Math.sqrt(q.motors):0,pl=(.012+.075*SND.rpm*SND.rpm)*on;
+  SND.v.forEach((v,i)=>{const f=(q.f0+(q.f1-q.f0)*SND.rpm)*(i?q.detune:1)*dop*wob,on=i<q.motors?vol/Math.sqrt(q.motors):0,ra=q.rausch||1,pl=(.012+.075*SND.rpm*SND.rpm)*on*ra;
     v.o.frequency.setTargetAtTime(f,t,.03);v.o2.frequency.setTargetAtTime(f*q.whine,t,.03);v.f.frequency.setTargetAtTime(380+1900*SND.rpm,t,.05);
-    v.g.gain.setTargetAtTime((.028+.085*SND.rpm)*on,t,.05);
-    v.lfo.frequency.setTargetAtTime(f,t,.03);v.pf.frequency.setTargetAtTime(700+1700*SND.rpm,t,.05);v.pg.gain.setTargetAtTime(pl,t,.05);v.ld.gain.setTargetAtTime(pl*.7,t,.05)});
+    v.g.gain.setTargetAtTime((.028+.085*SND.rpm)*on/ra,t,.05);
+    v.lfo.frequency.setTargetAtTime(f,t,.03);v.pf.frequency.setTargetAtTime((700+1700*SND.rpm)*(ra>1?1.5:1),t,.05);v.pg.gain.setTargetAtTime(pl,t,.05);v.ld.gain.setTargetAtTime(ra>1?0:pl*.7,t,.05)});
   const a=clamp(S.va/d.vMax,0,1.4);SND.wind.g.gain.setTargetAtTime(S.crashed?0:(a*a*.11+S.shake*.1)*vol,t,.1);SND.wind.f.frequency.setTargetAtTime(280+900*a-110*S.shake,t,.1);      /* über der Höchstgeschwindigkeit poltert die Strömung */
 }
 function boom(k){

@@ -13,8 +13,8 @@ Jeder Film hat 60 gerechnete Bilder je Sekunde und liegt so groß vor, dass er a
 | `spiel-…` | `spielfilm.py` | 648 | fünf Szenen aus dem Flugspiel, eine je Flugplatz |
 | `schluss-…` | `schluss_s` | 480 | hinter dem BF1 her über den Fluss in den Abend, Schleife von 8 s |
 
-Dazu kommen die fünf Druckplatten (`platte_1` bis `platte_5`, je 150 Bilder) und die Fotos der anderen Modelle (`foto_busch`, `foto_f2`, `foto_c160`, `foto_vl3`).
-Auch die Ansichten in den Datenblättern (zusammengebaut, zerlegt, Haube offen) kommen von hier: `szenen_blatt.py`, 15 Bilder in 2000 × 1375 vor demselben dunklen Grund.
+Dazu kommen die fünf Druckplatten (`platte_1` bis `platte_5`, je 150 Bilder) und die Fotos der anderen Modelle (`foto_busch`, `foto_f2`, `foto_c160`, `foto_vl3`, `foto_vektor7`).
+Auch die Ansichten in den Datenblättern (zusammengebaut, zerlegt, Haube offen) kommen von hier: `szenen_blatt.py`, 19 Bilder in 2000 × 1375 vor demselben dunklen Grund.
 
 ## Arbeitsordner
 

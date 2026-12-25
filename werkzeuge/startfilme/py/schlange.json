@@ -130,6 +130,16 @@
 "f": "exr"
 },
 {
+"n": "foto_vektor7",
+"b": 2400,
+"h": 1500,
+"s": 320,
+"von": 0,
+"bis": 0,
+"aus": "fs_vektor7",
+"f": "exr"
+},
+{
 "n": "blatt_bf1_gesamt",
 "b": 2000,
 "h": 1375,
@@ -277,6 +287,46 @@
 "von": 0,
 "bis": 0,
 "aus": "blatt_vl3_haube",
+"f": "alpha"
+},
+{
+"n": "blatt_vektor7_gesamt",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_vektor7_gesamt",
+"f": "alpha"
+},
+{
+"n": "blatt_vektor7_explosion",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_vektor7_explosion",
+"f": "alpha"
+},
+{
+"n": "blatt_vektor7_haube",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_vektor7_haube",
+"f": "alpha"
+},
+{
+"n": "blatt_vektor7_heck",
+"b": 2000,
+"h": 1375,
+"s": 256,
+"von": 0,
+"bis": 0,
+"aus": "blatt_vektor7_heck",
 "f": "alpha"
 },
 {

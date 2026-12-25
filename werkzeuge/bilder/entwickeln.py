@@ -28,7 +28,7 @@ def alles():
         a,q=lade(f'fertig/{n}.png',f'k-probe/{n}.png');print(n,q,raus(a,R+f'auslage/{n}.webp',84))
     a,q=lade('fertig/seite.png','o-probe/seite.png');print('seite',q,raus(a,R+'foto/seite.webp',84))
     M={}
-    for m in ('bf1','busch','f2','c160','vl3'):
+    for m in ('bf1','busch','f2','c160','vl3','vektor7'):
         a,q=lade(f'fertig/oben/{m}.png',f'o-probe/{m}.png');h,w=a.shape[:2]
         # der Schatten läuft zum Rand hin aus
         y,x=np.mgrid[0:h,0:w].astype(np.float32);r=np.minimum(np.minimum(x,w-1-x),np.minimum(y,h-1-y))/(.045*w);r=np.clip(r,0,1);r=r*r*(3-2*r);a=a.copy();a[...,3]=(a[...,3]*r).astype(np.uint8)

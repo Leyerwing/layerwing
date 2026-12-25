@@ -31,12 +31,12 @@ def bf1():
     """Standbild unter dem Bühnenfilm: genau sein erstes Bild"""
     a=lade(Q+'out/e_buehne/0000.png');webp(klein(a,1200,750),'foto/bf1-1200.webp');webp(a,'foto/bf1.webp',86)
 def foto():
-    for m in ('busch','f2','c160','vl3'):
+    for m in ('busch','f2','c160','vl3','vektor7'):
         d=TMP+'foto_'+m;subprocess.run([BP,(E('LW_PY') or HIER)+'entwickeln.py',Q+'out/fs_'+m,d,'0','foto','png16'],env=dict(os.environ,CPU='1'),check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);a=lade(d+'/0000.png');webp(a,f'foto/{m}.webp');webp(klein(a,1200,750),f'foto/{m}-1200.webp')
 def kacheln():
     for p in sorted(glob.glob(Q+'out/kacheln/*.jpg')):
         n=os.path.basename(p)[:-4];a=lade(p);webp(klein(a,960,540),f'plaetze/{n}-960.webp',80);webp(klein(a,480,270),f'plaetze/{n}.webp',80)
-DATEI={'bf1_gesamt':'bf1/bf1-gesamtansicht','bf1_hinten':'bf1/bf1-hinten','bf1_explosion':'bf1/bf1-explosionszeichnung','busch_gesamt':'buschflugzeug/buschflugzeug-gesamtansicht','busch_explosion':'buschflugzeug/buschflugzeug-explosionszeichnung','f2_gesamt':'f2/f2-gesamtansicht','f2_heck':'f2/f2-heckansicht','f2_explosion':'f2/f2-explosionszeichnung','c160_gesamt':'c160/c160-gesamtansicht','c160_explosion':'c160/c160-explosionszeichnung','c160_haube':'c160/c160-haube','c160_klappe':'c160/c160-heckklappe','vl3_gesamt':'vl3/vl3-gesamtansicht','vl3_explosion':'vl3/vl3-explosionszeichnung','vl3_haube':'vl3/vl3-haube'}
+DATEI={'bf1_gesamt':'bf1/bf1-gesamtansicht','bf1_hinten':'bf1/bf1-hinten','bf1_explosion':'bf1/bf1-explosionszeichnung','busch_gesamt':'buschflugzeug/buschflugzeug-gesamtansicht','busch_explosion':'buschflugzeug/buschflugzeug-explosionszeichnung','f2_gesamt':'f2/f2-gesamtansicht','f2_heck':'f2/f2-heckansicht','f2_explosion':'f2/f2-explosionszeichnung','c160_gesamt':'c160/c160-gesamtansicht','c160_explosion':'c160/c160-explosionszeichnung','c160_haube':'c160/c160-haube','c160_klappe':'c160/c160-heckklappe','vl3_gesamt':'vl3/vl3-gesamtansicht','vl3_explosion':'vl3/vl3-explosionszeichnung','vl3_haube':'vl3/vl3-haube','vektor7_gesamt':'vektor7/vektor7-gesamtansicht','vektor7_explosion':'vektor7/vektor7-explosionszeichnung','vektor7_haube':'vektor7/vektor7-haube','vektor7_heck':'vektor7/vektor7-heck'}
 def blaetter():
     """Ansichten der Datenblätter: durchsichtig gerechnet, auf den dunklen Grund der Galerie gesetzt"""
     from blattbild import mischen
