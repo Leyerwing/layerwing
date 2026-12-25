@@ -163,7 +163,7 @@ body{--leg:0px}.con{--leg:48px}
  .pad{width:128px;height:128px;bottom:max(28px,calc(env(safe-area-inset-bottom) + 10px))}.extra{bottom:calc(max(28px,env(safe-area-inset-bottom) + 10px) + 164px)}
 }
 @media (max-width:760px) and (pointer:fine){.note{top:78px}.uhr{top:128px}.extra,.con .extra{bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--leg) + 122px)}}
-@media (max-width:760px),(max-height:620px){.card.weit .titel{display:none}}
+@media (max-width:760px),(max-height:780px){.card.weit .titel{display:none}}
 @media (max-width:1180px) and (pointer:fine){.hud{grid-template-columns:96px 84px 96px}.hud svg{width:80px;height:80px}.wert b{font-size:28px}}
 </style>
 </head>
@@ -216,7 +216,7 @@ body{--leg:0px}.con{--leg:48px}
       <div><h2 id="or-h">Flugplatz</h2><div class="reihe" id="places" role="group" aria-labelledby="or-h"></div></div>
       <div class="ab">
         <button class="btn gelb" id="b-go" type="button">Losfliegen</button>
-        <p class="hilf only-keys"><kbd>W</kbd>Gas <kbd>A</kbd><kbd>D</kbd>Kurve <kbd id="k-zieh">↓</kbd>hoch</p>
+        <p class="hilf only-keys"><kbd>W</kbd>Gas <kbd id="k-l">←</kbd><kbd id="k-r">→</kbd><span id="t-kurve">rollen</span> <kbd id="k-zieh">↓</kbd><span id="t-zieh">ziehen</span></p>
         <p class="hilf only-touch">Links Gas geben, rechts steuern</p>
         <p class="hilf kon"><b>A</b>losfliegen</p>
         <button class="text" id="b-mehr" type="button" aria-expanded="false" aria-controls="mehr">Steuerung und Einstellungen</button>
@@ -228,29 +228,29 @@ body{--leg:0px}.con{--leg:48px}
         <h2>Steuerung</h2>
         <dl class="tasten only-keys">
           <dt><kbd>W</kbd><kbd>S</kbd></dt><dd>mehr und weniger Gas</dd>
-          <dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Seitenruder: zieht in eine flache Kurve, am Boden lenkst du damit</dd>
-          <dt><kbd id="k-hoch">↓</kbd><kbd id="k-runter">↑</kbd></dt><dd>Höhenruder: Nase hoch und runter. Hoch gehalten wird es ein Looping</dd>
-          <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Querruder: kurz gedrückt eine Kurve, gehalten eine Rolle</dd>
+          <dt><kbd>←</kbd><kbd>→</kbd></dt><dd id="t-quer"></dd>
+          <dt><kbd id="k-hoch">↓</kbd><kbd id="k-runter">↑</kbd></dt><dd id="t-hoehe"></dd>
+          <dt><kbd>A</kbd><kbd>D</kbd></dt><dd id="t-seite"></dd>
           <dt><kbd>C</kbd><kbd>R</kbd><kbd>M</kbd></dt><dd>Kamera wechseln, neu starten, Ton</dd>
           <dt><kbd>Leer</kbd></dt><dd>Rauchfahne an und aus</dd>
           <dt>Maus</dt><dd>ziehen dreht die Ansicht, das Rad holt heran</dd>
         </dl>
         <dl class="tasten only-touch">
           <dt>Links</dt><dd>hoch und runter ist Gas, es bleibt stehen. Seitlich ist das Seitenruder</dd>
-          <dt>Rechts</dt><dd id="t-pitch">nach unten ziehen hebt die Nase, seitlich geht es in die Kurve. Am Anschlag gehalten: Looping und Rolle</dd>
+          <dt>Rechts</dt><dd id="t-pitch"></dd>
         </dl>
         <p class="tipp"><span id="t-land"></span> Ein Xbox-Controller geht auch: anschließen und eine Taste drücken.</p>
       </div>
       <div>
         <h2>Einstellungen</h2>
         <div class="schalter">
-          <button type="button" id="b-hilf" aria-pressed="true">Flughilfe</button>
+          <button type="button" id="b-hilf" aria-pressed="false">Flughilfe</button>
           <button type="button" id="b-snd" aria-pressed="true">Ton</button>
           <button type="button" id="b-rund" aria-pressed="false">Rundkurs mit Toren</button>
           <button type="button" id="b-inv" aria-pressed="false">Hoch und runter tauschen</button>
           <button type="button" id="b-full" aria-pressed="false" class="only-touch" hidden>Vollbild</button>
         </div>
-        <p class="tipp">Mit Flughilfe fliegt das Flugzeug geradeaus, sobald du loslässt, fängt sich vor dem Boden ab und setzt weich auf. Ohne machst du alles selbst.</p>
+        <p class="tipp">Ohne Flughilfe steuerst du alles selbst, nichts richtet sich von allein auf. Mit Flughilfe fliegt das Flugzeug geradeaus, sobald du loslässt, und fängt sich vor dem Boden ab.</p>
         <div class="farben"><span>Rumpf und Flügel</span><div id="fil-a" role="group" aria-label="Farbe von Rumpf und Flügeln"></div><span>Ruder</span><div id="fil-b" role="group" aria-label="Farbe der Ruder"></div></div>
       </div>
     </div>
@@ -273,33 +273,33 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, sstep=(a,b,x)=>{con
 const C5=Math.cos(5*Math.PI/180), S5=Math.sin(5*Math.PI/180);
 const K=.01;                       /* Maßstab: eine Einheit in der Welt sind 10 cm, die Modelle sind also maßstäblich zum Platz */
 
-/* Modelle: Schwerpunkt (x, z in mm), Ruderachsen und Luftschrauben wie in der 3D-Ansicht der Startseite, dazu Flugwerte: Abreißgeschwindigkeit, Höchstfahrt, Schub zu Gewicht, Roll- und Gierrate, Drehmoment der Luftschraube, Eigenstabilität um die Längsachse */
+/* Modelle: Schwerpunkt (x, z in mm), Ruderachsen und Luftschrauben wie in der 3D-Ansicht der Startseite, dazu Flugwerte: um wie viel früher eine Fläche abreißt, wie viel Auftrieb danach bleibt, härtestes Aufsetzen ohne Bruch (ohne Flughilfe), Abreißgeschwindigkeit, Höchstfahrt, Schub zu Gewicht, Roll- und Gierrate, Drehmoment der Luftschraube, Eigenstabilität um die Längsachse */
 const PLANES=[
- {id:'bf1',name:'BF1',txt:'748 mm Spannweite, 730 g',pivot:[153,35],vS:16,vMax:68,twr:.85,roll:3.6,yaw:1.1,tq:.22,dih:.3,ar:7.5,wo:.008,wash:1,
+ {id:'bf1',name:'BF1',txt:'748 mm Spannweite, 730 g',pivot:[153,35],kipp:0.01,rest:0.76,hart:3.1,vS:16,vMax:68,twr:.85,roll:3.6,yaw:1.1,tq:.22,dih:.3,ar:7.5,wo:.008,wash:1,
   gear:{trv:.16,sag:.05,legs:[{t:'oleo',a:[42,0,-27],b:[38,0,-84],R:18,w:11,fork:1},{t:'bow',a:[186,20,-29],b:[190,100,-80],R:22,w:13,mir:1}]},
   HINGE:{Querruder_rechts:[[209.8,125-7*S5,30+7*C5],[0,C5,S5]],Querruder_links:[[209.8,-(125-7*S5),30+7*C5],[0,-C5,S5]],Ruder_rechts:[[477.3,10.95,20.66],[0,.8192,.5736]],Ruder_links:[[477.3,-10.95,20.66],[0,-.8192,.5736]]},
   CTL:/^(Querruder|Ruder)_/,MAT:{Motor_A2212:'dark'},props:[[80,-37,0,0,2,true]],
   snd:{f0:56,f1:188,motors:1,detune:1,whine:4.02},
   controls:(set,r)=>{set('Querruder_rechts',-r.da);set('Querruder_links',-r.da);set('Ruder_rechts',-(r.de+r.dr));set('Ruder_links',r.de-r.dr)}},
- {id:'busch',name:'Buschflugzeug',kn:'Busch\u00ADflugzeug',txt:'1.250 mm Spannweite, 2.421 g',pivot:[275,30],vS:13.5,vMax:56,twr:.8,roll:2.5,yaw:1.2,tq:.25,dih:.45,ar:6.5,wo:.02,wash:1,tail:true,
+ {id:'busch',name:'Buschflugzeug',kn:'Busch\u00ADflugzeug',txt:'1.250 mm Spannweite, 2.421 g',pivot:[275,30],kipp:0.007,rest:0.82,hart:3.8,vS:13.5,vMax:56,twr:.8,roll:2.5,yaw:1.2,tq:.25,dih:.45,ar:6.5,wo:.02,wash:1,tail:true,
   HINGE:{Querruder_R:[[373.5,0,108],[0,1,0]],Querruder_L:[[373.5,0,108],[0,1,0]],Hoehenruder_R:[[815,0,40],[0,1,0]],Hoehenruder_L:[[815,0,40],[0,1,0]],Seitenruder:[[815,0,0],[0,0,1]]},
   CTL:/^(Querruder|Hoehenruder|Seitenruder)/,MAT:{Motor:'dark',Rad_R:'dark',Rad_L:'dark',Sporn:'dark'},wheels:/^(Rad|Felge)_/,props:[[152,-17,0,0,2,false]],
   snd:{f0:40,f1:132,motors:1,detune:1,whine:3.01},
   controls:(set,r)=>{set('Querruder_R',-r.da);set('Querruder_L',r.da);set('Hoehenruder_R',-r.de);set('Hoehenruder_L',-r.de);set('Seitenruder',-r.dr)}},
- {id:'f2',name:'F2',txt:'770 mm Spannweite, 1.450 g',rockets:[[765,377,-15],[765,-377,-15],[700,285,-20],[700,-285,-20],[680,215,-21],[680,-215,-21]],pivot:[610,0],vS:24.5,vMax:118,twr:.9,roll:4.8,yaw:0,tq:.08,dih:.06,ar:2.4,wo:0,wash:0,
+ {id:'f2',name:'F2',txt:'770 mm Spannweite, 1.450 g',rockets:[[765,377,-15],[765,-377,-15],[700,285,-20],[700,-285,-20],[680,215,-21],[680,-215,-21]],pivot:[610,0],kipp:0.003,rest:0.86,hart:3.1,vS:24.5,vMax:118,twr:.9,roll:4.8,yaw:0,tq:.08,dih:.06,ar:2.4,wo:0,wash:0,
   gear:{retract:1,trv:.26,sag:.09,legs:[{t:'oleo',a:[214,0,-32],b:[208,0,-108],R:22,w:12,fork:1,fold:['y',1.5]},{t:'oleo',a:[676,100,-8],b:[678,112,-102],R:28,w:14,fold:['x',1.5],mir:1}]},
   HINGE:{QR_R:[[765.13,160,-.83],[.1574,.9875,-.009]],QR_L:[[765.13,-160,-.83],[-.1574,.9875,.009]],HR_R:[[993.74,52,-6],[.4838,.8752,0]],HR_L:[[993.74,-52,-6],[-.4838,.8752,0]]},
   CTL:/^(QR|HR)_/,MAT:{Motor:'dark',Spinner:'dark',Schiene_R:'dark',Schiene_L:'dark',Haube_Glas_Druck:'glass'},props:[[101.6,1124,0,0,2,false]],
   snd:{f0:72,f1:262,motors:1,detune:1,whine:5.03},
   controls:(set,r)=>{set('QR_R',-r.da);set('QR_L',r.da);set('HR_R',-r.de);set('HR_L',-r.de)}},
- {id:'c160',name:'C-160',txt:'1.369 mm Spannweite, 1.690 g',ramp:'Heckklappe',open:/^(Rumpf_[345]|Heckklappe)$/,pivot:[461,35],vS:20,vMax:75,twr:.66,roll:2.3,yaw:.9,tq:0,dih:.25,ar:9,wo:.012,wash:.5,
+ {id:'c160',name:'C-160',txt:'1.369 mm Spannweite, 1.690 g',ramp:'Heckklappe',open:/^(Rumpf_[345]|Heckklappe)$/,pivot:[461,35],kipp:0.014,rest:0.7,hart:2.7,vS:20,vMax:75,twr:.66,roll:2.3,yaw:.9,tq:0,dih:.25,ar:9,wo:.012,wash:.5,
   gear:{retract:1,trv:.14,sag:.05,legs:[{t:'oleo',a:[112,0,-62],b:[112,0,-86],R:18,w:9,twin:9,fold:['y',1.5]},{t:'oleo',a:[440,74,-66],b:[440,74,-82],R:22,w:13,lift:30,mir:1},{t:'oleo',a:[512,74,-66],b:[512,74,-82],R:22,w:13,lift:30,mir:1}]},
   HINGE:{Heckklappe:[[706.67,0,-35.33],[0,1,0]],Hoehenruder_L:[[981.33,-60,42.67],[0,1,0]],Hoehenruder_R:[[981.33,60,42.67],[0,1,0]],Querruder_L:[[535,-488,81.3],[.0022,.99954,-.0303]],Querruder_R:[[535,488,81.3],[.0022,.99954,.0303]],Seitenruder:[[985.07,0,56.67],[.3098,0,.9508]]},
   CTL:/^(Querruder|Hoehenruder|Seitenruder)/,MAT:{Motor_R:'dark',Motor_L:'dark',Regler_R:'dark',Servo_Quer_R:'dark',Regler_L:'dark',Servo_Quer_L:'dark',Servo_Hoehe:'dark',Servo_Seite:'dark',Servo_Heckklappe:'dark',Empfaenger:'dark',Akku:'dark'},
   props:[[101.6,299.5,180,45,2,false],[101.6,299.5,-180,45,2,false]],
   snd:{f0:46,f1:150,motors:2,detune:1.034,whine:3.02},
   controls:(set,r)=>{set('Querruder_R',-r.da);set('Querruder_L',r.da);set('Hoehenruder_R',-r.de);set('Hoehenruder_L',-r.de);set('Seitenruder',-r.dr)}},
- {id:'vl3',name:'VL3',txt:'1.200 mm Spannweite, 995 g',pivot:[324,-18],vS:15,vMax:80,twr:.85,roll:3.4,yaw:1,tq:.2,dih:.22,ar:7.4,wo:.012,wash:1,
+ {id:'vl3',name:'VL3',txt:'1.200 mm Spannweite, 995 g',pivot:[324,-18],kipp:0.017,rest:0.64,hart:2.8,vS:15,vMax:80,twr:.85,roll:3.4,yaw:1,tq:.2,dih:.22,ar:7.4,wo:.012,wash:1,
   gear:{retract:1,trv:.2,sag:.07,legs:[{t:'oleo',a:[104,0,-48],b:[98,0,-104],R:24,w:13,fork:1,fold:['y',-1.5]},{t:'oleo',a:[372,125,-50],b:[374,150,-98],R:30,w:15,fold:['x',1.5],mir:1}]},
   HINGE:{Querruder_R:[[393.35,484.07,-18.05],[-0.0563,0.9967,0.058]],Querruder_L:[[393.35,-484.07,-18.05],[0.0563,0.9967,-0.058]],Hoehenruder_R:[[836.0,105.0,5.41],[0.0,1.0,-0.0047]],Hoehenruder_L:[[836.0,-105.0,5.41],[-0.0,1.0,0.0047]],Seitenruder:[[831.67,-4.43,100.75],[0.3465,0.0183,0.9379]]},
   CTL:/^(Querruder|Hoehenruder|Seitenruder)/,MAT:{Motor:'dark',Spinner:'dark',Haube:'glass',Akku:'dark',Regler:'dark',Empfaenger:'dark',Servo_Hoehe:'dark',Servo_Seite:'dark',Servo_Quer_R:'dark',Servo_Quer_L:'dark'},props:[[114.3,30,0,0,2,false]],
@@ -1860,10 +1860,17 @@ try{SND.on=localStorage.getItem('lw-fliegen-ton')!=='0'}catch(e){}
 const keys={};let invert=false;
 try{invert=localStorage.getItem('lw-fliegen-invert')==='1'}catch(e){}
 const schalter=(id,an)=>$(id).setAttribute('aria-pressed',an?'true':'false');
-const pitchText=()=>{$('#t-pitch').textContent=(invert?'nach oben schieben':'nach unten ziehen')+' hebt die Nase, seitlich geht es in die Kurve. Am Anschlag gehalten: Looping und Rolle';$('#k-zieh').textContent=$('#k-hoch').textContent=invert?'↑':'↓';$('#k-runter').textContent=invert?'↓':'↑';schalter('#b-inv',invert)};
-$('#b-inv').addEventListener('click',()=>{invert=!invert;pitchText();try{localStorage.setItem('lw-fliegen-invert',invert?'1':'0')}catch(e){}});pitchText();
-const hilfText=()=>{schalter('#b-hilf',HI.an);$('#t-land').textContent=HI.an?'Landen: Gas raus und auf die Bahn zufliegen, das Abfangen übernimmt die Flughilfe.':'Landen: Gas raus, flach auf die Bahn zufliegen und kurz vor dem Boden leicht ziehen.'};
-$('#b-hilf').addEventListener('click',()=>{HI.an=!HI.an;HI.fig=0;HI.nb=-9;HI.mT=-1;HI.wegT=0;HI.hoch=false;hilfText();try{localStorage.setItem('lw-fliegen-hilfe',HI.an?'1':'0')}catch(e){}});
+/* Texte zur Steuerung: sie hängen daran, ob die Flughilfe an ist und ob hoch und runter getauscht sind */
+const texte=()=>{const h=HI.an,z=invert?'↑':'↓';schalter('#b-inv',invert);schalter('#b-hilf',h);
+  $('#k-zieh').textContent=$('#k-hoch').textContent=z;$('#k-runter').textContent=invert?'↓':'↑';
+  $('#k-l').textContent=h?'A':'←';$('#k-r').textContent=h?'D':'→';$('#t-kurve').textContent=h?'Kurve':'rollen';$('#t-zieh').textContent=h?'hoch':'ziehen';
+  $('#t-quer').textContent=h?'Querruder: kurz gedrückt eine Kurve, gehalten eine Rolle':'Querruder: rollt, solange du drückst, und bleibt dann schräg';
+  $('#t-hoehe').textContent=h?'Höhenruder: Nase hoch und runter. Hoch gehalten wird es ein Looping':'Höhenruder: Nase hoch und runter. Gefühlvoll ziehen';
+  $('#t-seite').textContent=h?'Seitenruder: zieht in eine flache Kurve, am Boden lenkst du damit':'Seitenruder: dreht die Nase zur Seite, am Boden lenkst du damit';
+  $('#t-pitch').textContent=(invert?'nach oben schieben':'nach unten ziehen')+(h?' hebt die Nase, seitlich geht es in die Kurve. Am Anschlag gehalten: Looping und Rolle':' hebt die Nase, seitlich rollt das Flugzeug und bleibt dann schräg');
+  $('#t-land').textContent=h?'Landen: Gas raus und auf die Bahn zufliegen, das Abfangen übernimmt die Flughilfe.':'Landen: Gas raus, flach anfliegen und knapp über der Bahn leicht ziehen.'};
+$('#b-inv').addEventListener('click',()=>{invert=!invert;texte();try{localStorage.setItem('lw-fliegen-invert',invert?'1':'0')}catch(e){}});
+$('#b-hilf').addEventListener('click',()=>{HI.an=!HI.an;HI.fig=0;HI.nb=-9;HI.mT=-1;HI.wegT=0;HI.hoch=false;texte();try{localStorage.setItem('lw-fliegen-flughilfe',HI.an?'1':'0')}catch(e){}});
 schalter('#b-rund',RUND);$('#b-rund').addEventListener('click',()=>{try{localStorage.setItem('lw-fliegen-rundkurs',RUND?'0':'1')}catch(e){}$('#lade').textContent='Einen Moment';ladeNeu(SID)});
 const card=$('#card');
 /* über eine Kachel gekommen: gleich losfliegen */
@@ -1882,13 +1889,13 @@ $('#b-ramp').addEventListener('click',()=>toggleRamp());
 $('#b-snd').addEventListener('click',()=>toggleSound());schalter('#b-snd',SND.on);
 if(coarse&&(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)){const b=$('#b-full');b.hidden=false;b.addEventListener('click',()=>fullscreen(!fsOn()));for(const t of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(t,()=>{schalter('#b-full',fsOn());setTimeout(resize,200)})}
 /* Die ersten Schritte: immer nur ein Hinweis, und jeder verschwindet, sobald man ihn befolgt. Wer schon geflogen ist, sieht nur noch den zum Start, und den erst, wenn er zögert */
-const LERN={n:9,t:0,w:0,neu:true};try{LERN.neu=localStorage.getItem('lw-fliegen-gelernt')!=='1'}catch(e){}
+const LERN={n:9,t:0,w:0,neu:true};try{LERN.neu=localStorage.getItem('lw-fliegen-gelernt')!=='2'}catch(e){}
 LERN.los=()=>{LERN.n=0;LERN.t=LERN.w=0;LERN.an=false};
 LERN.update=dt=>{const q=LERN;if(q.n>3||S.crashed)return;q.t+=dt;const z=invert?'↑':'↓',zeig=(a,b,c)=>{if(!q.an){q.an=true;say(pad.act?b:coarse?a:c,false,true)}},weiter=()=>{if(q.an)stumm();q.an=false;q.n++;q.t=0};
   if(q.n===0){if(S.thr>.8||!S.ground)weiter();else if(q.t>(q.neu?.6:4))zeig('Linken Knüppel hochschieben','RT drücken: Vollgas','[W] halten: Vollgas')}
-  else if(q.n===1){if(!S.ground&&S.air>1)weiter();else if(q.neu&&S.ground&&S.gs>P.def.vS*.62)zeig(invert?'Rechten Knüppel leicht hochschieben':'Rechten Knüppel leicht herunterziehen','Rechten Stick leicht '+(invert?'drücken':'ziehen'),'['+z+'] halten: abheben')}
+  else if(q.n===1){if(!S.ground&&S.air>1)weiter();else if(q.neu&&S.ground&&S.gs>P.def.vS*.62)zeig(invert?'Rechten Knüppel leicht hochschieben':'Rechten Knüppel leicht herunterziehen','Rechten Stick leicht '+(invert?'drücken':'ziehen'),'['+z+(HI.an?'] halten: abheben':'] antippen, bis es abhebt'))}
   else if(q.n===3){if(!q.f||!HI.an){q.n=9;return}if(HI.fig===1||q.t>14){q.f=false;weiter()}else if(q.t>4&&!S.ground&&S.pw>.4)zeig('Rechten Knüppel am Rand halten: seitlich Rolle, '+(invert?'oben':'unten')+' Looping','Rechten Stick am Anschlag halten: seitlich Rolle, gezogen Looping','[←] [→] halten: Rolle. ['+z+'] halten: Looping')}
-  else{if(!q.neu){q.n=9;return}if(Math.max(Math.abs(inR),Math.abs(inY))>.4)q.w+=dt;if(q.w>.9||q.t>9){weiter();q.neu=false;q.f=true;try{localStorage.setItem('lw-fliegen-gelernt','1')}catch(e){}}else if(q.t>1.4&&!S.ground&&HI.an)zeig('Rechten Knüppel zur Seite: Kurve. Loslassen: geradeaus','Rechter Stick zur Seite: Kurve. Loslassen: geradeaus','[A] [D] Kurve. Loslassen: geradeaus');else if(q.t>1.4&&!S.ground)zeig('Rechts seitlich legt es in die Kurve, '+(invert?'hochschieben':'ziehen')+' lenkt es herum','Rechter Stick: seitlich in die Kurve legen, dann '+(invert?'drücken':'ziehen'),'[←] [→] in die Kurve legen, dann [' +z+'] ziehen')}};
+  else{if(!q.neu){q.n=9;return}if(Math.max(Math.abs(inR),Math.abs(inY))>.4)q.w+=dt;if(q.w>.9||q.t>9){weiter();q.neu=false;q.f=true;try{localStorage.setItem('lw-fliegen-gelernt','2')}catch(e){}}else if(q.t>1.4&&!S.ground&&HI.an)zeig('Rechten Knüppel zur Seite: Kurve. Loslassen: geradeaus','Rechter Stick zur Seite: Kurve. Loslassen: geradeaus','[A] [D] Kurve. Loslassen: geradeaus');else if(q.t>1.4&&!S.ground)zeig('Rechts seitlich rollt es, '+(invert?'hochschieben':'ziehen')+' lenkt herum. Gegenlenken richtet auf','Rechter Stick: seitlich rollen, '+(invert?'drücken':'ziehen')+' lenkt herum. Gegenlenken richtet auf','[←] [→] rollen, ['+z+'] lenkt herum. Gegenlenken richtet auf')}};
 const STEER=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','w','s','a','d'];
 window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.length===1?e.key.toLowerCase():e.key;
@@ -1946,7 +1953,7 @@ const buzz=p=>{if(coarse)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
    Kräfte: Schub, Gewicht, Auftrieb und Widerstand aus Anstellwinkel und Staudruck, Seitenkraft aus dem Schiebewinkel.
    Das Höhenruder gibt einen Anstellwinkel vor, Quer- und Seitenruder eine Drehrate; alle Ruder wirken mit dem Staudruck.
    Über dem kritischen Anstellwinkel reißt die Strömung ab: der Auftrieb bricht ein, eine Fläche kippt weg. */
-const G=9.81, A0=3*Math.PI/180, AS=12.5*Math.PI/180, CLA=4.8, AZ=.5/CLA-A0, XS=AS+AZ, CLMAX=CLA*XS;
+const G=9.81, A0=3*Math.PI/180, AS=12.5*Math.PI/180, CLA=4.8, AZ=.5/CLA-A0, XS=AS+AZ, CLMAX=CLA*XS, ATR=CLMAX/3.6/CLA-AZ;      /* ATR: getrimmt auf das 1,9-Fache der Abrissfahrt */
 PLANES.forEach(d=>{d.aT0=d.twr*G;const k=(d.vMax/d.vS)*(d.vMax/d.vS),cl=CLMAX/k,aD=G*k*(.048+.085*cl*cl)/CLMAX;d.vP=d.vMax/(1-aD/d.aT0)});
 const fwd=new T.Vector3(),rgt=new T.Vector3(),upv=new T.Vector3(),va=new T.Vector3(),lift=new T.Vector3(),acc=new T.Vector3(),tmp=new T.Vector3(),fH=new T.Vector3(),rH=new T.Vector3();
 const eul=new T.Euler(),dq=new T.Quaternion();
@@ -1956,7 +1963,7 @@ let ctl={da:0,de:0,dr:0},inR=0,inP=0,inY=0;
    das Modell geradeaus weiter. Es kann nicht abreißen, weicht steigendem Boden aus und setzt mit wenig Gas von selbst weich auf.
    Wer voll ausschlägt und hält, fliegt die ganze Rolle oder den ganzen Looping (figur). Das Seitenruder zieht das Modell in eine flache Kurve.
    Ausgeschaltet hilft nichts mehr: die Lage bleibt, wie sie ist, und der Boden kommt ohne Warnung. */
-const HI={an:true,v:84,fest:0,grat:new Float32Array(48),gi:0,hoch:false,vor:-9,nb:-9,zb:0,gz:0,eR:0,rR:9,rL:9,vd:0,v0:0,weg:0,wegT:0,mH:0,mT:-1,fig:0,dz:false,tR:0,tP:0,sR:true,sP:true,hb:0,hz:false};try{HI.an=localStorage.getItem('lw-fliegen-hilfe')!=='0'}catch(e){}hilfText();
+const HI={an:false,v:84,fest:0,grat:new Float32Array(48),gi:0,hoch:false,vor:-9,nb:-9,zb:0,gz:0,eR:0,rR:9,rL:9,vd:0,v0:0,weg:0,wegT:0,mH:0,mT:-1,fig:0,dz:false,tR:0,tP:0,sR:true,sP:true,hb:0,hz:false};try{HI.an=localStorage.getItem('lw-fliegen-flughilfe')==='1'}catch(e){}texte();
 /* Höchste Kante rund um einen Punkt: Boden, Bäume, Gebäude, Masten. Was das Flugzeug weit überragt, bleibt außen vor, da hilft nur eine Kurve */
 function oben(x,z,r,y,h){
   for(const b of COL.box)if(b.y1>h&&b.y1<y+18&&b.y0<y+6&&x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r)h=b.y1;
@@ -2184,7 +2191,7 @@ function rolling(dt){
   else{S.bobV+=(Math.random()-.5)*S.gs*(rw?.012:.11)*wow+(-190*S.bob-15*S.bobV)*dt;S.bob=clamp(S.bob+S.bobV*dt,-.2,.1)}
   /* gelenkt wird mit dem Seitenruder; Seitenwind dreht die Nase etwas in den Wind */
   const psi0=S.psi;
-  S.psi+=(-lenk*1.15*clamp(S.gs/3+d.wash*S.pw*.5,0,1)*clamp(S.gs/1.2,0,1)/(1+S.gs/22)+.03*cw*clamp(S.gs/8,0,1)+d.tq*S.pw*.26*clamp(S.gs/3,0,1)*(1-clamp(ua/(1.6*d.vS),0,1)))*dt;      /* der Propellerstrahl bläst das Seitenruder schon bei wenig Fahrt an */
+  S.psi+=(-lenk*1.15*clamp(S.gs/3+d.wash*S.pw*.5,0,1)*clamp(S.gs/1.2,0,1)/(1+S.gs/22)+(HI.an?.03:.06)*cw*clamp(S.gs/8,0,1)+d.tq*S.pw*(HI.an?.26:.7)*clamp(S.gs/3,0,1)*(1-clamp(ua/(1.6*d.vS),0,1)))*dt;      /* der Propellerstrahl bläst das Seitenruder schon bei wenig Fahrt an */
   const yawRate=(S.psi-psi0)/dt;
   /* Querneigung am Boden: Querruder und Seitenwind heben eine Fläche, in der Kurve drängt das Modell nach außen. Das Fahrwerk richtet es wieder auf,
      aber nur so stark, wie noch Gewicht auf den Rädern liegt. Kurz vor dem Abheben genügt deshalb wenig, um eine Fläche in den Boden zu drücken. */
@@ -2212,11 +2219,13 @@ function tipDip(flat){      /* beim Rollen zählt die Höhe unter dem Rumpf: ein
   return worst}
 const CQ=6,CY=4.6;      /* zusätzliche Nick- und Gierdämpfung von Rumpf und Fläche */
 function flying(dt){
-  const d=P.def;S.air+=dt;
+  const d=P.def,frei=!HI.an;S.air+=dt;
   const agl=S.pos.y-P.gear-Math.max(ground(S.pos.x,S.pos.z),WATER);
   va.copy(S.vel).addScaledVector(WIND.v,-lerp(.35,1,clamp(agl/40,0,1)));      /* am Boden weht es deutlich schwächer als in der Höhe */
   /* Böen kommen auch von unten und oben: über dem Platz ruhig, in der Höhe und bei viel Wind unruhiger */
-  va.y-=(Math.sin(WIND.t*1.3+2)+Math.sin(WIND.t*2.9+.7)+Math.sin(WIND.t*6.1))*.17*clamp(WIND.speed/4.2,0,1.6)*clamp(agl/18,0,1);
+  const boe=clamp(WIND.speed/4.2,0,1.6)*(frei?clamp(agl/12,.2,1):clamp(agl/18,0,1));
+  if(frei){const t=WIND.t;va.x-=(vnoise(t*.8,23.1)-.5)*2.6*boe;va.y-=(vnoise(t*1.1,11.7)-.5)*1.6*boe;va.z-=(vnoise(t*.8,37.9)-.5)*2.6*boe}
+  else va.y-=(Math.sin(WIND.t*1.3+2)+Math.sin(WIND.t*2.9+.7)+Math.sin(WIND.t*6.1))*.17*boe;
   /* Hangwind: wo der Wind auf einen Hang trifft, steigt die Luft, im Lee fällt sie */
   if((S.ti=(S.ti+1)%6)===0){const px=S.pos.x,pz=S.pos.z;
     S.upw=WIND.speed>.3&&agl<500?clamp(WIND.v.x*(ground(px+20,pz)-ground(px-20,pz))/40+WIND.v.z*(ground(px,pz+20)-ground(px,pz-20))/40,-5,5)*Math.exp(-Math.max(agl,0)/110)*clamp(agl/10,0,1):0}
@@ -2247,33 +2256,40 @@ function flying(dt){
        kehrt es von selbst langsam zum Geradeausflug zurück, mit viel Gas steigt es sanft. Rückenflug, Messerflug und Looping bleiben ohne diese Hilfe. */
     const c=lift.y,ga=Math.asin(clamp(S.vel.y/Math.max(S.vel.length(),1),-1,1)),still=1-clamp(Math.abs(inP)*3.5,0,1),g0=(S.pw-.5)*.15;
     const nL=c>0?c+sstep(.2,.55,c)*(1/Math.max(c,.42)-c)*.9*(S.ground?0:1)-sstep(.15,.6,c)*(1-sstep(.75,1.15,Math.abs(ga)))*clamp(ga-g0,-.35,.35)*(.35+.6*still):c;
-    aN=lerp(A0,clamp(G*nL/qd/CLA-AZ,-.105,AS-.035),c>0?lerp(.5,1,clamp((V/d.vS-1.2)/.6,0,1))*(1-.6*clamp((-va.y/V-.3)/.5,0,1)):.2)}
+    aN=lerp(A0,clamp(G*nL/qd/CLA-AZ,-.105,AS-.035),c>0?lerp(.5,1,clamp((V/d.vS-1.2)/.6,0,1))*(1-.6*clamp((-va.y/V-.3)/.5,0,1)):.2);
+    /* Ohne Flughilfe steht das Ruder dort, wo der Knüppel steht. In der Mitte fliegt das Modell die Linie weiter, auf die seine Nase zeigt, auch in den Boden.
+       In der Kurve trägt die Fläche nicht mehr als geradeaus, da muss man ziehen. Wird es langsam, sinkt die Nase, wird es schnell, steigt sie etwas */
+    if(frei)aN=lerp(ATR,clamp(G*c/qd/CLA-AZ,-.12,AS-.03),c>0?lerp(.75,.94,sstep(1.15,2,V/d.vS)):.6)}
   if(HI.an){const bk=Math.atan2(-rgt.y,upv.y);S.qs=-qd*.9*beta*Math.max(upv.y,0);lage(V,agl,bk,dt);if(V>1.5){const c=lift.y,ga=Math.asin(clamp(S.vel.y/Math.max(S.vel.length(),1),-1,1)),cg=Math.cos(ga);figur(V,agl,bk,ga,dt);
     const zi=clamp(HI.vor,.04,.7),bahn=c=>G*clamp(cg+V*(Math.min(zi,.25)-ga)/(.6*G),.2,2.4)*c/(c*c+.12);      /* so viel Auftrieb, dass die Rolle auf ihrer Bahn bleibt, auch auf dem Rücken */
     if(HI.fig===1){const w=1-sstep(.45,.9,Math.abs(ga));aN=clamp((w*bahn(c)+(1-w)*G*c*.6)/qd/CLA-AZ,-.16,AS-.035)}
     else if(HI.fig===2){const cq=cg>.25?c/cg:1;aN=ga<-1||HI.dz?AS-.04:clamp((cq>.4?G*clamp((cg*cg+V*(zi-ga)/(.45*G))/Math.max(c,.3),-3,9):Math.abs(ga)<1?bahn(c):.15*G)/qd/CLA-AZ,-.2,AS-.035)}
     else aN=clamp(G*(c>.05?clamp((cg*cg+V*(HI.gz-ga)/(.6*G)+qd*.9*beta*rgt.y/G)/Math.max(c,.3),-1,5):.3)/qd/CLA-AZ,-.105,AS-.035)}}
   /* wer langsam fliegt und zieht, reißt die Strömung ab: unter etwa dem Anderthalbfachen der Abrissfahrt reicht voller Höhenruderausschlag über den kritischen Winkel */
-  const pull=lerp(AS+.09,AS-.04,clamp((V/d.vS-1)/.65,0,1))-aN,aT=HI.an?(HI.fig===1?aN+(inP>0?inP*(AS-.04-aN):inP*.17):aN):aN+(inP>0?inP*pull:inP*.17);
+  /* ohne Hilfe geht das auch schneller: voll gezogen reißt die Strömung ab, bis die Kraft des Servos nicht mehr reicht. Dann ist bei nMax g Schluss */
+  const pull=(frei?Math.min(AS+lerp(.12,-.012,sstep(1.2,1.95,V/d.vS)),(d.nMax||8)*G/Math.max(qd*CLA,1e-3)-AZ):lerp(AS+.09,AS-.04,clamp((V/d.vS-1)/.65,0,1)))-aN,aT=frei?aN+(inP>0?inP*Math.max(pull,.03):inP*.2):HI.an?(HI.fig===1?aN+(inP>0?inP*(AS-.04-aN):inP*.17):aN):aN+(inP>0?inP*pull:inP*.17);
   const qc=V>4?clamp((qd*CLA*(aT+AZ)-G*upv.y)/V,-1.5,3):0;                    /* Nickrate, die zu diesem Anstellwinkel gehört */
   /* im Propellerstrahl ist das Leitwerk wirksamer und flacher angeströmt; das Ruder rechnet das mit ein */
   const wash=d.wash*S.pw*1.3*d.vS*d.vS,ft=uf>0?Math.sqrt(uf*uf+wash):uf,ftc=Math.max(ft,.6),tr=uf>1?clamp(uf/ft,.3,1):1;
   const de=clamp(ae.h*CLA*(aT+AZ)/ae.tv*tr*tr-aT*tr+.35*(aT+AZ)-qc*(ae.lt/Vs*tr+CQ*ae.kP2/(Vs*ae.tv)*tr*tr),-.42,.42);
-  let Fx=0,Fy=0,Fz=0,Mx=0,My=0,Mz=0,stS=0,bufS=0,quer=inR,dB=0,fl=1;
+  /* eine Fläche reißt immer etwas früher ab: mit Gas die linke, gegen das Drehmoment, sonst die, zu der das Modell gerade hängt oder schiebt */
+  if(frei&&S.stalled<.05)S.kipp=d.tq*S.pw>.08&&V<1.5*d.vS?-1:rgt.y>.03?-1:rgt.y<-.03?1:beta>0?1:-1;
+  let Fx=0,Fy=0,Fz=0,Mx=0,My=0,Mz=0,stS=0,bufS=0,quer=inR*Math.min(1,2.3*d.vS/Math.max(V,1)),dB=0,fl=1;
   if(HI.an){let soll=inR*d.roll*1.15;
     if(HI.fig!==1){dB=(HI.fig?0:HI.zb)-Math.atan2(-rgt.y,upv.y);dB-=Math.round(dB/6.2832)*6.2832;
       if(HI.fig){if(HI.dz)dB=0;if(Math.abs(dB)>1.7&&dB*S.w.x<0&&Math.abs(S.w.x)>.6)dB+=Math.sign(S.w.x)*6.2832;fl=clamp(2.4*Math.hypot(rgt.y,upv.y)-.6,0,1)}      /* angefangene Rollen dreht es zu Ende; steil nach oben oder unten gibt es kein Schräg */
       const rm=d.roll*(HI.fig?1.15:Math.abs(inR)>.05?.62:.45);soll=clamp(dB*2.8,-rm,rm)*fl}
     quer=HI.eR=clamp(soll/(d.roll*Math.max(V/d.vS,1)*.7)+(soll-S.w.x)*.1,-1,1)}
   /* Fläche: vier Stücke. Die äußeren tragen die Querruder und sind leicht geschränkt, Böen treffen links und rechts verschieden */
-  const gst=(Math.sin(WIND.t*1.7+1)+Math.sin(WIND.t*4.3))*.0007*clamp(WIND.speed/4.2,0,1.6);
+  const gst=frei?((vnoise(WIND.t*.45,3.1)-.5)*.0024+(vnoise(WIND.t*1.6,5.3)-.5)*.004)*boe:(Math.sin(WIND.t*1.7+1)+Math.sin(WIND.t*4.3))*.0007*clamp(WIND.speed/4.2,0,1.6);
   for(let i=0;i<4;i++){const y=ae.y[i],sg=y>0?1:-1,out=i===0||i===3;
     const lx=ur-oy*ae.h,ly=uu+oz*y+ox*ae.h,f=uf+oy*y,Vl2=f*f+ly*ly,Vl=Math.sqrt(Vl2)||1e-3;
     let a=Math.atan2(-ly,Math.max(f,.6))+AZ+sg*ae.dih*clamp(lx/Math.max(f,3),-.5,.5)+sg*gst;
     a+=out?-.56*ae.wo-sg*quer*ae.da:.44*ae.wo;                      /* Schränkung: außen flacher angestellt, damit die Fläche innen zuerst abreißt */
     /* Profilkurve: linear bis zum kritischen Winkel, dann bricht der Auftrieb schlagartig ein; die Strömung legt sich erst verzögert wieder an */
-    const hy=S.st[i]>.5?.055:0,st=f>1?sstep(XS-hy,XS-hy+.05,Math.abs(a)):1;S.st[i]=st;
-    const CL=lerp(CLA*clamp(a,-XS,XS),1.05*Math.sin(2*a),st)*(1+.12*ge),sa=Math.sin(a-AZ),bf=sstep(.6*XS,XS,Math.abs(a)),CD=.085*CL*CL+(st*1.15+bf*2)*sa*sa;
+    const hy=(S.st[i]>.5?.055:0)+(frei&&sg===S.kipp?d.kipp:0),st=f>1?sstep(XS-hy,XS-hy+.05,Math.abs(a)):1;S.st[i]=st;
+    /* wie viel Auftrieb nach dem Abreißen bleibt, hängt vom Profil ab: der BF1 sackt und kippt, die VL3 schnappt weg */
+    const CL=lerp(CLA*clamp(a,-XS,XS),frei?Math.sign(a)*lerp(CLMAX*d.rest,1.05*Math.abs(Math.sin(2*a)),sstep(XS,XS+.3,Math.abs(a))):1.05*Math.sin(2*a),st)*(1+.12*ge),sa=Math.sin(a-AZ),bf=sstep(.6*XS,XS,Math.abs(a)),CD=.085*CL*CL+(st*1.15+bf*2)*sa*sa+(frei&&out?.09*Math.max(0,-sg*quer)*Math.abs(CL):0);      /* das Ruder, das nach unten steht, bremst: die Nase wandert gegen die Kurve */
     const q=ae.s[i]*A*Vl2,fy=q*(CL*f-CD*ly)/Vl,fz=q*(CL*ly+CD*f)/Vl;
     Fy+=fy;Fz+=fz;Mx+=ae.h*fy;My-=y*fz;Mz+=y*fy;stS+=st*ae.s[i];bufS+=bf*ae.s[i]}
   /* Leitwerke: der Propellerstrahl erhöht dort die Anströmung, deshalb bleiben sie bei wenig Fahrt und viel Leistung wirksam */
@@ -2299,36 +2315,37 @@ function flying(dt){
      und der Propeller: Gegendrehmoment, Drall des Strahls, P-Faktor bei hoher Nase und Kreiselwirkung */
   const slow=1-clamp(V/(2.2*d.vS),0,1),tq=d.tq*S.pw,shake=clamp((V/d.vMax-.97)/.2,0,1);      /* Flattern nur im Überfahrtbereich, im roten Bogen des Fahrtmessers */
   const aP=Mx/ae.kP2-CQ*A*V*ox-stS*2.6*clamp(qd/G,0,1.5)*Math.sign(alpha)+(Math.random()-.5)*shake*7;
-  const aY=My/ae.kY2-CY*A*V*oy+tq*(2.2*slow+1.4*clamp(alpha*4,-1,1)*(1-clamp(V/(3*d.vS),0,1)))-tq*2*ox;
-  /* losgelassen hält das Modell seine Schräglage; kleine Schräglagen richten sich von selbst auf */
-  const bk=Math.atan2(-rgt.y,upv.y);let lev=0;if(HI.an&&HI.fig!==1){S.bh=undefined;lev=fl*clamp(dB,-.3,.3)*16*clamp((V/d.vS-.7)*1.7,0,1)}else if(Math.abs(inR)>.04||Math.abs(S.w.x)>(S.bhOn?1.5:.35)||stS>.2||upv.y<.15||S.bh===undefined){S.bh=bk;S.bhOn=false}else{S.bhOn=true;if(Math.abs(S.bh)<.24)S.bh*=Math.exp(-.55*dt);lev=clamp(S.bh-bk,-.3,.3)*28*clamp((V/d.vS-.9)*1.7,0,1)}
-  const aR=-Mz/ae.kR2-tq*.8*slow+lev+(Math.random()-.5)*shake*10+(vnoise(WIND.t*1.7,7.3)-.5)*bufS*(1-.6*stS)*clamp(qd/G,0,1)*6;
+  const aY=My/ae.kY2-CY*A*V*oy+tq*(frei?1.8:1)*(2.2*slow+1.4*clamp(alpha*4,-1,1)*(1-clamp(V/(3*d.vS),0,1)))-tq*2*ox;
+  /* nur mit Flughilfe hält und richtet etwas die Schräglage. Ohne sie bleibt das Modell liegen, wo man es hingelegt hat, und jede Böe schiebt es weiter */
+  const bk=Math.atan2(-rgt.y,upv.y);let lev=0;if(frei)S.bh=undefined;else if(HI.fig!==1){S.bh=undefined;lev=fl*clamp(dB,-.3,.3)*16*clamp((V/d.vS-.7)*1.7,0,1)}
+  const aR=-Mz/ae.kR2-tq*(frei?4.5:.8)*slow+lev+(Math.random()-.5)*shake*10+(vnoise(WIND.t*1.7,7.3)-.5)*bufS*(1-.6*stS)*clamp(qd/G,0,1)*6;
   S.w.x=clamp(S.w.x+aR*dt,-14,14);S.w.y=clamp(S.w.y+aP*dt,-9,9);S.w.z=clamp(S.w.z+aY*dt,-7,7);
   S.Q.multiply(dq.setFromEuler(eul.set(S.w.y*dt,S.w.z*dt,-S.w.x*dt,'XYZ'))).normalize();
   S.stalled=stS;S.alpha=alpha;S.va=V;S.shake=shake;const st=stS;
-  if(st>.5&&agl>4&&S.air>1.5&&WIND.t-S.warn>6){S.warn=WIND.t;say('Zu langsam: Nase runter, Gas rein')}
+  if(st>.5&&agl>4&&S.air>1.5&&WIND.t-S.warn>6){S.warn=WIND.t;say(V>1.35*d.vS?'Zu stark gezogen: nachlassen':'Zu langsam: Nase runter, Gas rein')}
   /* Bodenberührung */
   const h=ground(S.pos.x,S.pos.z);
   if(h<WATER&&S.pos.y-P.gear<=WATER){S.pos.y=WATER+P.gear;crash(SC.sea?'Im Meer gelandet.':'Im See gelandet.',true);return}
   fwd.set(0,0,-1).applyQuaternion(S.Q);const lowP=low(Math.asin(clamp(fwd.y,-1,1)));
   upv.set(0,1,0).applyQuaternion(S.Q);rgt.set(1,0,0).applyQuaternion(S.Q);
-  if(S.pos.y-lowP<=h&&S.pos.y-P.gear>h+.04&&fwd.y>.05&&upv.y>.8&&S.vel.y>-3.9){
+  if(S.pos.y-lowP<=h&&S.pos.y-P.gear>h+.04&&fwd.y>.05&&upv.y>.8&&S.vel.y>(frei?-2.4:-3.9)){
     /* nur das Heck berührt den Boden: es schleift, bremst und drückt die Nase wieder herunter */
     S.pos.y=h+lowP;if(S.vel.y<-1)S.vel.y=-1;S.w.y=Math.min(S.w.y,-.5);S.vel.multiplyScalar(1-.5*dt);
     S.tc+=dt;
   }else if(S.pos.y-lowP<=h){
-    const sink=-S.vel.y,nose=Math.asin(clamp(fwd.y,-1,1)),side=Math.abs(S.vel.dot(rgt));
+    const sink=-S.vel.y,nose=Math.asin(clamp(fwd.y,-1,1)),side=Math.abs(S.vel.dot(rgt)),hart=frei?d.hart:P.def.belly?4.3:4.6;
     const slope=Math.abs(ground(S.pos.x+6,S.pos.z)-ground(S.pos.x-6,S.pos.z))+Math.abs(ground(S.pos.x,S.pos.z+6)-ground(S.pos.x,S.pos.z-6));
     S.pos.y=h+lowP;
     if(slope>=2.2){crash('In den Hang geflogen.');return}
     if(upv.y<0){crash('Auf dem Rücken aufgeschlagen.');return}
     const bank=Math.atan2(-rgt.y,upv.y);
-    if(Math.abs(bank)>.4){crash('Mit hängender Fläche aufgesetzt.');return}
-    if(nose<-.26){crash('Mit der Nase voran aufgesetzt.');return}
-    if(sink>(P.def.belly?4.3:4.6)){crash('Zu hart aufgesetzt.');return}      /* ein gefedertes Fahrwerk verzeiht etwas mehr */
-    if(side>5){crash('Quer zur Flugrichtung aufgesetzt.');return}
+    if(Math.abs(bank)>(frei?.3:.4)){crash('Mit hängender Fläche aufgesetzt.');return}
+    if(nose<(frei?-.17:-.26)){crash('Mit der Nase voran aufgesetzt.');return}
+    if(sink>hart){crash('Zu hart aufgesetzt.');return}
+    if(side>(frei?3.6:5)){crash('Quer zur Flugrichtung aufgesetzt.');return}
     /* zu schnell gesunken: das Fahrwerk wirft das Modell zurück in die Luft. Der Federbügel federt stärker als ein Rumpf, der auf dem Bauch aufschlägt */
-    if(sink>1.9&&S.bounces<3){S.vel.y=sink*(P.sprung?.44:.3);S.bounces++;S.w.set(-bank*2.5,0,0);S.cmp=clamp(sink*.09,0,Math.min(.34,P.trv));touchdown(sink);return}
+    /* ohne Hilfe springt es früher, und wer mit dem Bugrad zuerst aufkommt, bekommt die Nase hochgeworfen */
+    if(sink>(frei?1.25:1.9)&&S.bounces<(frei?6:3)){S.vel.y=sink*(P.sprung?frei?.52:.44:.3);S.bounces++;S.w.set(-bank*2.5,frei&&!d.tail&&nose<.02?.5+sink*.35:0,0);S.cmp=clamp(sink*.09,0,Math.min(.34,P.trv));touchdown(sink);return}
     /* aufgesetzt: Schräglage und Drehung bleiben erhalten, das Fahrwerk muss sie abfangen. Wer schiebend aufsetzt, bekommt einen Ruck zur Seite */
     S.bankG=bank;S.bankV=clamp(S.w.x,-2,2)+clamp(S.vel.dot(rgt),-5,5)*.2;
     S.ground=true;S.bobV=-Math.min(sink,4.5)*(P.sprung?2:1.35)*P.imp;if(S.air>.6)touchdown(sink);S.psi=Math.atan2(-fwd.x,-fwd.z);fH.set(-Math.sin(S.psi),0,-Math.cos(S.psi));
@@ -2381,7 +2398,7 @@ function step(dt){
   /* Tasten kennen nur an und aus: der Ausschlag wächst, solange die Taste gehalten wird, und geht beim Loslassen schnell zurück.
      Kurz tippen gibt kleine Korrekturen, halten den vollen Ausschlag. Die Knüppel am Handy wirken direkt. */
   const kt=1-Math.exp(-14*dt);
-  if(touch.on||pad.act){inR=lerp(inR,r,kt);inP=lerp(inP,p,kt)}else{inR=ramp(inR,r,dt);inP=ramp(inP,p,dt)}
+  if(touch.on||pad.act){inR=lerp(inR,r,kt);inP=lerp(inP,p,kt)}else{inR=ramp(inR,r,dt);inP=HI.an||p*inP<0||Math.abs(inP)<.45||!p?ramp(inP,p,dt):ramp(inP,p,dt*.42)}
   inY=touch.ron||pad.act?lerp(inY,y,kt):ramp(inY,y,dt);
   if(touch.thr!==null){if(pad.g)touch.thr=clamp(touch.thr+pad.g*.75*dt,0,1);S.thr=touch.thr}else S.thr=clamp(S.thr+((keys.w?1:0)-(keys.s?1:0)+pad.g)*.75*dt,0,1);
   S.pw=lerp(S.pw,S.crashed?0:S.thr,1-Math.exp(-dt/(S.thr>S.pw?.32:.55)));      /* der Motor braucht einen Moment, bis er hochgedreht hat oder ausläuft */
