@@ -94,7 +94,7 @@ def drehteil(o,p,a):
     """Netz so verschieben, dass die Scharnierachse durch den Ursprung läuft; danach dreht o.rotation_axis_angle das Ruder"""
     o.data.transform(Matrix.Translation(-Vector(p)*SK));o.location=Vector(p)*SK;o.rotation_mode='AXIS_ANGLE';o.rotation_axis_angle=(0,*a)
 C5,S5=math.cos(math.radians(5)),math.sin(math.radians(5))
-BF1={'pivot':(165,0,35),'scharnier':{'Querruder_rechts':((209.8,125-7*S5,30+7*C5),(0,C5,S5)),'Querruder_links':((209.8,-(125-7*S5),30+7*C5),(0,-C5,S5)),'Ruder_rechts':((477.3,10.95,20.66),(0,.8192,.5736)),'Ruder_links':((477.3,-10.95,20.66),(0,-.8192,.5736))}}
+BF1={'pivot':(165,0,35),'scharnier':{'Querruder_rechts':((229.8,125-7*S5,30+7*C5),(0,C5,S5)),'Querruder_links':((229.8,-(125-7*S5),30+7*C5),(0,-C5,S5)),'Ruder_rechts':((477.3,10.95,20.66),(0,.8192,.5736)),'Ruder_links':((477.3,-10.95,20.66),(0,-.8192,.5736))}}
 def bf1(mats,prop=True,servos=True):
     """BF1 mit Drehpunkt im Schwerpunkt. mats: rumpf, weiss, gelb, motor, dunkel, servo"""
     w=bpy.data.objects.new('BF1',None);bpy.context.scene.collection.objects.link(w);k=bpy.data.objects.new('Koerper',None);bpy.context.scene.collection.objects.link(k);k.parent=w;k.location=-Vector(BF1['pivot'])*SK
