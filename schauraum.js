@@ -96,13 +96,13 @@ vec3 CustomToneMapping(vec3 c){
   const C5=Math.cos(5*Math.PI/180),S5=Math.sin(5*Math.PI/180);
   const ORT_VON={bf1:'felder',busch:'alpen',f2:'traeger',c160:'wueste',vl3:'kueste',vektor7:'alpen'};
   const MODELS=[
-    {id:'bf1',name:'BF1',     S:.0082,pivot:[153,35],
+    {id:'bf1',name:'BF1',     S:.0082,pivot:[173,35],
      OFF:{Rumpf_vorne:[0,0,0,0],Motor_A2212:[-75,0,0,.04],Prop:[-150,0,0,0],Haube:[0,0,85,0],
       Rumpf_hinten_VLeitwerk:[105,0,0,.08],Ruder_rechts:[165,38,32,.16],Ruder_links:[165,-38,32,.16],
       Fluegel_Mitte:[0,0,135,.06],Holmverbinder_rechts:[-80,0,140,.12],Holmverbinder_links:[-80,0,140,.12],Raststift_rechts:[-150,0,140,.14],Raststift_links:[-150,0,140,.14],
       Fluegel_rechts:[0,135,135,.1],Fluegel_links:[0,-135,135,.1],Querruder_rechts:[58,135,135,.18],Querruder_links:[58,-135,135,.18]},
      /* Ruderachsen: Querruder an der Hinterkante des Außenflügels, Ruder an der Hinterkante des V-Leitwerks */
-     HINGE:{Querruder_rechts:[[209.8,125-7*S5,30+7*C5],[0,C5,S5]],Querruder_links:[[209.8,-(125-7*S5),30+7*C5],[0,-C5,S5]],
+     HINGE:{Querruder_rechts:[[229.8,125-7*S5,30+7*C5],[0,C5,S5]],Querruder_links:[[229.8,-(125-7*S5),30+7*C5],[0,-C5,S5]],
       Ruder_rechts:[[477.3,10.95,20.66],[0,.8192,.5736]],Ruder_links:[[477.3,-10.95,20.66],[0,-.8192,.5736]]},
      CTL:/^(Querruder|Ruder)_/, MAT:{Motor_A2212:'motor'},
      prop:()=>makeProp(80,-37,true), propCenter:[-45,0,0],
@@ -111,8 +111,8 @@ vec3 CustomToneMapping(vec3 c){
      controls:(set,r)=>{set('Querruder_rechts',-r.da);set('Querruder_links',-r.da);set('Ruder_rechts',-(r.de+r.dr));set('Ruder_links',r.de-r.dr)},
      /* Servos aus der Konstruktion (mm): Gehäusemitte, Größe, Abtriebsachse, Wellenpunkt, Hebelrichtung, Hebellänge, Ruderhornloch */
      SERVOS:[
-      {host:'Fluegel_rechts',ctl:'Querruder_rechts',c:[155,279.5,48.2],s:[12.2,22.8,22.5],a:[0,0,-1],S:[155,276.3,36],d:[0,1,0],r:13,H:[215.2,287.6,36.2]},
-      {host:'Fluegel_links',ctl:'Querruder_links',c:[155,-279.5,48.2],s:[12.2,22.8,22.5],a:[0,0,-1],S:[155,-276.3,36],d:[0,-1,0],r:13,H:[215.2,-287.6,36.2]},
+      {host:'Fluegel_rechts',ctl:'Querruder_rechts',c:[175,279.5,48.2],s:[12.2,22.8,22.5],a:[0,0,-1],S:[175,276.3,36],d:[0,1,0],r:13,H:[235.2,287.6,36.2]},
+      {host:'Fluegel_links',ctl:'Querruder_links',c:[175,-279.5,48.2],s:[12.2,22.8,22.5],a:[0,0,-1],S:[175,-276.3,36],d:[0,-1,0],r:13,H:[235.2,-287.6,36.2]},
       /* Leitwerksservos seit Heck v6: seitlich im hinteren Rumpf, Abtrieb nach außen, Hebel senkrecht nach oben, 125 mm Gestänge außen unter der Flosse zum Ruderhorn.
          g = Höhe des Getriebedoms über dem Gehäuse; S liegt dann auf der Gehäusefläche. */
       {host:'Rumpf_hinten_VLeitwerk',ctl:'Ruder_rechts',c:[347,15.75,11.8],s:[22.8,22.7,12.2],a:[0,1,0],S:[352.4,27.1,11.8],d:[0,0,1],r:10,g:4,H:[477.3,35.72,21.51]},
@@ -211,7 +211,7 @@ vec3 CustomToneMapping(vec3 c){
     const add=(name,obj)=>{const g=new T.Group();g.add(obj);model.add(g);partG[name]=g;parts.push({name,obj:g,off:M.OFF[name]||[0,0,0,0]})};
     const P=M.prop();add('Prop',P.group);(P.more||[]).forEach(([n,o])=>add(n,o));
     Object.assign(M,{plane,model,parts,ctl,ziele,spin:P.prop,disc:P.disc});
-    return M.ready=fetch('/data/'+M.id+'.json?v=2').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(decode).then(async list=>{
+    return M.ready=fetch('/data/'+M.id+'.json?v=3').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(decode).then(async list=>{
       let t0=performance.now();
       for(const [name,g] of list){
         if(performance.now()-t0>8){await atem();t0=performance.now()}
