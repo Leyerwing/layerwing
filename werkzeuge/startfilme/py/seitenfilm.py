@@ -1,7 +1,7 @@
-"""Vom gerechneten Bild zum fertigen Film der Startseite, alles auf dem PC, nur Prozessor: python seitenfilm.py name[,name]
+"""Vom gerechneten Bild zum fertigen Film der Startseite, unter Windows und am Mac: python seitenfilm.py name[,name]   (LW_BLENDER = Pfad zu Blender)
    filme.json: name -> {"q":Ordner in out,"art":"exr|png|jpg","n":Bilder,"ueber":Überblendung,"ueberhang":Bilder,"stufe":Entwicklung,"aus":[[Kürzel,Codec,Breite,Höhe,CRF,Stufe,Bittiefe],...]}"""
 import os,sys,json,subprocess,time,shutil
-HIER=os.path.dirname(os.path.abspath(__file__));W=os.path.dirname(HIER);LOG=os.path.join(W,'log');BL=r'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe';FLAG=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS
+HIER=os.path.dirname(os.path.abspath(__file__));W=os.path.dirname(HIER);LOG=os.path.join(W,'log');BL=os.environ.get('LW_BLENDER') or (r'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' if os.name=='nt' else '/Applications/Blender.app/Contents/MacOS/Blender');FLAG=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS if os.name=='nt' else 0
 Z=os.path.join(W,'film','seite');os.makedirs(Z,exist_ok=True);F=json.load(open(os.path.join(HIER,'filme.json')))
 def los(sk,arg,log,env=None):return subprocess.Popen([BL,'-b','--factory-startup','--python',os.path.join(HIER,sk),'--',*map(str,arg)],stdout=open(os.path.join(LOG,log),'a'),stderr=subprocess.STDOUT,cwd=W,env=dict(os.environ,**(env or {})),creationflags=FLAG)
 def frei():return shutil.disk_usage(W).free/1e9

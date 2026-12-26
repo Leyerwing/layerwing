@@ -22,6 +22,10 @@ Ein Ordner außerhalb des Projekts mit `py/` (dieser Ordner), `data/` (Kopie aus
 Gerechnet wurde unter Windows mit Blender 5.3 und einer RTX 5070, je Bild etwa zwei Sekunden. Für Probebilder reicht `bpy` auf dem Prozessor:
 `AUS=out/probe python3 py/lauf.py auftakt_quer 640 360 8 0,300`
 
+`py/` muss eine echte Kopie sein, kein Verweis auf einen anderen Ordner: Die Skripte suchen die Netze in `py/../data`.
+Die Netze in `data/` dieses Verzeichnisses sind nur eine leichte Außenhaut. Sobald man in ein Modell hineinsieht (Bauszenen, Druckplatten), braucht es das feine Netz, sonst sind innen schwarze Löcher zu sehen. Das feine Netz liegt nicht hier.
+Am Mac den Pfad zu Blender mit `LW_BLENDER` angeben, gerechnet wird dort mit Metal.
+
 ## Ablauf
 
 1. `schlange.py` arbeitet `schlange.json` ab: rechnet jede Szene mit `lauf.py` und macht Platz, sobald ein Spiel läuft. Das Ergebnis sind EXR-Dateien, Licht und Farbe bleiben also änderbar.
@@ -35,5 +39,7 @@ Gerechnet wurde unter Windows mit Blender 5.3 und einer RTX 5070, je Bild etwa z
 4. `mobil.sh spiel,fluegel,buehne,schluss` schneidet aus den großen Filmen die Fassungen fürs Handy (`…-mobil-1296.mp4`): derselbe Ausschnitt, den das Handy zeigt, bei halber Dateigröße.
 5. `seitenprobe.py chrome 2545 1300 1 0` geht im echten Browser alle Filme durch: welche Datei, wie groß, wie gleichmäßig. `seitenprobe.py edge 390 844 3 1` macht dasselbe in Handygröße.
    `laufprobe.py` misst einen einzelnen Film länger.
+
+Im Film zum Flugspiel ist die Szene `felder` vom 26.12.2026 (Flügel des BF1 20 mm weiter hinten). Die vier anderen Szenen sind auf das Flugverhalten vom 24.12. abgestimmt, dafür `SEITE` auf eine Kopie des Stands `9aea5a4` setzen.
 
 Die Landschaft steht in `landschaft.py` und für die Schleifen in `landschaft_s.py`, die Kamerafahrten stehen in `szenen_seite.py`, die Datenblattbilder in `szenen_blatt.py`, die übrigen Bauteile in `szenen.py`.
