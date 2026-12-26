@@ -1,6 +1,6 @@
 """Unsichtbarer Browser auf dem PC: Webseite und Flugspiel Bild für Bild aufnehmen. Nur Bordmittel (CDP über WebSocket), eigenes Profil im Arbeitsordner"""
 import socket,base64,os,struct,json,subprocess,time,threading,http.server,urllib.request,urllib.parse,shutil,sys
-W=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SEITE=os.path.join(W,'seite')
+W=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SEITE=os.environ.get('SEITE') or os.path.join(W,'seite')
 class Lager(http.server.SimpleHTTPRequestHandler):
     """Dateien der Webseite, mit Teilabruf (für Videos nötig)"""
     protocol_version='HTTP/1.1'
@@ -43,7 +43,7 @@ class WS:
             if a&128:return o.decode('utf-8','replace')
 class Browser:
     def __init__(k,b,h,dpr=2,mobil=True,wurzel=None):
-        exe=next(p for p in (r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',r'C:\Program Files\Microsoft\Edge\Application\msedge.exe',r'C:\Program Files\Google\Chrome\Application\chrome.exe','/opt/google/chrome/chrome') if os.path.exists(p));k.srv,k.port=server(wurzel);k.prof=os.path.join(W,'browserprofil',str(os.getpid()));os.makedirs(k.prof,exist_ok=True)
+        exe=next(p for p in (r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',r'C:\Program Files\Microsoft\Edge\Application\msedge.exe',r'C:\Program Files\Google\Chrome\Application\chrome.exe','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/opt/google/chrome/chrome') if os.path.exists(p));k.srv,k.port=server(wurzel);k.prof=os.path.join(W,'browserprofil',str(os.getpid()));os.makedirs(k.prof,exist_ok=True)
         k.p=subprocess.Popen([exe,'--headless=new','--no-first-run','--no-default-browser-check','--disable-extensions','--disable-sync','--mute-audio','--hide-scrollbars','--autoplay-policy=no-user-gesture-required','--user-data-dir='+k.prof,'--remote-debugging-port=0','--remote-allow-origins=*',*(['--no-sandbox'] if sys.platform=='linux' else []),'about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         f=os.path.join(k.prof,'DevToolsActivePort')
         for _ in range(200):

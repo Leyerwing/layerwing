@@ -2,7 +2,7 @@
    spielfilm.py film|kacheln|teilen [szene,szene] [bilder zum Prüfen]"""
 import sys,os,time,base64;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from browser import *
-HILF="""()=>{window.requestAnimationFrame=()=>0;const F=window.__flug,S=F.S,T=THREE;F.QL.off=true;F.QL.base=1;F.renderer.setPixelRatio(1);window.dispatchEvent(new Event('resize'));document.getElementById('b-go').click();F.HI.an=false;F.snapCam();F.scene.userData.mark.material.visible=false;
+HILF="""()=>{window.requestAnimationFrame=()=>0;const F=window.__flug,S=F.S,T=THREE;F.QL.off=true;F.QL.floor=0;F.QL.base=1;F.QL.set(0);F.renderer.setPixelRatio(1);window.dispatchEvent(new Event('resize'));document.getElementById('b-go').click();F.HI.an=false;F.snapCam();F.scene.userData.mark.material.visible=false;
  window.V=(x,y,z)=>new T.Vector3(x,y,z);window.mix=(a,b,t)=>a+(b-a)*t;window.weich=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
  window.STUMM=f=>{const a=F.POST.render,b=F.renderer.render,c=F.SHD.update;F.POST.render=()=>{};F.renderer.render=()=>{};F.SHD.update=()=>{};try{f()}finally{F.POST.render=a;F.renderer.render=b;F.SHD.update=c}};
  window.SETZ=(x,y,z,psi,v,o)=>{o=o||{};const e=new T.Euler(o.pitch||0,psi,-(o.roll||0),'YXZ');S.Q.setFromEuler(e);const f=V(0,0,-1).applyEuler(e);S.pos.set(x,y,z);S.vel.copy(f).multiplyScalar(v);S.w.set(0,0,0);S.st.fill(0);S.bh=undefined;Object.assign(S,{ground:false,air:20,crashed:0,thr:o.thr===undefined?.6:o.thr,pw:o.thr===undefined?.6:o.thr,stalled:0,bounces:0,px:x,pz:z,gr:o.gr===undefined?1:o.gr,grT:o.gr===undefined?1:o.gr});if(F.plane.setGear)F.plane.setGear(S.gr);F.snapCam()};
@@ -16,7 +16,7 @@ T=lambda k,an:"()=>{__flug.keys."+k+"="+("true" if an else "false")+"}"
 SZENEN={
  # BF1 tief über dem Raps, die Sonne schräg voraus
  'felder':('?platz=felder&modell=bf1',72,"""()=>{const S=__flug.S,L=window.RAPS;SETZ(L[0],L[1]-1,L[2],L[3],25,{thr:.7});STUMM(()=>LAUF(.5,1/30));const f=V(-Math.sin(L[3]),0,-Math.cos(L[3])),r=V(Math.cos(L[3]),0,-Math.sin(L[3]));let y=S.pos.y;
-   KAM(t=>{y+=(S.pos.y-y)*.06;const k=weich(t/2.6),a=mix(-13.5,-10.5,k),q=mix(8.5,3.2,k);return [[S.pos.x+f.x*a+r.x*q,y+mix(1.7,3.1,k),S.pos.z+f.z*a+r.z*q],[S.pos.x+f.x*9-r.x*mix(2,0,k),y+.7,S.pos.z+f.z*9-r.z*mix(2,0,k)],mix(44,50,k)]})}""",{26:T('ArrowLeft',1),33:T('ArrowLeft',0),40:T('ArrowRight',1),47:T('ArrowRight',0)}),
+   KAM(t=>{y+=(S.pos.y-y)*.06;const k=weich(t/2.6),a=mix(-13.5,-10.5,k),q=mix(8.5,3.2,k);return [[S.pos.x+f.x*a+r.x*q,y+mix(1.7,3.1,k),S.pos.z+f.z*a+r.z*q],[S.pos.x+f.x*9-r.x*mix(2,0,k),y+.7,S.pos.z+f.z*9-r.z*mix(2,0,k)],mix(44,50,k)]})}""",{6:T('ArrowDown',1),9:T('ArrowDown',0),26:T('ArrowLeft',1),33:T('ArrowLeft',0),40:T('ArrowRight',1),47:T('ArrowRight',0),56:T('ArrowLeft',1),62:T('ArrowLeft',0)}),
  # Buschflugzeug über dem Bergsee
  'alpen':('?platz=alpen&modell=busch',72,"""()=>{const F=__flug,S=F.S,L=F.LAKE;SETZ(L.x+330,L.y+11,L.z-10,1.62,21,{thr:.62});STUMM(()=>LAUF(.5,1/30));let y=S.pos.y;
    KAM(t=>{y+=(S.pos.y-y)*.05;const k=weich(t/2.6);return [[S.pos.x+mix(17,14,k),y+mix(1.2,3.4,k),S.pos.z+mix(-6.5,3.5,k)],[S.pos.x-14,y+mix(2.6,2.2,k),S.pos.z],mix(46,52,k)]})}""",{22:T('ArrowRight',1),30:T('ArrowRight',0)}),
