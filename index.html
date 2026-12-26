@@ -490,6 +490,9 @@ html.nacht .auftakt::after{opacity:1}
 .fragen{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:32px clamp(32px,6vw,110px);align-items:start;border-top:1px solid var(--line);padding-top:var(--s120)}
 .fragen-kopf{position:sticky;top:calc(var(--kopf) + 32px)}
 .fragen-kopf p{margin-top:18px;color:var(--muted);max-width:36ch}
+.tipps p{max-width:36em;font-size:clamp(1.125rem,1.5vw,1.375rem);line-height:1.5;text-wrap:pretty}
+.tipps .knoepfe{margin-top:28px}
+@media (max-width:480px){.tipps .btn{width:100%}}
 .faq details{border-bottom:1px solid var(--line)}
 .faq details:first-of-type{border-top:1px solid var(--line)}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:66px;padding-block:14px;font-weight:600;font-size:clamp(1.0625rem,1.35vw,1.25rem);letter-spacing:-.015em;line-height:1.3}
@@ -955,6 +958,16 @@ const FRUEH=(()=>{const k=document.getElementById('film'),n=FILMART.hoch.matches
         <details><summary><h3>Funktioniert das auch mit Prusa oder Creality?</h3></summary><p>Ausprobiert haben wir es nicht. Die STL-Dateien lassen sich in jedem Slicer öffnen, Temperatur, Flow und Füllung stellst du dann selbst ein. Der Drucker braucht mindestens 256 × 256 mm Druckfläche und 250 mm Höhe.</p></details>
         <details><summary><h3>Brauche ich ein AMS?</h3></summary><p>Nein. Alle Modelle werden komplett aus einem Filament gedruckt, du brauchst nur eine Spule im Drucker. Bei der C-160 legst du für die Ruderplatte eine gelbe Spule ein.</p></details>
         <details><summary><h3>Darf ich gedruckte Modelle verkaufen?</h3></summary><p>Die Standardlizenz gilt für den privaten Gebrauch. Weitergeben oder Weiterverkaufen der Dateien ist nicht erlaubt. Für den Verkauf gedruckter Modelle gibt es auf Anfrage eine gewerbliche Lizenz.</p></details>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="hell" id="tipps" aria-labelledby="tipps-h" style="padding-bottom:var(--s120)">
+    <div class="wrap"><div class="fragen">
+      <div class="fragen-kopf"><h2 id="tipps-h">Wir sind ganz neu am Markt</h2></div>
+      <div class="tipps">
+        <p>Deshalb freuen wir uns über jeden Verbesserungsvorschlag. Dir ist beim Drucken, Bauen oder Fliegen etwas aufgefallen? Schreib uns. Wir nehmen Tipps liebend gern an, damit unsere Dateien immer besser werden.</p>
+        <div class="knoepfe"><a class="btn" href="mailto:info@layerwing.de?subject=Tipp%20f%C3%BCr%20LayerWing">Tipp per E-Mail schicken</a><a class="btn" href="https://www.instagram.com/layerwing/" target="_blank" rel="noopener">Auf Instagram schreiben</a></div>
       </div>
     </div></div>
   </section>
