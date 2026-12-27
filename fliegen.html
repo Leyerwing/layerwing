@@ -288,6 +288,14 @@ const PLANES=[
    {an:'Fluegel_rechts',zu:'Querruder_rechts',S:[175,276.4,36.7],a:[0,S5,-C5],l:[0,C5,S5],m:3.6,d:[0,C5,S5],r:13,h:5.7,w:-1.5,H:[235.2,289.5,36.2],z:[0,-1,0]}],
   snd:{f0:56,f1:188,motors:1,detune:1,whine:4.02},
   controls:(set,r)=>{set('Querruder_rechts',-r.da);set('Querruder_links',-r.da);set('Ruder_rechts',-(r.de+r.dr));set('Ruder_links',r.de-r.dr)}},
+ /* Vektor 64: der Impeller sitzt im Rumpf. Er dreht träger hoch als eine Luftschraube, bläst kein Ruder an und zieht nicht zur Seite, dafür läuft das Modell schnell.
+    Am echten Modell wird auf dem Bauch gelandet; für die Bahn bekommt es ein Einziehfahrwerk. */
+ {id:'vektor64',name:'Vektor 64',kn:'Vektor\u00A064',txt:'1.099 mm Spannweite, 1.286 g (berechnet)',pivot:[410,-5],kipp:0.012,rest:0.72,hart:2.9,vS:17.5,vMax:108,twr:.8,lauf:[.85,.75],roll:3.9,yaw:.9,tq:0,dih:.14,ar:7.3,wo:.01,wash:0,duenn:[130,1],
+  gear:{retract:1,trv:.2,sag:.07,legs:[{t:'oleo',a:[156,0,-28],b:[150,0,-103],R:20,w:11,fork:1,fold:['y',-1.5]},{t:'oleo',a:[440,112,-36],b:[444,128,-105],R:24,w:12,fold:['x',1.42],mir:1}]},
+  HINGE:{Querruder_R:[[470.78,244.5,-29.76],[.15924,.98724,.00036]],Querruder_L:[[470.78,-244.5,-29.76],[-.15924,.98724,-.00036]],Hoehenruder_innen_R:[[818.5,0,31.28],[0,1,0]],Hoehenruder_innen_L:[[818.5,0,31.28],[0,1,0]],Hoehenruder_aussen_R:[[818.5,0,31.28],[0,1,0]],Hoehenruder_aussen_L:[[818.5,0,31.28],[0,1,0]],Seitenruder:[[771.57,0,56],[.36597,0,.93063]]},
+  CTL:/^(Querruder|Hoehenruder|Seitenruder|Riegel)/,MAT:{Haube:'schwarz',Haubenzunge:'schwarz',Impeller:'dark',Rotor:'dark',CFK_Rohr:'dark',Akku:'dark',Regler:'dark',Empfaenger:'dark',Servo_Hoehe:'dark',Servo_Seite:'dark'},props:[],
+  snd:{f0:112,f1:520,motors:1,detune:1,whine:2.01,rausch:2.6},
+  controls:(set,r)=>{set('Querruder_R',-r.da);set('Querruder_L',r.da);for(const n of ['innen_R','innen_L','aussen_R','aussen_L'])set('Hoehenruder_'+n,-r.de);set('Seitenruder',-r.dr)}},
  {id:'busch',name:'Buschflugzeug',kn:'Busch\u00ADflugzeug',txt:'1.250 mm Spannweite, 2.421 g (berechnet)',pivot:[275,30],kipp:0.007,rest:0.82,hart:3.8,vS:13.5,vMax:56,twr:.8,roll:2.5,yaw:1.2,tq:.25,dih:.45,ar:6.5,wo:.02,wash:1,tail:true,
   HINGE:{Querruder_R:[[373.5,0,108],[0,1,0]],Querruder_L:[[373.5,0,108],[0,1,0]],Hoehenruder_R:[[815,0,40],[0,1,0]],Hoehenruder_L:[[815,0,40],[0,1,0]],Seitenruder:[[815,0,0],[0,0,1]]},
   CTL:/^(Querruder|Hoehenruder|Seitenruder)/,MAT:{Motor:'dark',Rad_R:'dark',Rad_L:'dark',Sporn:'dark'},wheels:/^(Rad|Felge)_/,props:[[152,-17,0,0,2,false]],
@@ -311,15 +319,7 @@ const PLANES=[
   HINGE:{Querruder_R:[[393.35,484.07,-18.05],[-0.0563,0.9967,0.058]],Querruder_L:[[393.35,-484.07,-18.05],[0.0563,0.9967,-0.058]],Hoehenruder_R:[[836.0,105.0,5.41],[0.0,1.0,-0.0047]],Hoehenruder_L:[[836.0,-105.0,5.41],[-0.0,1.0,0.0047]],Seitenruder:[[831.67,-4.43,100.75],[0.3465,0.0183,0.9379]]},
   CTL:/^(Querruder|Hoehenruder|Seitenruder)/,MAT:{Motor:'dark',Spinner:'dark',Haube:'glass',Akku:'dark',Regler:'dark',Empfaenger:'dark',Servo_Hoehe:'dark',Servo_Seite:'dark',Servo_Quer_R:'dark',Servo_Quer_L:'dark'},props:[[114.3,30,0,0,2,false]],
   snd:{f0:48,f1:160,motors:1,detune:1,whine:3.52},
-  controls:(set,r)=>{set('Querruder_R',-r.da);set('Querruder_L',r.da);set('Hoehenruder_R',-r.de);set('Hoehenruder_L',-r.de);set('Seitenruder',-r.dr)}},
- /* Vektor 64: der Impeller sitzt im Rumpf. Er dreht träger hoch als eine Luftschraube, bläst kein Ruder an und zieht nicht zur Seite, dafür läuft das Modell schnell.
-    Am echten Modell wird auf dem Bauch gelandet; für die Bahn bekommt es ein Einziehfahrwerk. */
- {id:'vektor64',name:'Vektor 64',kn:'Vektor\u00A064',txt:'1.099 mm Spannweite, 64-mm-Impeller',pivot:[410,-5],kipp:0.012,rest:0.72,hart:2.9,vS:17.5,vMax:108,twr:.8,lauf:[.85,.75],roll:3.9,yaw:.9,tq:0,dih:.14,ar:7.3,wo:.01,wash:0,duenn:[130,1],
-  gear:{retract:1,trv:.2,sag:.07,legs:[{t:'oleo',a:[156,0,-28],b:[150,0,-103],R:20,w:11,fork:1,fold:['y',-1.5]},{t:'oleo',a:[440,112,-36],b:[444,128,-105],R:24,w:12,fold:['x',1.42],mir:1}]},
-  HINGE:{Querruder_R:[[467.98,224,-29.8],[.16588,.98613,-.00629]],Querruder_L:[[467.98,-224,-29.8],[-.16588,.98613,.00629]],Hoehenruder_innen_R:[[818.68,0,31.28],[0,1,0]],Hoehenruder_innen_L:[[818.68,0,31.28],[0,1,0]],Hoehenruder_aussen_R:[[818.68,0,31.28],[0,1,0]],Hoehenruder_aussen_L:[[818.68,0,31.28],[0,1,0]],Seitenruder:[[771.76,0,56],[.3821,0,.9241]]},
-  CTL:/^(Querruder|Hoehenruder|Seitenruder|Riegel)/,MAT:{Haube:'schwarz',Impeller:'dark',Rotor:'dark'},props:[],
-  snd:{f0:112,f1:520,motors:1,detune:1,whine:2.01,rausch:2.6},
-  controls:(set,r)=>{set('Querruder_R',-r.da);set('Querruder_L',r.da);for(const n of ['innen_R','innen_L','aussen_R','aussen_L'])set('Hoehenruder_'+n,-r.de);set('Seitenruder',-r.dr)}}
+  controls:(set,r)=>{set('Querruder_R',-r.da);set('Querruder_L',r.da);set('Hoehenruder_R',-r.de);set('Hoehenruder_L',-r.de);set('Seitenruder',-r.dr)}}
 ];
 
 /* ---------- Bühne ---------- */
@@ -1759,7 +1759,7 @@ function lampen(fit,list){if(!LED.geo){LED.geo=new T.SphereGeometry(1,14,10)}
   fragmentShader:`varying vec2 vU;varying vec3 vC;void main(){float r=dot(vU,vU);if(r>1.0)discard;float a=1.0-r;gl_FragColor=vec4(vC*a*a*a,1.0);}`}));m.frustumCulled=false;m.renderOrder=5;m.userData.lamp=true;fit.add(m);return m}
 async function build(def){
   if(cache[def.id])return cache[def.id];
-  const r=await fetch('/data/'+def.id+'.json?v=4');if(!r.ok)throw new Error('Modell '+def.id+': '+r.status);
+  const r=await fetch('/data/'+def.id+'.json?v=5');if(!r.ok)throw new Error('Modell '+def.id+': '+r.status);
   const list=await decode(await r.json());
   const fit=new T.Group();fit.matrixAutoUpdate=false;
   fit.matrix.copy(BASIS).multiply(new T.Matrix4().makeScale(K,K,K)).multiply(new T.Matrix4().makeTranslation(-def.pivot[0],0,-def.pivot[1]));
