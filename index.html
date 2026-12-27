@@ -62,7 +62,8 @@ h2{font-size:clamp(2.1rem,4.6vw,4rem);line-height:1.02;letter-spacing:-.026em}
 h3{font-size:clamp(1.35rem,2vw,1.75rem)}
 p{margin:0;text-wrap:pretty}
 .nw{white-space:nowrap}
-.kurz{display:none}
+.kurz,.btn.am-handy{display:none}
+@media (max-width:900px){.btn.am-handy{display:inline-flex}.btn.am-rechner{display:none}}
 .intro{color:var(--muted);font-size:clamp(1.0625rem,1.35vw,1.25rem);max-width:58ch}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .block{padding-block:var(--s120)}
@@ -79,7 +80,7 @@ p{margin:0;text-wrap:pretty}
 .knoepfe{display:flex;flex-wrap:wrap;gap:10px}
 
 /* Kopf */
-.site-header{position:sticky;top:0;z-index:20;height:calc(var(--kopf) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);margin-bottom:calc(-1*var(--kopf) - env(safe-area-inset-top,0px));background:rgba(19,20,18,.97);color:var(--ink);transition:background-color .25s,color .3s}
+.site-header{position:sticky;top:0;z-index:20;height:calc(var(--kopf) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);margin-bottom:calc(-1*var(--kopf) - env(safe-area-inset-top,0px));background:#131412;color:var(--ink);transition:background-color .25s,color .3s}
 html.at-top:not(.recht):not(.menue-offen) .site-header{background:transparent}
 /* oben auf dem Film: dunkle Schrift auf hellem Himmel, helle Schrift auf den dunklen Szenen (Klasse nacht, setzt der Film) */
 html.at-top:not(.recht):not(.menue-offen):not(.nacht) .site-header{color:#171814;--fokus:#171814}
@@ -240,7 +241,8 @@ html.nacht .auftakt::after{opacity:1}
 .blatt h3{margin-top:18px;font-size:clamp(2.4rem,3.6vw,3.4rem);letter-spacing:-.04em;line-height:.98}
 .blatt .art{margin-top:12px;color:var(--muted)}
 .preis{margin-top:22px;font-size:1.9rem;font-weight:650;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
-.preis small{display:block;margin-top:5px;font-size:var(--t12);font-weight:400;letter-spacing:0;color:var(--muted)}
+.preis small{display:block;margin-top:6px;font-size:var(--t12);font-weight:400;letter-spacing:0;line-height:1.4;color:var(--muted)}
+.preis small b{display:block;margin-bottom:3px;font-size:var(--t14);font-weight:600;color:var(--ink)}
 .blatt .knoepfe{margin-top:20px;gap:8px}
 .blatt .knoepfe .btn{flex:1 1 130px}
 .blatt .knoepfe .btn-primary{flex-basis:100%;min-height:54px;font-size:var(--t16)}
@@ -260,6 +262,27 @@ html.nacht .auftakt::after{opacity:1}
   .punkte button{width:27px;height:36px}
   .b-foto{margin-left:0}
   .blatt{padding:26px 20px 0}
+  #bf1{scroll-margin-top:-8px;overflow-anchor:none}      /* geht die 3D-Ansicht auf, bleibt das Modell im Bild */
+}
+/* Handy: Foto, Name, Preis und Kaufknopf passen zusammen auf einen Bildschirm, der Text kommt danach */
+@media (max-width:760px),(max-width:1000px) and (max-height:520px){
+  .blatt{flex-flow:row wrap;align-items:baseline;column-gap:16px;padding-top:18px}
+  .blatt>*,.preis small{flex:0 0 100%}
+  .blatt h3{flex:1 0 auto;margin-top:12px;font-size:clamp(2rem,9vw,2.4rem)}
+  .preis{display:contents}
+  .preis span{margin-top:4px}
+  .preis small{margin-top:8px}
+  .blatt .knoepfe{margin-top:16px}
+  .blatt .art,.blatt dl,.blatt .ig{order:1}
+  .blatt .art{margin-top:24px}
+}
+@media (max-width:1000px) and (max-aspect-ratio:1/1){.buehne:not(.raum){width:100%;max-height:max(180px,calc(100svh - 440px))}}
+@media (max-width:760px) and (max-aspect-ratio:1/1){.buehne:not(.raum){max-height:max(180px,calc(100svh - 300px))}}
+@media (max-width:360px){.b-start{min-height:40px;padding:8px 13px;font-size:var(--t12)}}
+/* Handy quer: Bild links, Karte rechts */
+@media (max-width:1000px) and (max-height:520px) and (min-aspect-ratio:1/1){
+  .halle{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .buehne:not(.raum){position:sticky;top:var(--kopf);aspect-ratio:auto;height:calc(100svh - var(--kopf))}
 }
 /* Maßstab: ein Kästchen ist eine Druckplatte. Zugleich die Auswahl der Modelle */
 .massstab{margin-bottom:clamp(28px,3.2vw,48px)}
@@ -706,7 +729,7 @@ html.lb-open{overflow:hidden}
     </nav>
     <div class="kopf-tat">
       <a class="btn ico-fly" href="/fliegen.html">Probefliegen</a>
-      <a class="btn btn-primary kopf-kauf" href="#modelle" data-zeig="bf1">BF1 kaufen</a>
+      <a class="btn btn-primary kopf-kauf" href="#bf1" data-zeig="bf1">BF1 kaufen</a>
     </div>
     <button class="menue" type="button" id="menue" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen"><i></i><i></i></button>
   </div>
@@ -744,7 +767,7 @@ const FILMART=(()=>{
   return {an,schmal,hoch,dateien,neu,bildda}})();
 /* Der Film ganz oben läuft los, sobald seine ersten Bilder da sind, und lädt dabei weiter. Er wartet nicht auf den Rest der Seite */
 const FRUEH=(()=>{const k=document.getElementById('film'),n=FILMART.hoch.matches?'auftakt-hoch':'auftakt',f={k,n,v:null,nein:false};
-  if(!k||!FILMART.an||scrollY>innerHeight)return f;
+  if(!k||!FILMART.an||scrollY>innerHeight||location.hash.length>1)return f;
   const v=f.v=FILMART.neu(k,FILMART.dateien(n,k)[0]);v.setAttribute('fetchpriority','high');FILMART.bildda(v,()=>{v.classList.add('oben');k.classList.add('film-an')});
   const p=v.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError'){f.nein=true;if(f.sag)f.sag()}});return f})();
       </script>
@@ -753,7 +776,8 @@ const FRUEH=(()=>{const k=document.getElementById('film'),n=FILMART.hoch.matches
       <h1 id="hero-h"><span>Vom <span class="nw" style="display:inline">3D-Drucker</span></span> <span>in die Luft</span></h1>
       <p>RC-Flugzeuge zum 3D-Drucken, ab 14,90&nbsp;€ inkl. MwSt. Du kaufst die Datei, druckst sie zu Hause und baust daraus ein Modell, das du aus der Hand startest.</p>
       <div class="knoepfe">
-        <a class="btn btn-primary gross" href="#modelle">Modelle ansehen</a>
+        <a class="btn btn-primary gross am-handy" href="#bf1" data-zeig="bf1">BF1 kaufen</a>
+        <a class="btn btn-primary gross am-rechner" href="#modelle">Modelle ansehen</a>
         <a class="btn gross ico-fly" href="/fliegen.html"><span class="lang">Im Browser probefliegen</span><span class="kurz">Probefliegen</span></a>
       </div>
     </div>
@@ -772,7 +796,7 @@ const FRUEH=(()=>{const k=document.getElementById('film'),n=FILMART.hoch.matches
       <div class="ms-rolle"><div class="ms-reihe" id="reihe" role="tablist" aria-label="Modell wählen"></div></div>
       <p class="ms-text">Alle sechs im selben Maßstab. Ein Kästchen ist eine Druckplatte, 256 × 256 mm. Alle Bilder und Filme sind am Computer erzeugt.</p>
     </div>
-    <div class="halle">
+    <div class="halle" id="bf1">
       <div class="buehne" id="buehne">
         <div class="b-laedt" aria-hidden="true"></div>
         <div id="fotos"></div>
@@ -1632,7 +1656,7 @@ $('#fotos').innerHTML=PRODUCTS.map((p,i)=>`<img ${i?'data-src':'src'}="/images/f
 $('#blaetter').innerHTML=PRODUCTS.map((p,i)=>`<div class="blatt" id="blatt-${p.id}" role="tabpanel" aria-labelledby="tab-${p.id}"${i?' hidden':''}>
     <p class="staende"><span class="stand${p.buy?' ok':''}">${p.buy?'Jetzt erhältlich':'In Arbeit'}</span><span class="stand">Experimentell</span></p>
     <h3>${p.name}</h3><p class="art">${KURZ[p.id]}</p>
-    <p class="preis">${priceTxt(p)}<small>${p.buy?'inkl. MwSt., Download sofort nach dem Kauf, private Drucklizenz':p.price==null?'Der Preis steht noch nicht fest':'geplant, inkl. MwSt., noch nicht erhältlich'}</small></p>
+    <p class="preis"><span>${priceTxt(p)}</span><small>${p.buy?'<b>Druckdatei, kein gedrucktes Modell</b>inkl. MwSt., Download sofort nach dem Kauf, private Drucklizenz, Bild am Computer erzeugt':p.price==null?'Der Preis steht noch nicht fest':'geplant, inkl. MwSt., noch nicht erhältlich'}</small></p>
     <div class="knoepfe">${kaufBtn(p)}<button class="btn" type="button" data-open="${p.id}">Datenblatt</button><a class="btn ico-fly" href="/fliegen.html?modell=${p.id}">Probefliegen</a></div>
     <dl><div><dt>Spannweite</dt><dd>${mm(p.span)}</dd></div><div><dt>Abfluggewicht, berechnet</dt><dd>${mass(p.weight)} g</dd></div><div><dt>Druckzeit</dt><dd>${p.time?p.time.replace(' h',' Stunden'):'folgt'}</dd></div><div><dt>Druckplatten</dt><dd>${p.plates||'folgen'}</dd></div>${p.gedruckt?`<div><dt>Gedruckt auf</dt><dd>${p.gedruckt}</dd></div>`:''}<div><dt>Filament${p.time?'':', berechnet'}</dt><dd>${mass(Object.values(p.fil).reduce((a,b)=>a+b,0))} g</dd></div></dl>
     <p class="ig">Experimentelles Modell: ${p.probe?p.probe+' ':''}Plane jeden Flug so, dass bei einem Absturz niemand zu Schaden kommt. <a href="#sicherheit">Sicherheitshinweise</a></p>
@@ -1991,15 +2015,19 @@ document.addEventListener('keydown',e=>{
 
 /* Rechtstexte als eigene Ansichten */
 const LEGAL=['impressum','datenschutz','agb','widerruf','widerrufen'];
-function route(){
+function route(erst){
   const h=location.hash.slice(1), isL=LEGAL.includes(h);
   $('#top').hidden=isL; $('#legal').hidden=!isL; document.documentElement.classList.toggle('recht',isL);
   document.querySelectorAll('.legal').forEach(a=>a.hidden=a.dataset.page!==h);
   if(isL){window.scrollTo(0,0);$('#kaufleiste').classList.remove('an')}
-  else if(h){const el=document.getElementById(h); if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView()}}
+  else if(h){const el=document.getElementById(h); if(el){if(el.tagName==='DETAILS')el.open=true;if(h==='bf1')SCHAU.zeig(h,true);
+    if(!erst){el.scrollIntoView();return}
+    /* gleich hier eingestiegen: ohne Fahrt hin. Kommt die Schrift später, verschiebt sich der Text darüber, dann noch einmal nachstellen, solange niemand geblättert hat */
+    let y;const hin=()=>{if(y===undefined||Math.abs(scrollY-y)<2){el.scrollIntoView({behavior:'instant'});y=scrollY}};
+    hin();if(document.fonts)document.fonts.ready.then(hin);window.addEventListener('load',hin,{once:true})}}
 }
-window.addEventListener('hashchange',route);
-route();
+window.addEventListener('hashchange',()=>route());
+route(true);
 })();
 </script>
 </body>
