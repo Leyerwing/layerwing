@@ -283,6 +283,9 @@ const PLANES=[
   gear:{trv:.16,sag:.05,legs:[{t:'oleo',a:[42,0,-27],b:[38,0,-84],R:18,w:11,fork:1},{t:'bow',a:[206,20,-29],b:[210,100,-80],R:22,w:13,mir:1}]},
   HINGE:{Querruder_rechts:[[229.8,125-7*S5,30+7*C5],[0,C5,S5]],Querruder_links:[[229.8,-(125-7*S5),30+7*C5],[0,-C5,S5]],Ruder_rechts:[[477.3,10.95,20.66],[0,.8192,.5736]],Ruder_links:[[477.3,-10.95,20.66],[0,-.8192,.5736]]},
   CTL:/^(Querruder|Ruder)_/,MAT:{Motor_A2212:'dark'},props:[[80,-37,0,0,2,true]],
+  /* Servos wie in der Konstruktion: Welle an der Gehäusefläche, Wellenrichtung, Gehäuse und sein Versatz, Armrichtung, Loch im Arm, Höhe von Arm und Draht, Loch im Ruderhorn und wohin die Biegung dort zeigt */
+  servos:[{an:'Rumpf_hinten_VLeitwerk',zu:'Ruder_rechts',S:[352.4,24.6,11.8],a:[0,1,0],l:[-1,0,0],m:5.4,d:[0,0,1],r:10,h:6.5,w:1.7,H:[477.3,35.72,21.51],z:[0,-.8192,-.5736]},
+   {an:'Fluegel_rechts',zu:'Querruder_rechts',S:[175,276.4,36.7],a:[0,S5,-C5],l:[0,C5,S5],m:3.6,d:[0,C5,S5],r:13,h:5.7,w:-1.5,H:[235.2,289.5,36.2],z:[0,-1,0]}],
   snd:{f0:56,f1:188,motors:1,detune:1,whine:4.02},
   controls:(set,r)=>{set('Querruder_rechts',-r.da);set('Querruder_links',-r.da);set('Ruder_rechts',-(r.de+r.dr));set('Ruder_links',r.de-r.dr)}},
  {id:'busch',name:'Buschflugzeug',kn:'Busch\u00ADflugzeug',txt:'1.250 mm Spannweite, 2.421 g (berechnet)',pivot:[275,30],kipp:0.007,rest:0.82,hart:3.8,vS:13.5,vMax:56,twr:.8,roll:2.5,yaw:1.2,tq:.25,dih:.45,ar:6.5,wo:.02,wash:1,tail:true,
@@ -1647,6 +1650,44 @@ function makeWheel(R,w){
   for(let i=0;i<5;i++){const b=new T.Mesh(new T.CylinderGeometry(R*.055,R*.055,w*.66,10),matDark),a=i*Math.PI*2/5;b.position.set(Math.cos(a)*R*.36,0,Math.sin(a)*R*.36);g.add(b)}
   g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});return g;
 }
+/* ---------- Servos ----------
+   Handelsübliche 9-g-Servos: blaues Gehäuse mit Laschen, Schrauben und Getriebedom, darauf ein weißer Arm mit Löchern. Ein 1,2-mm-Stahldraht mit zwei Biegungen führt zum Ruderhorn.
+   Der Arm dreht sich immer genau so weit, wie der Draht es bei diesem Ruderausschlag verlangt. ---------- */
+const matServo=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.36,clearcoat:.45,clearcoatRoughness:.28,envMap:ENV,envMapIntensity:.6}),matArm=new T.MeshStandardMaterial({color:0xE6E3DA,roughness:.5,envMap:ENV,envMapIntensity:.4}),matDraht=new T.MeshStandardMaterial({vertexColors:true,color:0xC6C9CC,roughness:.26,metalness:.9,envMap:ENV,envMapIntensity:1.1});
+[matServo,matArm,matDraht].forEach(m=>keepSharp(m));ENVM.push(matServo,matArm,matDraht);
+const SERVO=(()=>{const n=coarse?8:13,Y=new T.Vector3(0,1,0),M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Vector3(1,1,1);
+  /* mehrere Körper zu einem Netz, jeder mit seiner Farbe */
+  const eins=L=>{const T_=L.map(([g,f])=>{const p=g.attributes.position.array.map(v=>Math.round(v*1e4)/1e4),i=g.index?g.index.array:Uint32Array.from({length:p.length/3},(_,k)=>k);return [...creased(p,i,.79),new T.Color(f===undefined?0xffffff:f).convertSRGBToLinear()]});let c=0;for(const [q] of T_)c+=q.length;
+    const p=new Float32Array(c),q=new Float32Array(c),k=new Float32Array(c),g=new T.BufferGeometry();c=0;for(const [u,v,w] of T_){p.set(u,c);q.set(v,c);for(let j=0;j<u.length;j+=3){k[c+j]=w.r;k[c+j+1]=w.g;k[c+j+2]=w.b}c+=u.length}
+    g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(q,3));g.setAttribute('color',new T.BufferAttribute(k,3));return g};
+  /* Umriss in der Ebene (x, z), von y0 bis y1 hochgezogen, Kanten leicht gebrochen */
+  const platte=(sh,y0,y1,f,k)=>{const g=new T.ExtrudeGeometry(sh,{depth:y1-y0-2*f,bevelEnabled:true,bevelThickness:f,bevelSize:f,bevelOffset:-f,bevelSegments:1,curveSegments:coarse?Math.ceil(k*.6):k});g.rotateX(-Math.PI/2);g.translate(0,y0+f,0);return g};
+  const dreh=(P,x,z)=>{const g=new T.LatheGeometry(P.map(q=>new T.Vector2(...q)),n*2);g.translate(x,0,z||0);return g};
+  const stab=(a,b,r)=>{const d=b.clone().sub(a),g=new T.CylinderGeometry(r,r,d.length(),coarse?6:10,1);g.applyMatrix4(M.compose(a.clone().addScaledVector(d,.5),Q.setFromUnitVectors(Y,d.normalize()),E));return g},kugel=(a,r)=>{const g=new T.SphereGeometry(r,coarse?6:10,6);g.translate(a.x,a.y,a.z);return g};
+  const eck=(x0,x1,b,r)=>{const s=new T.Shape();s.moveTo(x0+r,-b);s.lineTo(x1-r,-b);s.quadraticCurveTo(x1,-b,x1,-b+r);s.lineTo(x1,b-r);s.quadraticCurveTo(x1,b,x1-r,b);s.lineTo(x0+r,b);s.quadraticCurveTo(x0,b,x0,b-r);s.lineTo(x0,-b+r);s.quadraticCurveTo(x0,-b,x0+r,-b);return s};
+  const BLAU=0x2350B8,FUGE=0x0E2566,TIEF=0x2A2C2F;
+  /* Kreuzschlitzschraube mit Linsenkopf */
+  const schraube=(x,y,z,r)=>{const L=[[dreh([[r,0],[r*.96,r*.34],[r*.7,r*.56],[0,r*.66]].map(q=>[q[0],q[1]+y]),x,z)]];for(const k of [0,1]){const g=new T.BoxGeometry(k?r*.24:r*1.15,.06,k?r*1.15:r*.24);g.rotateY(.6);g.translate(x,y+r*.655,z);L.push([g,TIEF])}return L};
+  /* v: Angaben aus PLANES. Rückgabe: Gehäuse, Schrauben und Draht im Raum des Modells, dazu der Arm als eigener Körper */
+  return {bau:(v,h)=>{const V=q=>new T.Vector3(...q),a=V(v.a).normalize(),l=V(v.l).normalize(),d=V(v.d).normalize(),b=new T.Vector3().crossVectors(a,d),S=V(v.S),o=new T.Group(),m=v.m,x0=m-11.4,x1=m+11.4;
+     const raum=(x,y,p)=>new T.Matrix4().makeBasis(x,y,new T.Vector3().crossVectors(x,y)).setPosition(p),mesh=(g,mt,mx)=>{const q=new T.Mesh(g,mt);q.castShadow=q.receiveShadow=true;if(mx){q.matrixAutoUpdate=false;q.matrix.copy(mx)}o.add(q);return q};
+     /* Laschen mit offenem Schlitz an beiden Enden */
+     const la=new T.Shape(),B=6.1,e=16.1,lo=14.1;la.moveTo(m-e,-B);la.lineTo(m+e,-B);la.lineTo(m+e,-.6);la.lineTo(m+lo+.8,-.6);la.absarc(m+lo,0,1,-.64,.64,true);la.lineTo(m+e,.6);la.lineTo(m+e,B);la.lineTo(m-e,B);la.lineTo(m-e,.6);la.lineTo(m-lo-.8,.6);la.absarc(m-lo,0,1,Math.PI-.64,Math.PI+.64,true);la.lineTo(m-e,-.6);la.closePath();
+     const G=raum(l,a,S);
+     mesh(eins([[platte(eck(x0,x1,B,.9),-22.7,0,.35,4),BLAU],[platte(eck(x0-.03,x1+.03,B+.03,.9),-3.42,-3.26,.02,2),FUGE],[platte(la,-6.8,-4.3,.22,5),BLAU],[dreh([[5.9,0],[5.9,3.65],[5.55,4],[0,4]],0),BLAU],[dreh([[2.9,0],[2.9,3.65],[2.55,4],[0,4]],7),BLAU]]),matServo,G);
+     mesh(eins([...schraube(m-lo,-4.3,0,2),...schraube(m+lo,-4.3,0,2),...schraube(0,v.h+1.6,0,1.7),[dreh([[2.3,4],[2.3,v.h],[0,v.h]],0)]]),matDraht,G);
+     /* Arm: Nabe und schlanker Hebel, die Löcher sind echt */
+     const R=3.5,q=2.05,t=v.r+2.4-q,al=Math.acos((R-q)/t),sh=new T.Shape();sh.absarc(0,0,R,al,2*Math.PI-al,false);sh.absarc(t,0,q,-al,al,false);sh.closePath();for(let x=v.r;x>4.6;x-=2){const p=new T.Path();p.absarc(x,0,.62,0,2*Math.PI,true);sh.holes.push(p)}
+     const arm=new T.Mesh(eins([[platte(sh,-.8,.8,.18,7)],[dreh([[2.3,-1.9],[3.3,-1.9],[3.5,-1.6],[3.5,1.35],[3.25,1.6],[0,1.6]],0)]]),matArm);arm.castShadow=arm.receiveShadow=true;const aq=new T.Quaternion().setFromRotationMatrix(raum(d,a,new T.Vector3()));arm.position.copy(S).addScaledVector(a,v.h);o.add(arm);
+     /* Draht: ein starres Stück mit beiden Biegungen, gebaut in Mittelstellung */
+     const C=S.clone().addScaledVector(a,v.h+v.w),A=C.clone().addScaledVector(d,v.r),H=V(v.H),z=a.clone().multiplyScalar(-Math.sign(v.w)*3.4),r=.62,N=new T.Vector3(),w=H.clone().sub(A),L=w.length(),w0=w.clone().divideScalar(L),hz=V(v.z).multiplyScalar(3.6);
+     const draht=new T.Mesh(eins([[stab(N,w,r)],[stab(N,z,r)],[stab(w,w.clone().add(hz),r)],[kugel(N,r)],[kugel(w,r)],[kugel(z,r)],[kugel(w.clone().add(hz),r)]]),matDraht);draht.castShadow=draht.receiveShadow=true;draht.position.copy(A);o.add(draht);
+     const rel=H.clone().sub(h.p),u=new T.Vector3();let s=0;
+     const stell=()=>{u.copy(rel).applyQuaternion(h.holder.quaternion).add(h.p).sub(C);const x=u.dot(d),y=u.dot(b),k=Math.acos(clamp((v.r*v.r+u.lengthSq()-L*L)/(2*v.r*Math.hypot(x,y)),-1,1)),f=Math.atan2(y,x);if(!s)s=Math.abs(f+k)<Math.abs(f-k)?1:-1;const w=f+s*k;
+       arm.quaternion.setFromAxisAngle(a,w).multiply(aq);draht.position.copy(C).addScaledVector(d,v.r*Math.cos(w)).addScaledVector(b,v.r*Math.sin(w));draht.quaternion.setFromUnitVectors(w0,u.add(C).sub(draht.position).normalize())};
+     stell();return {o,stell}},
+   /* linke Seite: dasselbe an der Mittelebene gespiegelt */
+   spiegel:v=>{const q=p=>[p[0],-p[1],p[2]];return Object.assign({},v,{an:v.an.replace('rechts','links'),zu:v.zu.replace('rechts','links'),S:q(v.S),a:q(v.a),l:q(v.l),d:q(v.d),H:q(v.H),z:q(v.z)})}}})();
 /* Farbe des Bodenlichts je Untergrund (Gras, Raps, Acker, Weg, Bahn, Wasser), dazu das Licht, das den Boden trifft */
 const BNC={u:{value:new T.Color(0,0,0)},t:new T.Color(),g:new T.Color(SC.pal[0]).lerp(new T.Color(SC.pal[1]),.5),y:new T.Color(.62,.52,.05),a:new T.Color(.34,.25,.17),p:new T.Color(.5,.48,.42),r:new T.Color(.2,.2,.2),w:new T.Color(.1,.2,.28),
   l:new T.Color(SC.sunC).multiplyScalar(SC.sunI*Math.max(SUN.y,.12)).add(new T.Color(SC.hemi[0]).multiplyScalar(SC.hemi[2]))};
@@ -1716,7 +1757,7 @@ function lampen(fit,list){if(!LED.geo){LED.geo=new T.SphereGeometry(1,14,10)}
   fragmentShader:`varying vec2 vU;varying vec3 vC;void main(){float r=dot(vU,vU);if(r>1.0)discard;float a=1.0-r;gl_FragColor=vec4(vC*a*a*a,1.0);}`}));m.frustumCulled=false;m.renderOrder=5;m.userData.lamp=true;fit.add(m);return m}
 async function build(def){
   if(cache[def.id])return cache[def.id];
-  const r=await fetch('/data/'+def.id+'.json?v=3');if(!r.ok)throw new Error('Modell '+def.id+': '+r.status);
+  const r=await fetch('/data/'+def.id+'.json?v=4');if(!r.ok)throw new Error('Modell '+def.id+': '+r.status);
   const list=await decode(await r.json());
   const fit=new T.Group();fit.matrixAutoUpdate=false;
   fit.matrix.copy(BASIS).multiply(new T.Matrix4().makeScale(K,K,K)).multiply(new T.Matrix4().makeTranslation(-def.pivot[0],0,-def.pivot[1]));
@@ -1752,7 +1793,7 @@ async function build(def){
     {const b=g.boundingBox,s=[b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z],k=s.indexOf(Math.max(...s)),n=g.attributes.position.count,a=new Int8Array(n*3);for(let i=0;i<n;i++)a[i*3+k]=1;g.setAttribute('aLy',new T.BufferAttribute(a,3))}      /* gedruckt wird stehend: die Schichten liegen quer zur längsten Seite */
     const H=def.HINGE[name];
     const c=g.boundingBox.getCenter(new T.Vector3());outer.position.copy(c);        /* Drehpunkt für Trümmer: die Mitte des Teils */
-    if(H){holder.position.set(H[0][0]-c.x,H[0][1]-c.y,H[0][2]-c.z);mesh.position.set(-H[0][0],-H[0][1],-H[0][2]);hinge[name]={holder,axis:new T.Vector3(H[1][0],H[1][1],H[1][2]).normalize()}}
+    if(H){holder.position.set(H[0][0]-c.x,H[0][1]-c.y,H[0][2]-c.z);mesh.position.set(-H[0][0],-H[0][1],-H[0][2]);hinge[name]={holder,p:new T.Vector3(...H[0]),axis:new T.Vector3(H[1][0],H[1][1],H[1][2]).normalize()}}
     else holder.position.set(-c.x,-c.y,-c.z);
     holder.add(mesh);outer.add(holder);fit.add(outer);box.union(g.boundingBox);
     if(g.userData.lines&&(!def.MAT[name]||def.MAT[name]==='accent'))mesh.add(new T.LineSegments(g.userData.lines,lineMat));
@@ -1760,6 +1801,8 @@ async function build(def){
     if(def.wheels&&def.wheels.test(name)){mesh.visible=false;const b=g.boundingBox,R=(b.max.z-b.min.z)/2,wd=b.max.y-b.min.y;if(/^Rad/.test(name)){const w=makeWheel(R,wd);outer.add(w);wheels.push({w,R:R*K})}}
     parts.push({name,outer,c,bb:g.boundingBox,v:new T.Vector3(),w:new T.Vector3()});
   }
+  /* Servos sitzen an ihrem Druckteil und fliegen mit ihm davon, wenn es kracht */
+  const servos=[];for(const v0 of def.servos||[])for(const v of [v0,SERVO.spiegel(v0)]){const q=SERVO.bau(v,hinge[v.zu]);parts.find(p=>p.name===v.an).outer.children[0].add(q.o);servos.push(q)}
   const props=def.props.map(a=>{const p=makeProp(...a);const o=new T.Group();p.g.position.set(0,0,0);o.position.set(a[1],a[2],a[3]);o.add(p.g);fit.add(o);parts.push({outer:o,c:new T.Vector3(a[1],a[2],a[3]),v:new T.Vector3(),w:new T.Vector3()});return p});
   /* Fahrwerk wie am großen Vorbild: Bugrad und Hauptfahrwerk. Federbeine tauchen beim Aufsetzen ein (der Kolben schiebt sich in die Hülse),
      ein Bügel aus Federstahl spreizt sich. Bei Modellen mit Einziehfahrwerk klappen die Beine nach dem Abheben weg. */
@@ -1820,7 +1863,7 @@ async function build(def){
    const nah=(R.y-L.y)*.003;for(const [nm,g] of haut){const q=g.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i);for(const t of [L,R])if(Math.abs(y-t.y)<nah){t.x+=x;t.z+=z;t.n++;t.v=Math.min(t.v,x)}
      if(Math.abs(y-yc)<9&&x>heck[0]&&!def.CTL.test(nm))heck=[x,yc,z]}}
    const ort=(t,s)=>{const x=t.x/t.n;return [box.max.y-R.y>4?lerp(t.v,x,.12):x-2,t.y+s*.4,t.z/t.n]};M0.lampe=lampen(fit,[[ort(L,-1),[1,.035,.012]],[ort(R,1),[.02,.8,.12]],[[heck[0]+.6,heck[1],heck[2]],[.6,.54,.44]]])}
-  const M={def,fit,parts,LU,hinge,props,wheels,mounts,aero,lineMat,lampe:M0.lampe,low:lowAt,hull:hullAt,auge:auge*K,aTail,tipUp:(tipZ-def.pivot[1])*K,track,flex,setGear,retract:!!(def.gear&&def.gear.retract),trv:G0.trv,sag:G0.sag,kS,cS,imp:def.gear?Math.sqrt(kS/44)*G0.trv/.5:1,sprung:legs.length>0||gearLegs.length>0,span:(box.max.y-box.min.y)*K,gear:(def.pivot[1]-box.min.z)*K+.02,len:(box.max.x-box.min.x)*K,tailL:(box.max.x-def.pivot[0])*K,noseL:(def.pivot[0]-box.min.x)*K};
+  const M={def,fit,parts,LU,hinge,props,servos,wheels,mounts,aero,lineMat,lampe:M0.lampe,low:lowAt,hull:hullAt,auge:auge*K,aTail,tipUp:(tipZ-def.pivot[1])*K,track,flex,setGear,retract:!!(def.gear&&def.gear.retract),trv:G0.trv,sag:G0.sag,kS,cS,imp:def.gear?Math.sqrt(kS/44)*G0.trv/.5:1,sprung:legs.length>0||gearLegs.length>0,span:(box.max.y-box.min.y)*K,gear:(def.pivot[1]-box.min.z)*K+.02,len:(box.max.x-box.min.x)*K,tailL:(box.max.x-def.pivot[0])*K,noseL:(def.pivot[0]-box.min.x)*K};
   /* sich selbst beschattet das Flugzeug scharf; der weiche Schattenrand gilt nur für den Boden weit darunter */
   fit.traverse(o=>{const m=o.isMesh&&o.material;if(m&&m.isMeshStandardMaterial&&!(m.defines&&'EIGEN' in m.defines)){m.defines=Object.assign({},m.defines,{EIGEN:''});m.needsUpdate=true}});
   return cache[def.id]=M;
@@ -2619,7 +2662,7 @@ function frame(dt,still){
   if(!still&&P&&S.started&&card.hidden){const n=Math.max(1,Math.ceil(dt*120));for(let i=0;i<n;i++)step(dt/n)}
   if(P){
     craft.position.copy(S.pos);craft.quaternion.copy(S.Q);P.lineMat.opacity=.26*clamp(1.6-cam.position.distanceTo(S.pos)/(P.span*9),0,1);P.lineMat.visible=P.lineMat.opacity>.02;if(S.ground&&!S.crashed)craft.position.y+=S.bob+Math.abs(Math.sin(S.bankG))*P.track;
-    if(!S.crashed){S.cmp=S.ground?clamp(-S.bob,0,P.trv):lerp(S.cmp,0,1-Math.exp(-9*dt));P.flex(S.cmp);
+    if(!S.crashed){S.cmp=S.ground?clamp(-S.bob,0,P.trv):lerp(S.cmp,0,1-Math.exp(-9*dt));P.flex(S.cmp);for(const q of P.servos)q.stell();
       /* Einziehfahrwerk: nach dem Abheben fährt es ein und bleibt drin, auch im Tiefflug über Feldern oder Wasser.
          Ausgefahren wird nur im Landeanflug: nah am Platz, tief, langsam, nicht steigend und mit Kurs auf die Bahn (oder schon über ihr).
          Wer woanders mit Leerlauf ganz langsam auf festen Boden sinkt, landet außen: auch dann kommt es noch heraus. */
@@ -2686,15 +2729,17 @@ const POST=(()=>{
   o.mS=mk(`uniform sampler2D tC,tD;uniform vec4 uSun;uniform float uAsp;varying vec2 vUv;void main(){float s=step(0.99999,texture2D(tD,vUv).x),d=length((vUv-uSun.xy)*vec2(uAsp,1.0));
      vec3 c=min(texture2D(tC,vUv).rgb${HDR?'':'*8.0'},vec3(9.0));gl_FragColor=vec4(c*s*exp(-d*3.4),1.0);}`,{tC:{value:null},tD:{value:null},uSun:{value:new T.Vector4()},uAsp:{value:1}});
   o.mR=mk(`uniform sampler2D tC;uniform vec4 uSun;uniform float uL;varying vec2 vUv;void main(){vec2 st=(uSun.xy-vUv)*uL;vec3 s=vec3(0.0);float w=0.0;for(int i=0;i<6;i++){float k=1.0-float(i)*0.11;s+=texture2D(tC,vUv+st*float(i)).rgb*k;w+=k;}gl_FragColor=vec4(s/w,1.0);}`,{tC:{value:null},uSun:{value:new T.Vector4()},uL:{value:0}});
+  /* Ecken abdunkeln: gerechnet in halber Größe, gelesen genau in der Mitte eines Bildpunkts. Am Rand zwischen zweien runden manche Grafikkarten (Mac) von Zeile zu Zeile
+     anders, dann zöge sich ein dunkler Streifen quer über das ganze Bild. */
   o.ao=!coarse&&HDR;
   if(o.ao){const AH=`uniform sampler2D tD;uniform vec4 uP;uniform vec2 uPx;varying vec2 vUv;float tiefe(vec2 u){return uP.x/(texture2D(tD,u).x*2.0-1.0+uP.y);}`;
    o.mA=mk(AH+`float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(0.06711056,0.00583715))));}
     vec3 ort(vec2 u,float z){return vec3((u*2.0-1.0)*uP.zw*z,-z);}
-    void main(){float z=tiefe(vUv);if(z>900.0){gl_FragColor=vec4(1.0,z,0.0,1.0);return;}vec3 p=ort(vUv,z);
-     vec3 a=ort(vUv+vec2(uPx.x,0.0),tiefe(vUv+vec2(uPx.x,0.0)))-p,b=p-ort(vUv-vec2(uPx.x,0.0),tiefe(vUv-vec2(uPx.x,0.0))),c=ort(vUv+vec2(0.0,uPx.y),tiefe(vUv+vec2(0.0,uPx.y)))-p,e=p-ort(vUv-vec2(0.0,uPx.y),tiefe(vUv-vec2(0.0,uPx.y)));
+    void main(){vec2 m=(gl_FragCoord.xy*2.0-0.5)*uPx;float z=tiefe(m);if(z>900.0){gl_FragColor=vec4(1.0,z,0.0,1.0);return;}vec3 p=ort(m,z);
+     vec3 a=ort(m+vec2(uPx.x,0.0),tiefe(m+vec2(uPx.x,0.0)))-p,b=p-ort(m-vec2(uPx.x,0.0),tiefe(m-vec2(uPx.x,0.0))),c=ort(m+vec2(0.0,uPx.y),tiefe(m+vec2(0.0,uPx.y)))-p,e=p-ort(m-vec2(0.0,uPx.y),tiefe(m-vec2(0.0,uPx.y)));
      vec3 n=normalize(cross(abs(a.z)<abs(b.z)?a:b,abs(c.z)<abs(e.z)?c:e));
      float R=clamp(z*0.055,0.55,14.0),ra=min(R/(z*uP.w)*0.5,0.09),w=ign(gl_FragCoord.xy)*6.28318,s=0.0,as=uP.w/uP.z;
-     for(int i=0;i<12;i++){float f=(float(i)+0.5)/12.0,r=ra*sqrt(f)*(0.7+0.6*fract(w*7.3)),t=float(i)*2.39996+w;vec2 u=vUv+vec2(cos(t)*as,sin(t))*r;float q=tiefe(u);vec3 v=ort(u,q)-p;float l=length(v)+1e-4;s+=max(dot(n,v)/l-0.12,0.0)*(1.0-smoothstep(R*0.7,R*1.6,l));}
+     for(int i=0;i<12;i++){float f=(float(i)+0.5)/12.0,r=ra*sqrt(f)*(0.7+0.6*fract(w*7.3)),t=float(i)*2.39996+w;vec2 u=m+vec2(cos(t)*as,sin(t))*r;float q=tiefe(u);vec3 v=ort(u,q)-p;float l=length(v)+1e-4;s+=max(dot(n,v)/l-0.12,0.0)*(1.0-smoothstep(R*0.7,R*1.6,l));}
      gl_FragColor=vec4(clamp(1.0-s/12.0*2.3,0.0,1.0),z,0.0,1.0);}`,{tD:{value:null},uP:{value:new T.Vector4()},uPx:{value:new T.Vector2()}});
    o.mB=mk('uniform sampler2D tA;uniform vec2 uPx;varying vec2 vUv;void main(){vec2 c=texture2D(tA,vUv).rg;float s=c.r,w=1.0;for(int i=-3;i<=3;i++){if(i==0)continue;vec2 q=texture2D(tA,vUv+uPx*float(i)).rg;float k=exp(-abs(q.g-c.g)/(0.04*c.g+0.05)*2.0)*(1.0-abs(float(i))*0.18);s+=q.r*k;w+=k;}gl_FragColor=vec4(s/w,c.g,0.0,1.0);}',{tA:{value:null},uPx:{value:new T.Vector2()}})}
   const U0=()=>({tA:{value:null},uAo:{value:0},tC:{value:null},tD:{value:null},tB:{value:null},tR:{value:null},uRe:{value:new T.Matrix4()},uPx:{value:new T.Vector2()},uSun:{value:new T.Vector4()},uTint:{value:new T.Vector3(...SC.tint)},uBlur:{value:0},uT:{value:0},uAsp:{value:1},uRay:{value:0},uSat:{value:1},uTf:{value:new T.Vector2()},uFade:{value:0}});
