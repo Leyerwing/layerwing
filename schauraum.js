@@ -113,10 +113,10 @@ vec3 CustomToneMapping(vec3 c){
      SERVOS:[
       {host:'Fluegel_rechts',ctl:'Querruder_rechts',c:[175,279.5,48.2],s:[12.2,22.8,22.5],a:[0,0,-1],S:[175,276.3,36],d:[0,1,0],r:13,H:[235.2,287.6,36.2]},
       {host:'Fluegel_links',ctl:'Querruder_links',c:[175,-279.5,48.2],s:[12.2,22.8,22.5],a:[0,0,-1],S:[175,-276.3,36],d:[0,-1,0],r:13,H:[235.2,-287.6,36.2]},
-      /* Leitwerksservos seit Heck v6: seitlich im hinteren Rumpf, Abtrieb nach außen, Hebel senkrecht nach oben, 125 mm Gestänge außen unter der Flosse zum Ruderhorn.
+      /* Leitwerksservos seit Heck v7: seitlich im hinteren Rumpf, die Laschen liegen bündig in ihrer Vertiefung, Abtrieb nach außen, Hebel senkrecht nach oben, 125 mm Gestänge außen unter der Flosse zum Ruderhorn.
          g = Höhe des Getriebedoms über dem Gehäuse; S liegt dann auf der Gehäusefläche. */
-      {host:'Rumpf_hinten_VLeitwerk',ctl:'Ruder_rechts',c:[347,15.75,11.8],s:[22.8,22.7,12.2],a:[0,1,0],S:[352.4,27.1,11.8],d:[0,0,1],r:10,g:4,H:[477.3,35.72,21.51]},
-      {host:'Rumpf_hinten_VLeitwerk',ctl:'Ruder_links',c:[347,-15.75,11.8],s:[22.8,22.7,12.2],a:[0,-1,0],S:[352.4,-27.1,11.8],d:[0,0,1],r:10,g:4,H:[477.3,-35.72,21.51]}]},
+      {host:'Rumpf_hinten_VLeitwerk',ctl:'Ruder_rechts',c:[347,13.25,11.8],s:[22.8,22.7,12.2],a:[0,1,0],S:[352.4,24.6,11.8],d:[0,0,1],r:10,g:4,H:[477.3,35.72,21.51]},
+      {host:'Rumpf_hinten_VLeitwerk',ctl:'Ruder_links',c:[347,-13.25,11.8],s:[22.8,22.7,12.2],a:[0,-1,0],S:[352.4,-24.6,11.8],d:[0,0,1],r:10,g:4,H:[477.3,-35.72,21.51]}]},
     {id:'c160',name:'C-160',     S:.00508,pivot:[461,35],
      OFF:{"Rumpf_3":[0,0,0,0],"Rumpf_2":[-110,0,0,0.04],"Rumpf_1":[-220,0,0,0.08],"Akkuklappe":[-220,0,150,0.14],"Riegel":[-220,0,128,0.18],"Akku":[-220,0,80,0.16],"Rumpf_4":[110,0,0,0.04],"Rumpf_5":[220,0,0,0.08],"Heckklappe":[130,0,-140,0.14],"Servo_Heckklappe":[110,-80,0,0.16],"Empfaenger":[0,0,120,0.12],"SLW":[240,0,130,0.16],"Seitenruder":[330,0,130,0.22],"Servo_Hoehe":[220,70,-70,0.18],"Servo_Seite":[220,-70,-70,0.18],"Fluegelverbinder":[20,0,330,0.14],"Prop":[-290,60,120,0.2],"Prop_L":[-290,-60,120,0.2],"HLW_R":[260,110,20,0.16],"Hoehenruder_R":[340,110,20,0.22],"Fluegel_M_R":[20,60,250,0.08],"Fluegel_A_R":[20,170,250,0.1],"Fluegel_B_R":[20,280,250,0.12],"Querruder_R":[100,280,250,0.2],"Servodeckel_Quer_R":[20,280,150,0.22],"Servo_Quer_R":[20,280,195,0.2],"Gondel_R":[-90,60,120,0.14],"Motorspant_R":[-160,60,120,0.18],"Motor_R":[-220,60,120,0.2],"Regler_R":[-90,60,60,0.18],"Gondeldeckel_R":[-90,60,10,0.2],"HLW_L":[260,-110,20,0.16],"Hoehenruder_L":[340,-110,20,0.22],"Fluegel_M_L":[20,-60,250,0.08],"Fluegel_A_L":[20,-170,250,0.1],"Fluegel_B_L":[20,-280,250,0.12],"Querruder_L":[100,-280,250,0.2],"Servodeckel_Quer_L":[20,-280,150,0.22],"Servo_Quer_L":[20,-280,195,0.2],"Gondel_L":[-90,-60,120,0.14],"Motorspant_L":[-160,-60,120,0.18],"Motor_L":[-220,-60,120,0.2],"Regler_L":[-90,-60,60,0.18],"Gondeldeckel_L":[-90,-60,10,0.2]},
      /* Scharnierlinien aus der Konstruktion (mm), Quer- und Höhenruder in +y, Seitenruder in +z: + = Hinterkante runter bzw. nach rechts */
@@ -211,7 +211,7 @@ vec3 CustomToneMapping(vec3 c){
     const add=(name,obj)=>{const g=new T.Group();g.add(obj);model.add(g);partG[name]=g;parts.push({name,obj:g,off:M.OFF[name]||[0,0,0,0]})};
     const P=M.prop();add('Prop',P.group);(P.more||[]).forEach(([n,o])=>add(n,o));
     Object.assign(M,{plane,model,parts,ctl,ziele,spin:P.prop,disc:P.disc});
-    return M.ready=fetch('/data/'+M.id+'.json?v=3').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(decode).then(async list=>{
+    return M.ready=fetch('/data/'+M.id+'.json?v=4').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(decode).then(async list=>{
       let t0=performance.now();
       for(const [name,g] of list){
         if(performance.now()-t0>8){await atem();t0=performance.now()}
