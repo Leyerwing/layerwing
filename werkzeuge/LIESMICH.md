@@ -11,6 +11,8 @@ Damit sind die Bilder in `images/spiel`, die Kacheln und der Film entstanden. Da
 | `modelle` | feines Netz der Vektor 7 aus den STL-Dateien und der `plan.json` der Konstruktion | `python3 druckteile.py <stl-Ordner> <plan.json> <privater Ordner>/vektor7.json`, dann `druckteile.py ordnen <privater Ordner>/vektor7.json` |
 | `modelle` | `data/*.json` für Website und Spiel: grobes Schaubild aus den feinen Netzen | `python3 grob.py <privater Ordner mit den feinen Netzen> ../../data bf1 busch c160 f2 vektor7 vl3` |
 
+`data/vektor64.json` ist nach einem Bild der Konstruktion nachgebaut (Mittelteil, Flügel und Querruder neu, der Rest aus der Vektor 7.2). Sobald die Druckdateien der Vektor 64 vorliegen, ersetzt `druckteile.py` mit `grob.py` dieses Netz. Die Startseite zeigt bis dahin noch die Vektor 7 (`data/vektor7.json`), im Spiel gibt es sie nicht mehr.
+
 **Wichtig:** `data/` ist öffentlich. Dort liegt nur ein grobes Schaubild: offene Haut ohne Taschen, Schlitze und Innenleben, 0,4 mm ungenau und in Schuppen zerlegt, damit niemand die Modelle daraus druckt. Feine Netze, STL-, 3MF- und CAD-Dateien gehören nie in dieses Verzeichnis, auch nicht vorübergehend.
 
 Die Filme der Startseite (`index.html`), die Kacheln der Plätze und das Vorschaubild `images/fliegen/teilen.jpg` entstehen in [startfilme](startfilme/LIESMICH.md), die übrigen Standbilder in [bilder](bilder/LIESMICH.md).
