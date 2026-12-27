@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" id="vp" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Fliegen: die LayerWing-Modelle im Browser steuern | LayerWing</title>
-<meta name="description" content="Flugspiel im Browser: Starte mit BF1, Buschflugzeug, F2, C-160, VL3 oder Vektor 7 zwischen Rapsfeldern, im Alpental, an der Küste, in der Wüste oder vom Flugzeugträger. Kostenlos und ohne Anmeldung.">
+<meta name="description" content="Flugspiel im Browser: Starte mit BF1, Buschflugzeug, F2, C-160, VL3 oder Vektor 64 zwischen Rapsfeldern, im Alpental, an der Küste, in der Wüste oder vom Flugzeugträger. Kostenlos und ohne Anmeldung.">
 <link rel="canonical" href="https://www.layerwing.de/fliegen.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
@@ -312,13 +312,13 @@ const PLANES=[
   CTL:/^(Querruder|Hoehenruder|Seitenruder)/,MAT:{Motor:'dark',Spinner:'dark',Haube:'glass',Akku:'dark',Regler:'dark',Empfaenger:'dark',Servo_Hoehe:'dark',Servo_Seite:'dark',Servo_Quer_R:'dark',Servo_Quer_L:'dark'},props:[[114.3,30,0,0,2,false]],
   snd:{f0:48,f1:160,motors:1,detune:1,whine:3.52},
   controls:(set,r)=>{set('Querruder_R',-r.da);set('Querruder_L',r.da);set('Hoehenruder_R',-r.de);set('Hoehenruder_L',-r.de);set('Seitenruder',-r.dr)}},
- /* Vektor 7: der Impeller sitzt im Rumpf. Er dreht träger hoch als eine Luftschraube, bläst kein Ruder an und zieht nicht zur Seite, dafür läuft das Modell schnell.
-    Am echten Modell sind Kufen unter dem Bauch; für die Bahn bekommt es ein Einziehfahrwerk. */
- {id:'vektor7',name:'Vektor 7',kn:'Vektor\u00A07',txt:'968 mm Spannweite, 1.029 g (berechnet)',pivot:[406,-5],kipp:0.012,rest:0.72,hart:2.9,vS:18,vMax:104,twr:.74,lauf:[.8,.7],roll:4.2,yaw:.9,tq:0,dih:.14,ar:6.7,wo:.01,wash:0,duenn:[112,1],
-  gear:{retract:1,trv:.2,sag:.07,legs:[{t:'oleo',a:[156,0,-26],b:[150,0,-92],R:19,w:11,fork:1,fold:['y',-1.5]},{t:'oleo',a:[438,92,-34],b:[442,106,-94],R:23,w:13,fold:['x',1.5],mir:1}]},
-  HINGE:{Querruder_R:[[471.32,201.5,-29.39],[.17363,.98481,-.00228]],Querruder_L:[[471.32,-201.5,-29.39],[-.17363,.98481,.00228]],Hoehenruder_innen_R:[[817.88,0,31.28],[0,1,0]],Hoehenruder_innen_L:[[817.88,0,31.28],[0,1,0]],Hoehenruder_aussen_R:[[817.88,0,31.28],[0,1,0]],Hoehenruder_aussen_L:[[817.88,0,31.28],[0,1,0]],Seitenruder:[[770.96,0,56],[.36597,0,.93063]]},
-  CTL:/^(Querruder|Hoehenruder|Seitenruder|Riegel)/,MAT:{Haube:'glass',Impeller:'dark',Rotor:'dark',Kufe_R:'dark',Kufe_L:'dark',CFK_Rohr:'dark',Akku:'dark',Regler:'dark',Empfaenger:'dark',Servo_Hoehe:'dark',Servo_Seite:'dark',Servo_Quer_R:'dark',Servo_Quer_L:'dark'},props:[],
-  snd:{f0:120,f1:560,motors:1,detune:1,whine:2.01,rausch:2.6},
+ /* Vektor 64: der Impeller sitzt im Rumpf. Er dreht träger hoch als eine Luftschraube, bläst kein Ruder an und zieht nicht zur Seite, dafür läuft das Modell schnell.
+    Am echten Modell wird auf dem Bauch gelandet; für die Bahn bekommt es ein Einziehfahrwerk. */
+ {id:'vektor64',name:'Vektor 64',kn:'Vektor\u00A064',txt:'1.099 mm Spannweite, 64-mm-Impeller',pivot:[410,-5],kipp:0.012,rest:0.72,hart:2.9,vS:17.5,vMax:108,twr:.8,lauf:[.85,.75],roll:3.9,yaw:.9,tq:0,dih:.14,ar:7.3,wo:.01,wash:0,duenn:[130,1],
+  gear:{retract:1,trv:.2,sag:.07,legs:[{t:'oleo',a:[156,0,-28],b:[150,0,-103],R:20,w:11,fork:1,fold:['y',-1.5]},{t:'oleo',a:[440,112,-36],b:[444,128,-105],R:24,w:12,fold:['x',1.42],mir:1}]},
+  HINGE:{Querruder_R:[[467.98,224,-29.8],[.16588,.98613,-.00629]],Querruder_L:[[467.98,-224,-29.8],[-.16588,.98613,.00629]],Hoehenruder_innen_R:[[818.68,0,31.28],[0,1,0]],Hoehenruder_innen_L:[[818.68,0,31.28],[0,1,0]],Hoehenruder_aussen_R:[[818.68,0,31.28],[0,1,0]],Hoehenruder_aussen_L:[[818.68,0,31.28],[0,1,0]],Seitenruder:[[771.76,0,56],[.3821,0,.9241]]},
+  CTL:/^(Querruder|Hoehenruder|Seitenruder|Riegel)/,MAT:{Haube:'schwarz',Impeller:'dark',Rotor:'dark'},props:[],
+  snd:{f0:112,f1:520,motors:1,detune:1,whine:2.01,rausch:2.6},
   controls:(set,r)=>{set('Querruder_R',-r.da);set('Querruder_L',r.da);for(const n of ['innen_R','innen_L','aussen_R','aussen_L'])set('Hoehenruder_'+n,-r.de);set('Seitenruder',-r.dr)}}
 ];
 
@@ -1613,6 +1613,8 @@ const BASIS=new T.Matrix4().makeBasis(new T.Vector3(0,0,1),new T.Vector3(1,0,0),
 const keepSharp=(m,key)=>{const old=m.onBeforeCompile;m.onBeforeCompile=(sh,r)=>{if(old)old(sh,r);sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\ngl_FragColor.a=0.0;')};m.customProgramCacheKey=()=>'sharp'+(key||'');return m};
 const matDark=new T.MeshStandardMaterial({color:0x0E0E0F,roughness:.44,metalness:0,envMap:ENV,envMapIntensity:.55});
 const matGlass=new T.MeshPhysicalMaterial({color:0x0A0D11,roughness:.08,metalness:0,clearcoat:1,clearcoatRoughness:.03,reflectivity:.8,envMap:ENV,envMapIntensity:1.5,polygonOffset:true,polygonOffsetFactor:5,polygonOffsetUnits:5});      /* wo Haube und Rumpf aufeinanderliegen, liegt der Rumpf oben */
+/* schwarz gedruckte Haube: glänzt ein wenig, spiegelt aber keinen Himmel wie Glas */
+const matSchwarz=new T.MeshPhysicalMaterial({color:0x07080A,roughness:.34,metalness:0,clearcoat:.4,clearcoatRoughness:.22,reflectivity:.35,envMap:ENV,envMapIntensity:.6,polygonOffset:true,polygonOffsetFactor:5,polygonOffsetUnits:5});
 const matTyre=new T.MeshStandardMaterial({color:0x1B1A19,roughness:.92}),matHub=new T.MeshStandardMaterial({color:0xC8C5BD,roughness:.38,metalness:.6,envMap:ENV,envMapIntensity:.7});
 /* Normalen neu rechnen: glatte Flächen bleiben glatt, an Kanten über 38 Grad wird hart getrennt. Vorher verschmierten die Kanten zu Flecken. */
 function creased(pos,idx,cosA){
@@ -1635,7 +1637,7 @@ function creased(pos,idx,cosA){
 /* Rakete: 15 cm lang, Achse entlang x, Spitze nach vorn */
 const matRk=new T.MeshStandardMaterial({color:0xE4E1D9,roughness:.45,envMap:ENV,envMapIntensity:.3}),matRkTip=new T.MeshStandardMaterial({color:0xD8472F,roughness:.5});
 const matStrut=new T.MeshStandardMaterial({color:0x9DA1A6,roughness:.42,metalness:.7,envMap:ENV,envMapIntensity:.6});
-[matDark,matGlass,matTyre,matHub,matRk,matRkTip,matStrut].forEach(m=>keepSharp(m));ENVM.push(matDark,matGlass,matHub,matRk,matStrut);
+[matDark,matGlass,matSchwarz,matTyre,matHub,matRk,matRkTip,matStrut].forEach(m=>keepSharp(m));ENVM.push(matDark,matGlass,matSchwarz,matHub,matRk,matStrut);
 function makeRocket(){
   const g=new T.Group(),b=new T.CylinderGeometry(6,6,120,14),n=new T.ConeGeometry(6,30,14);b.rotateZ(Math.PI/2);b.translate(15,0,0);n.rotateZ(Math.PI/2);n.translate(-60,0,0);
   const f1=new T.BoxGeometry(26,1.2,30),f2=new T.BoxGeometry(26,30,1.2);f1.translate(62,0,0);f2.translate(62,0,0);
@@ -1695,7 +1697,7 @@ const BNC={u:{value:new T.Color(0,0,0)},t:new T.Color(),g:new T.Color(SC.pal[0])
    Gedruckt wird aus farbigem Filament: eine Farbe für Rumpf und Flächen, eine für die Ruder, beide frei wählbar. Die Haut ist dünn: Steht die Sonne dahinter,
    scheint sie durch, und man sieht das Gitter im Inneren. Ganz nah erkennt man die feinen Druckschichten. ---------- */
 const FIL=[['weiss','Weiß','#E3E0D8'],['grau','Lichtgrau','#A7ACB1'],['anthrazit','Anthrazit','#34373C'],['gelb','Gelb','#F4C61F'],['orange','Orange','#EE6C17'],['rot','Rot','#C5261C'],['blau','Blau','#1D59B4'],['hell','Himmelblau','#74B5E2'],['gruen','Grün','#2C8A4A'],['oliv','Oliv','#646A45']];
-const LACK={bf1:{a:'weiss',b:'gelb'},busch:{a:'weiss',b:'gelb'},f2:{a:'weiss',b:'gelb'},c160:{a:'weiss',b:'gelb'},vl3:{a:'weiss',b:'gelb'},vektor7:{a:'weiss',b:'gelb'}};
+const LACK={bf1:{a:'weiss',b:'gelb'},busch:{a:'weiss',b:'gelb'},f2:{a:'weiss',b:'gelb'},c160:{a:'weiss',b:'gelb'},vl3:{a:'weiss',b:'gelb'},vektor64:{a:'weiss',b:'gelb'}};
 const HEXL=h=>new T.Color(h).convertSRGBToLinear(),filOf=id=>(FIL.find(f=>f[0]===id)||FIL[0])[2];
 const farben=id=>{const L=LACK[id];let a=L.a,b=L.b;try{const s=(localStorage.getItem('lw-fliegen-farbe-'+id)||'').split(',');if(FIL.some(f=>f[0]===s[0]))a=s[0];if(FIL.some(f=>f[0]===s[1]))b=s[1]}catch(e){}return [a,b]};
 /* Farben ins Modell geben */
@@ -1789,7 +1791,7 @@ async function build(def){
     sh.fragmentShader=f};keepSharp(m,'lack'+kind)};
   paintJob(body,'body');paintJob(ctl,'ctl');paintJob(acc,'acc');ENVM.push(body,ctl,acc);
   for(const [name,g] of list){
-    const mesh=new T.Mesh(g,def.MAT[name]==='glass'?matGlass:def.MAT[name]==='accent'?acc:def.MAT[name]?matDark:def.CTL.test(name)?ctl:body),outer=new T.Group(),holder=new T.Group();mesh.castShadow=mesh.receiveShadow=true;
+    const mesh=new T.Mesh(g,def.MAT[name]==='glass'?matGlass:def.MAT[name]==='schwarz'?matSchwarz:def.MAT[name]==='accent'?acc:def.MAT[name]?matDark:def.CTL.test(name)?ctl:body),outer=new T.Group(),holder=new T.Group();mesh.castShadow=mesh.receiveShadow=true;
     {const b=g.boundingBox,s=[b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z],k=s.indexOf(Math.max(...s)),n=g.attributes.position.count,a=new Int8Array(n*3);for(let i=0;i<n;i++)a[i*3+k]=1;g.setAttribute('aLy',new T.BufferAttribute(a,3))}      /* gedruckt wird stehend: die Schichten liegen quer zur längsten Seite */
     const H=def.HINGE[name];
     const c=g.boundingBox.getCenter(new T.Vector3());outer.position.copy(c);        /* Drehpunkt für Trümmer: die Mitte des Teils */
@@ -2878,9 +2880,11 @@ window.__flug={HI,VORH,WELT,CV,SM,snapCam:()=>{CV.blend=1;CV.snap=true;CV.hero=f
  scene.traverse(m=>{const q=m.material,g=m.geometry;if(!m.isMesh||m.isInstancedMesh||m.userData.land||!q||q.isShaderMaterial||q.fog===false||(q.defines&&'PIXDUNST' in q.defines)||g.isInstancedBufferGeometry)return;
   const p=g.attributes.position,I=g.index,n=p?I?I.count:p.count:0;if(!n||n>6000)return;const v=(o,j)=>o.fromBufferAttribute(p,I?I.getX(j):j).applyMatrix4(m.matrixWorld);
   for(let i=0;i<n;i+=3){v(a,i);v(b,i+1);v(c,i+2);if(Math.max(a.distanceToSquared(b),b.distanceToSquared(c),c.distanceToSquared(a))>1600){q.defines=Object.assign({},q.defines,{PIXDUNST:''});q.needsUpdate=true;break}}})}
-let first='bf1';try{const s=localStorage.getItem('lw-fliegen-modell');if(PLANES.some(p=>p.id===s))first=s}catch(e){}
+/* die Vektor 64 hat die Vektor 7 abgelöst: alte Links und die gemerkte Wahl führen zu ihr */
+const wer=s=>s==='vektor7'?'vektor64':s;
+let first='bf1';try{const s=wer(localStorage.getItem('lw-fliegen-modell'));if(PLANES.some(p=>p.id===s))first=s}catch(e){}
 /* von der Startseite kommt das Modell in der Adresse mit: fliegen.html?modell=f2 */
-try{const q=new URLSearchParams(location.search).get('modell');if(PLANES.some(p=>p.id===q))first=q}catch(e){}
+try{const q=wer(new URLSearchParams(location.search).get('modell'));if(PLANES.some(p=>p.id===q))first=q}catch(e){}
 updateWind(0);cam.position.copy(camPos);cam.lookAt(0,2,300);
 /* Shader übersetzen und Texturen hochladen, bevor es losgeht: sonst ruckt es beim ersten Blick auf ein Tor, beim ersten Rauch oder der ersten Rakete.
    Übersetzt wird für das Filmbild, in das auch gezeichnet wird. Alle Shader werden zugleich angestoßen, der Treiber verteilt sie auf seine Kerne; ihre Belegung wird erst gelesen, wenn sie fertig sind. */
