@@ -130,13 +130,13 @@
 "f": "exr"
 },
 {
-"n": "foto_vektor7",
+"n": "foto_vektor64",
 "b": 2400,
 "h": 1500,
 "s": 320,
 "von": 0,
 "bis": 0,
-"aus": "fs_vektor7",
+"aus": "fs_vektor64",
 "f": "exr"
 },
 {
@@ -290,43 +290,43 @@
 "f": "alpha"
 },
 {
-"n": "blatt_vektor7_gesamt",
+"n": "blatt_vektor64_gesamt",
 "b": 2000,
 "h": 1375,
 "s": 256,
 "von": 0,
 "bis": 0,
-"aus": "blatt_vektor7_gesamt",
+"aus": "blatt_vektor64_gesamt",
 "f": "alpha"
 },
 {
-"n": "blatt_vektor7_explosion",
+"n": "blatt_vektor64_explosion",
 "b": 2000,
 "h": 1375,
 "s": 256,
 "von": 0,
 "bis": 0,
-"aus": "blatt_vektor7_explosion",
+"aus": "blatt_vektor64_explosion",
 "f": "alpha"
 },
 {
-"n": "blatt_vektor7_haube",
+"n": "blatt_vektor64_haube",
 "b": 2000,
 "h": 1375,
 "s": 256,
 "von": 0,
 "bis": 0,
-"aus": "blatt_vektor7_haube",
+"aus": "blatt_vektor64_haube",
 "f": "alpha"
 },
 {
-"n": "blatt_vektor7_heck",
+"n": "blatt_vektor64_heck",
 "b": 2000,
 "h": 1375,
 "s": 256,
 "von": 0,
 "bis": 0,
-"aus": "blatt_vektor7_heck",
+"aus": "blatt_vektor64_heck",
 "f": "alpha"
 },
 {

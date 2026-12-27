@@ -1,4 +1,4 @@
-"""Kantenlinien der Modelle durchkämmen.  kanten.py bf1 busch f2 c160 vl3 vektor7
+"""Kantenlinien der Modelle durchkämmen.  kanten.py bf1 busch f2 c160 vl3 vektor64
    In den feinen Netzen (<modell>.json, nicht öffentlich) liegen neben den Netzen feine Linien für Stöße, Klappen und Ruder. Aus der Verschneidung der Druckteile bleiben dort auch tausende
    winzige Kanten übrig, die im Bild wie Gekritzel aussehen. Behalten wird eine Kante nur, wenn beide Nachbarflächen groß genug sind und sie zu einem langen Zug gehört.
    Zweimal angewendet ändert sich nichts mehr."""

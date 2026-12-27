@@ -8,7 +8,7 @@ SICHT={'bf1_gesamt':('bf1',-38,27,85,0,''),'bf1_hinten':('bf1',142,20,85,0,''),'
  'f2_gesamt':('f2',-42,23,85,0,''),'f2_heck':('f2',140,24,85,0,''),'f2_explosion':('f2',-40,33,85,1,''),
  'c160_gesamt':('c160',-37,21,85,0,''),'c160_explosion':('c160',-35,30,85,1,''),'c160_haube':('c160',-30,34,85,0,'haube'),'c160_klappe':('c160',146,-8,85,0,'klappe'),
  'vl3_gesamt':('vl3',-38,23,85,0,''),'vl3_explosion':('vl3',-36,33,85,1,''),'vl3_haube':('vl3',156,50,85,0,'offen'),
- 'vektor7_gesamt':('vektor7',-38,24,85,0,''),'vektor7_explosion':('vektor7',-38,34,85,1,''),'vektor7_haube':('vektor7',-30,40,85,0,'offen'),'vektor7_heck':('vektor7',157,5,85,0,'')}
+ 'vektor64_gesamt':('vektor64',-38,24,85,0,''),'vektor64_explosion':('vektor64',-38,34,85,1,''),'vektor64_haube':('vektor64',-30,40,85,0,'offen'),'vektor64_heck':('vektor64',143,15,85,0,'')}
 def quader(M_,groesse,mat,eltern,n='Q'):
     import bmesh
     bm=bmesh.new();bmesh.ops.create_cube(bm,size=1,matrix=Matrix.Diagonal((*[g*SK for g in groesse],1)));bmesh.ops.bevel(bm,geom=bm.edges[:],offset=.5*SK,segments=2,affect='EDGES');me=bpy.data.meshes.new(n);bm.to_mesh(me);bm.free();me.materials.append(mat);o=bpy.data.objects.new(n,me);bpy.context.scene.collection.objects.link(o);o.parent=eltern;o.matrix_local=M_;return o
@@ -49,7 +49,7 @@ def blatt_(sicht):
         for n,v in (('Akkuklappe',(-34,-150,70)),('Riegel',(-34,-150,70))):T[n].location=T[n].location+Vector(v)*SK;T[n].rotation_mode='XYZ'
     if bes=='klappe':MO.stellung(mid,T,0,0,0,1.0)
     if bes=='offen':
-        for n in ('Haube',)+(('Riegel',) if mid=='vektor7' else ()):T[n].hide_render=True
+        for n in ('Haube',)+(('Haubenzunge',) if mid=='vektor64' else ()):T[n].hide_render=True
     for m_ in bpy.data.materials:
         if m_.name.startswith('dunkel'):m_.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.030,.031,.034,1);m_.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.36
     bpy.context.view_layer.update();O=[o for o in bpy.data.objects if o.type=='MESH' and not o.hide_render];dg=bpy.context.evaluated_depsgraph_get();P=[]

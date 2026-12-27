@@ -1,10 +1,10 @@
-"""Aus den Druckteilen eines Modells das Netz für Spiel, 3D-Ansicht und Bilder bauen, eingerichtet für die Vektor 7.
-   druckteile.py <Ordner mit den STL-Dateien> <plan.json> <ziel.json>      danach: kanten.py vektor7, zuletzt druckteile.py ordnen <ziel.json>
+"""Aus den Druckteilen eines Modells das Netz für Spiel, 3D-Ansicht und Bilder bauen, eingerichtet für die Vektor 64.
+   druckteile.py <Ordner mit den STL-Dateien> <ziel.json>      danach: kanten.py vektor64, zuletzt druckteile.py ordnen <ziel.json>
    Gebraucht werden numpy, scipy, trimesh, embreex und pymeshlab.
 
    Was passiert: Schlitze in der Haut schließen (sie sagen dem Slicer, wo Rippen stehen), nur behalten, was man von außen sieht, ausdünnen bis 0,05 mm Abweichung,
    Teile an den Stößen ein Zehntel ineinanderschieben, kleine Fasen zuziehen und Stirnflächen einrücken, damit in der tiefen Sonne keine Kanten aufblitzen.
-   plan.json kommt aus der Konstruktion und sagt, wo die kleinen Teile sitzen (4 × 4 Matrizen, Verschiebung in der letzten Zeile)."""
+   Kaufteile, Holme, Stifte und der Hebel der Haube kommen nicht aus STL-Dateien, sondern stehen mit ihren Maßen in alle()."""
 import sys,os,re,json,base64,zlib,math,struct,numpy as np,trimesh
 from collections import defaultdict
 ORDNEN=len(sys.argv)>1 and sys.argv[1]=='ordnen'
@@ -14,9 +14,9 @@ if not ORDNEN:
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
     from trimesh.ray.ray_pyembree import RayMeshIntersector
-    A=os.path.join(sys.argv[1],'');P=json.load(open(sys.argv[2],encoding='utf-8'))['teile']
+    A=os.path.join(sys.argv[1],'')
 Q=.05          # ein Schritt der gespeicherten Koordinaten in mm
-X0=408.2       # so weit rutscht das Modell nach hinten, die Nasenspitze liegt danach bei x = 0
+X0=404.6       # so weit rutscht das Modell nach hinten, die Nasenspitze liegt danach bei x = 0
 # ---------------------------------------------------------------- Druckteile lesen
 def roh(n):
     b=open(A+n+'.stl','rb').read();k=struct.unpack('<I',b[80:84])[0]
@@ -173,32 +173,44 @@ def fluegelrad(n,ri,ra,x,tiefe,w0,w1,dick=1.3):
 def achse(m,x,z,neig=.015648):
     """Impeller an seinen Platz: Achse leicht geneigt"""
     m.apply_transform(trimesh.transformations.rotation_matrix(-math.asin(neig),(0,1,0)));m.apply_translation((x,0,z));return m
-OHNE=('Impeller','Rotor','Akku','Regler','Empfaenger','CFK_Rohr','Servo_Hoehe','Servo_Seite','Servo_Quer_R','Servo_Quer_L')
+OHNE=('Impeller','Rotor','Akku','Regler','Empfaenger','CFK_Rohr','Servo_Hoehe','Servo_Seite')
+def zug(S):
+    """Körper durch gleich viele Punkte je Schnitt, an beiden Enden geschlossen"""
+    n=len(S[0]);v=np.vstack(S);f=[(0,j,j+1) for j in range(1,n-1)]+[((len(S)-1)*n,(len(S)-1)*n+j+1,(len(S)-1)*n+j) for j in range(1,n-1)]
+    for i in range(len(S)-1):
+        for j in range(n):a,b=i*n+j,i*n+(j+1)%n;f+=[(a,a+n,b),(b,a+n,b+n)]
+    m=trimesh.Trimesh(v,f,process=False);m.fix_normals();return m
+def acht(l,q0,q1,z0,z1,c,quer=True):
+    """Achteck mit Fase c: quer=True liegt längs der Fläche (y=l), sonst längs des Rumpfs (x=l)"""
+    P=[(q0+c,z0),(q1-c,z0),(q1,z0+c),(q1,z1-c),(q1-c,z1),(q0+c,z1),(q0,z1-c),(q0,z0+c)];return np.array([(q,l,z) if quer else (l,q,z) for q,z in P],float)
+def leiste(l0,l1,q0,q1,z0,z1,c=.9,quer=True):
+    """gerade Leiste mit gebrochenen Kanten"""
+    return zug([acht(l0,q0+.4,q1-.4,z0+.4,z1-.4,c,quer),acht(l0+.4,q0,q1,z0,z1,c,quer),acht(l1-.4,q0,q1,z0,z1,c,quer),acht(l1,q0+.4,q1-.4,z0+.4,z1-.4,c,quer)])
+def hebel():
+    """Hebel hinter der Haube: die Oberseite folgt dem Rumpfrücken, vier Rillen für den Finger"""
+    y=np.array([-7.7,-6,-4,-2,0,2,4,6,7.7]);w=np.array([.72,.44,.19,.05,0,.05,.19,.44,.72]);X=[(301.9,0)]
+    for x in (306.,309.4,312.8,316.2):X+=[(x,0),(x+.35,.7),(x+1.25,.7),(x+1.6,0)]
+    X+=[(329.7,0)];S=[]
+    for x,t in X:o=70.2-(x-301.9)*.0362-w-t;S.append(np.vstack([np.stack([np.full(9,x),y,o],1),np.stack([np.full(9,x),y[::-1],o[::-1]-3+t],1)]))
+    return zug(S)
 def alle():
     T={};R,F=.02,.06
-    T['Rumpf_4']=druck('Rumpf_4_Impeller',R,F);T['Rumpf_3']=druck('Rumpf_3_Einlauf',R,.07);T['Rumpf_2']=druck('Rumpf_2_Akkuraum',R,F);T['Rumpf_1']=druck('Rumpf_1_Nase',R,F);T['Rumpf_5']=druck('Rumpf_5_Heck_Kreuzleitwerk',R,F)
-    T['Nasenkappe']=druck('Nasenkappe',.05,F);T['Haube']=druck('Kabinenhaube',.03,.05);T['Impellerklappe']=druck('Impellerklappe',.02,F)
-    T['Riegel']=druck('Haubenriegel',.05,.03,mat=P['riegel']['matrix'])
-    for a,n,g in (('Fluegel_innen','Fluegel_innen_rechts',.08),('Fluegel_aussen','Fluegel_aussen_rechts',.08),('HLW','Hoehenflosse_rechts',.08),('Querruder','Querruder_R',.05)):
+    T['Rumpf_2']=druck('r3',R,.07);T['Rumpf_1']=druck('r1',R,F);T['Rumpf_3']=druck('r4',R,F);T['Rumpf_4']=druck('r5',R,F)
+    T['Nasenkappe']=druck('nase',.05,F);T['Haube']=druck('haube',.03,.05);T['Haubenzunge']=druck('zunge',.05,.03);T['Riegel']=hebel();T['Impellerklappe']=druck('klappe',.02,F)
+    for a,n,g in (('Fluegel_innen','fi_r',.08),('Fluegel_aussen','fa_r',.08),('HLW','hf_r',.08),('Querruder','qr_r',.05),('Servodeckel_Quer','sd_r',.05)):
         m=druck(n,g,.05);T[a+'_R']=m;T[a+'_L']=gegen(m)
-    m=druck('Servodeckel_links',.05,.04);T['Servodeckel_Quer_L']=m;T['Servodeckel_Quer_R']=gegen(m)
-    for a in ('innen','aussen'):
-        for s,l in (('R','rechts'),('L','links')):T[f'Hoehenruder_{a}_{s}']=druck(f'Hoehenruder_{a}_{l}',.05,.05)
-    T['SLW']=druck('Seitenflosse',.08,.05);T['Seitenruder']=druck('Seitenruder_Klappe',.05,.05)
-    m=druck('Holmverbinder_innen_rechts',.02,.02);T['Holmverbinder_R']=m;T['Holmverbinder_L']=gegen(m)
-    T['Kufe_R']=druck('Landekufe',.05,.04,mat=P['kufe_rechts']['matrix']);T['Kufe_L']=gegen(T['Kufe_R'])
-    m=druck('Holmverbinder_aussen',.02,.02,mat=lage(-266,36.1,-29.8));T['Holmverbinder_aussen_R']=m;T['Holmverbinder_aussen_L']=gegen(m)
-    for a,l in (('Rumpf',lage(-13,36,35.6,90)),('innen',lage(-72,17.4,-27.2)),('aussen',lage(-266,8,-30.4))):
-        m=druck('Raststift',.02,.02,mat=l);T[f'Raststift_{a}_R']=m;T[f'Raststift_{a}_L']=gegen(m)
-    x,z=P['cfk_rohr']['matrix'][13]+X0,P['cfk_rohr']['matrix'][14];T['CFK_Rohr']=rohr((x,-199,z),(x,199,z),2.5)
-    # Impeller 50 mm: Gehäuse mit Motor und Leitschaufeln, davor das Laufrad mit elf Blättern
-    g=dreh([(0,25.4),(0,28.6),(1.2,29.4),(3,29.4),(4,28),(52,28),(52,25.4),(0,25.4)],48);mo=dreh([(27,0),(27,11),(52,11),(62,6),(64,0)],28);v=fluegelrad(5,11,25.6,39,18,0,.25,1.6)
-    T['Impeller']=achse(trimesh.util.concatenate([g,mo,v]),P['impeller']['matrix'][13]+X0-2.4,P['impeller']['matrix'][14])
-    T['Rotor']=achse(trimesh.util.concatenate([dreh([(4,0),(5.2,4.5),(8,7.8),(12,10),(17,11),(26.4,11),(26.4,0)],28),fluegelrad(11,11,25,19.5,13,.95,.6)]),P['impeller']['matrix'][13]+X0-2.4,P['impeller']['matrix'][14])
-    T['Akku']=kasten((138.2,0,-6.3),(88,35,30));T['Regler']=kasten((353.7,0,-12.1),(58,26,9));T['Empfaenger']=kasten((284.7,0,-14.0),(38,23,8))
-    T['Servo_Hoehe']=kasten((307.7,-26.4,12.6),(22.8,12.2,22.5));T['Servo_Seite']=kasten((307.7,26.4,12.6),(22.8,12.2,22.5))
-    s=P['servo_quer']['matrix'];y=-s[12]+11.25;T['Servo_Quer_R']=kasten((s[13]+X0,y,s[14]-.15),(22.8,22.5,12.2));T['Servo_Quer_L']=gegen(T['Servo_Quer_R'])
-    return T
+    for a,k in (('innen','h1'),('aussen','h2')):
+        for s in 'RL':T[f'Hoehenruder_{a}_{s}']=druck(k+s.lower(),.05,.05)
+    T['SLW']=druck('sf',.08,.05);T['Seitenruder']=druck('sr',.05,.05)
+    # Holme und Stifte: Lage und Maße aus der Konstruktion
+    u=-32.55;m=zug([acht(l,437.1+e,444.3-e,u+e,o-e,.9) for l,o,e in ((19.3,-30.21,.4),(20,-29.91,0),(33.5,-24.2,0),(68,-23.3,0),(263.3,-24.92,0),(264,-24.93,.4))]);T['Holmverbinder_R']=m;T['Holmverbinder_L']=gegen(m)
+    m=leiste(270.2,350.2,437.1,444.3,-33.8,-25.8);T['Holmverbinder_aussen_R']=m;T['Holmverbinder_aussen_L']=gegen(m)
+    for n,m in (('Rumpf',leiste(422.6,458.6,2.6,8.6,38.15,45.15,1.2,False)),('innen',leiste(54,90,419,425,-30.7,-23.7,1.2)),('aussen',leiste(292.2,328.2,409.6,415.6,-33.9,-26.9,1.2))):T[f'Raststift_{n}_R']=m;T[f'Raststift_{n}_L']=gegen(m)
+    T['CFK_Rohr']=rohr((380.1,-227,-31.95),(380.1,227,-31.95),2.5)
+    # Kaufteile: Impeller 64 mm als Platzhalter aus der Konstruktion, der Rest als Kästen in echter Größe
+    T['Impeller']=netz('imp');T['Rotor']=netz('rot')
+    T['Akku']=kasten((206.8,0,-2.8),(106.7,35,35.3));T['Regler']=kasten((339.6,0,-8.7),(66,34,14));T['Empfaenger']=kasten((267.6,-22.9,-5.1),(38,10,21))
+    T['Servo_Hoehe']=kasten((304.1,-20.1,13.2),(22.8,12.2,23.7));T['Servo_Seite']=kasten((304.1,20.1,13.2),(22.8,12.2,23.7));return T
 def stoesse(T,nur=None,br=.17,ueber=.08):
     """Wo zwei Teile aneinanderliegen, greifen sie ein Zehntel ineinander: nach dem Ausdünnen blieben an den Stößen sonst haarfeine Spalte, durch die die Sonne blitzt"""
     from trimesh.ray.ray_pyembree import RayMeshIntersector
@@ -324,4 +336,4 @@ def ordne_datei(p):
     X['d']=base64.b64encode(zlib.compress(b''.join(B),9)).decode();json.dump(X,open(p,'w'),ensure_ascii=False,separators=(',',':'));print(len(X['d'])//1000,'KB')
 if __name__=='__main__':
     if ORDNEN:ordne_datei(sys.argv[2])
-    else:schreibe(einruecken(fugen_zu(stoesse(alle()))),sys.argv[3],OHNE)
+    else:schreibe(einruecken(fugen_zu(stoesse(alle()))),sys.argv[2],OHNE)
