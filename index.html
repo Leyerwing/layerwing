@@ -430,7 +430,7 @@ html.nacht .auftakt::after{opacity:1}
 .sicher h4{margin:0;color:var(--ink);font-size:var(--t16);font-weight:650}
 .sicher ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px clamp(20px,3vw,44px)}
 .sicher b{display:block;color:var(--ink);font-weight:650}
-.sicher li:first-child{grid-column:1/-1;max-width:88ch}
+.sicher li:nth-child(-n+2){grid-column:1/-1;max-width:88ch}
 .sicher p{margin:16px 0 0}
 .sicher p:first-child{margin:0}
 @media (max-width:860px){.start{grid-template-columns:minmax(0,1fr)}.seite text{font-size:25px}}
@@ -886,13 +886,14 @@ const FRUEH=(()=>{const k=document.getElementById('film'),n=FILMART.hoch.matches
           <li><b>Vor dem ersten Flug</b>In Deutschland brauchst du für den BF1 eine Registrierung beim Luftfahrt-Bundesamt, den <a href="#faq-fuehrerschein">EU-Kompetenznachweis A1/A3</a> und eine Haftpflichtversicherung, die Modellflug abdeckt. In Österreich und der Schweiz gelten eigene Regeln.</li>
         </ol>
       </div>
-      <!-- Alle Modelle gelten als experimentell. Der Hinweis steht auch in den Datenblättern (kommt von hier), in den AGB § 2 und § 9, in der Bauanleitung auf Seite 2 und bei Payhip (Produkttext, drittes Häkchen an der Kasse, Kaufmail). Bei Änderungen überall angleichen und in einer neuen Bauanleitung wieder einsetzen. Ist die aktuelle Fassung des BF1 geflogen, muss „noch nicht geflogen“ überall raus: hier unter Erprobung, bei „probe“ im BF1, in der Frage „Fliegt ein 3D-gedrucktes Flugzeug wirklich?“ samt JSON-LD, in der Bauanleitung und bei Payhip. -->
+      <!-- Alle Modelle gelten als experimentell. Der Hinweis steht auch in den Datenblättern (kommt von hier), in den AGB § 2 und § 9, in der Bauanleitung auf Seite 2 und bei Payhip (Produkttext, drittes Häkchen an der Kasse, Kaufmail). Bei Änderungen überall angleichen und in einer neuen Bauanleitung wieder einsetzen. Ist die aktuelle Fassung des BF1 geflogen, muss „noch nicht geflogen“ überall raus: hier unter Erprobung, bei „probe“ im BF1, in der Frage „Fliegt ein 3D-gedrucktes Flugzeug wirklich?“ samt JSON-LD, in der Bauanleitung und bei Payhip. Die Druckregeln (trockenes Filament, saubere Platte, nur einwandfreie Teile) stehen auch in den AGB § 7 und § 9, in der Bauanleitung auf Seite 3 und 6 und bei Payhip. -->
       <div class="sicher" id="sicherheit"><h4>Sicherheitshinweise</h4>
         <ul>
           <li><b>Experimentelles Modell</b>Alle unsere Flugmodelle sind experimentell. Wir entwickeln sie noch weiter, und jedes gedruckte Modell ist ein Einzelstück. Rechne immer mit einem Ausfall oder Absturz und plane jeden Flug so, dass dabei niemand verletzt und nichts beschädigt wird.</li>
-          <li><b>Kein Spielzeug</b>Nicht für Kinder unter 14 Jahren. Jugendliche bauen und fliegen nur zusammen mit einem Erwachsenen.</li>
-          <li><b>Fliegen</b>Ein Flugmodell kann Menschen verletzen und Sachen beschädigen. Fliege nie über oder nahe bei Menschen und nie mit einem beschädigten Modell. Hol dir für den ersten Flug jemanden mit Erfahrung dazu.</li>
           <li><b>Erprobung</b>Der BF1 hat erst die ersten Testflüge gemacht, die Erprobung läuft noch. Seitdem sitzt der Flügel 20 mm weiter hinten, und das Heck ist innen neu aufgebaut. Diese Fassung ist gerechnet, aber noch nicht geflogen. Die gedruckten Scharnierblätter der Querruder sind noch nicht im Dauerbetrieb erprobt. Tausche sie bei Rissen oder weißen Stellen.</li>
+          <li><b>Kein Spielzeug</b>Nicht für Kinder unter 14 Jahren. Jugendliche bauen und fliegen nur zusammen mit einem Erwachsenen.</li>
+          <li><b>Drucken</b>Drucke nur mit trockenem Filament und auf einer frisch gereinigten Druckplatte. Sonst werden die Teile schwach oder lösen sich beim Drucken. Verbau keine Teile mit Rissen, Lücken oder losen Schichten.</li>
+          <li><b>Fliegen</b>Ein Flugmodell kann Menschen verletzen und Sachen beschädigen. Fliege nie über oder nahe bei Menschen und nie mit einem beschädigten Modell. Hol dir für den ersten Flug jemanden mit Erfahrung dazu.</li>
           <li><b>Vor jedem Flug</b>Prüfe Klebungen, Scharniere, Ruder, Schwerpunkt und Akku. Lade LiPo-Akkus nur unter Aufsicht.</li>
           <li><b>Hitze</b>PLA Tough+ wird ab etwa 60 °C weich. Lass das Modell nie im heißen Auto oder in der prallen Sonne liegen.</li>
           <li><b>Kleben</b>Klebe nur bei offenem Fenster und trag Handschuhe und Schutzbrille.</li>
@@ -936,7 +937,7 @@ const FRUEH=(()=>{const k=document.getElementById('film'),n=FILMART.hoch.matches
       <div class="prue" id="erster-druck">
         <h3>Fünf Handgriffe rund um den ersten Druck</h3>
         <ul>
-          <li><b>Filament</b><em>trocken</em><span>Feuchtes PLA zieht Fäden und macht dünne Wände rau. Eine länger offene Rolle vorher 8 Stunden bei 55 °C trocknen.</span></li>
+          <li><b>Filament</b><em>trocken</em><span>Feuchtes PLA zieht Fäden und macht dünne Wände rau und schwach. Eine länger offene Rolle vorher 8 Stunden bei 55 °C trocknen.</span></li>
           <li><b>Druckplatte</b><em>Smooth PEI, entfettet</em><span>Die Flügel stehen hoch auf schmaler Fläche. Mit Spülmittel oder Isopropanol reinigen, der Brim ist schon eingestellt.</span></li>
           <li><b>Düse</b><em>0,4 mm, sauber</em><span>Bei einer einzigen Wandlinie führt eine verschmutzte Düse schnell zu Lücken.</span></li>
           <li><b>Scharniere</b><em>Blätter gleiten hinein</em><span>Vor dem Kleben Scharnierblätter und Laschen probeweise in die Schlitze schieben. Zu enge Stellen nur wenig nachschleifen.</span></li>
@@ -1098,7 +1099,7 @@ const FRUEH=(()=>{const k=document.getElementById('film'),n=FILMART.hoch.matches
   <p>Eine gewerbliche Lizenz kannst du per E-Mail anfragen. Alle Urheberrechte an den Dateien bleiben bei uns.</p>
 
   <h3>§ 7 Technische Voraussetzungen</h3>
-  <p>Die Druckprofile sind für die Drucker bestimmt, auf denen wir das Modell gedruckt haben. Welche das sind, steht in der Produktbeschreibung. Du brauchst dazu eine aktuelle Version von Bambu Studio und eine 0,4-mm-Düse.</p>
+  <p>Die Druckprofile sind für die Drucker bestimmt, auf denen wir das Modell gedruckt haben. Welche das sind, steht in der Produktbeschreibung. Du brauchst dazu eine aktuelle Version von Bambu Studio und eine 0,4-mm-Düse. Damit die Teile fest genug werden, muss das Filament trocken, die Druckplatte sauber und der Drucker richtig eingestellt und gewartet sein.</p>
   <p>Auf anderen Druckern haben wir die Dateien nicht ausprobiert und sagen nicht zu, dass sie dort funktionieren. Die Geometrie lässt sich auch in anderen Slicern öffnen, die Druckwerte stellst du dann selbst ein. Druckergebnisse hängen von Drucker, Filament, Umgebung und Einstellungen ab.</p>
 
   <h3>§ 8 Mängelrechte und Aktualisierungen</h3>
@@ -1106,7 +1107,7 @@ const FRUEH=(()=>{const k=document.getElementById('film'),n=FILMART.hoch.matches
 
   <h3>§ 9 Haftung</h3>
   <p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit sowie nach dem Produkthaftungsgesetz. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Wesentlich sind Pflichten, deren Erfüllung den Vertrag prägt und auf die du vertrauen darfst. Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.</p>
-  <p>Du druckst, baust und fliegst das Modell selbst und bist dafür verantwortlich. Dazu gehören Druckqualität und Klebungen, Auswahl und Einbau der Elektronik, die Prüfung vor jedem Flug (Schwerpunkt, Ruder, Klebungen, Akku), das Einhalten der Flugregeln sowie Registrierung, Kompetenznachweis und Haftpflichtversicherung. Weil die Modelle experimentell sind, musst du immer mit einem Ausfall oder Absturz rechnen und jeden Flug so planen, dass dabei niemand verletzt und nichts beschädigt wird. Für Schäden, die dabei entstehen und nicht auf einem Fehler unserer Dateien oder Anleitung beruhen, haften wir nicht. Die Dateien sind nur für unbemannte Flugmodelle im Hobbybereich bestimmt. Änderst du Datei, Material, Druckeinstellungen oder Antrieb, musst du Festigkeit und Flugverhalten selbst prüfen. An unserer Haftung nach dem ersten Absatz ändert das nichts.</p>
+  <p>Du druckst, baust und fliegst das Modell selbst und bist dafür verantwortlich. Dazu gehören trockenes Filament, eine saubere Druckplatte, Druckqualität und Klebungen, Auswahl und Einbau der Elektronik, die Prüfung vor jedem Flug (Schwerpunkt, Ruder, Klebungen, Akku), das Einhalten der Flugregeln sowie Registrierung, Kompetenznachweis und Haftpflichtversicherung. Teile mit Rissen, Lücken oder losen Schichten darfst du nicht verbauen. Weil die Modelle experimentell sind, musst du immer mit einem Ausfall oder Absturz rechnen und jeden Flug so planen, dass dabei niemand verletzt und nichts beschädigt wird. Für Schäden, die dabei entstehen und nicht auf einem Fehler unserer Dateien oder Anleitung beruhen, haften wir nicht. Die Dateien sind nur für unbemannte Flugmodelle im Hobbybereich bestimmt. Änderst du Datei, Material, Druckeinstellungen oder Antrieb, musst du Festigkeit und Flugverhalten selbst prüfen. An unserer Haftung nach dem ersten Absatz ändert das nichts.</p>
 
   <h3>§ 10 Widerrufsrecht</h3>
   <p>Verbrauchern steht ein gesetzliches Widerrufsrecht zu, das bei digitalen Inhalten unter den in der <a href="#widerruf">Widerrufsbelehrung</a> genannten Voraussetzungen vorzeitig erlischt.</p>
