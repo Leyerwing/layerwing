@@ -290,10 +290,18 @@ const PLANES=[
   controls:(set,r)=>{set('Querruder_rechts',-r.da);set('Querruder_links',-r.da);set('Ruder_rechts',-(r.de+r.dr));set('Ruder_links',r.de-r.dr)}},
  /* Vektor 64: der Impeller sitzt im Rumpf. Er dreht träger hoch als eine Luftschraube, bläst kein Ruder an und zieht nicht zur Seite, dafür läuft das Modell schnell.
     Am echten Modell wird auf dem Bauch gelandet; für die Bahn bekommt es ein Einziehfahrwerk. */
- {id:'vektor64',name:'Vektor 64',kn:'Vektor\u00A064',txt:'1.099 mm Spannweite, 1.286 g (berechnet)',pivot:[410,-5],kipp:0.012,rest:0.72,hart:2.9,vS:17.5,vMax:108,twr:.8,lauf:[.85,.75],roll:3.9,yaw:.9,tq:0,dih:.14,ar:7.3,wo:.01,wash:0,duenn:[130,1],
+ {id:'vektor64',name:'Vektor 64',kn:'Vektor\u00A064',txt:'1.099 mm Spannweite, 1.286 g (berechnet)',pivot:[410,-5],kipp:0.012,rest:0.72,hart:2.9,vS:17.5,vMax:108,twr:.8,lauf:[.85,.75],roll:3.9,yaw:.9,tq:0,dih:.14,ar:7.3,wo:.01,wash:0,duenn:[130,1,1],
   gear:{retract:1,trv:.2,sag:.07,legs:[{t:'oleo',a:[156,0,-28],b:[150,0,-103],R:20,w:11,fork:1,fold:['y',-1.5]},{t:'oleo',a:[440,112,-36],b:[444,128,-105],R:24,w:12,fold:['x',1.42],mir:1}]},
   HINGE:{Querruder_R:[[470.78,244.5,-29.76],[.15924,.98724,.00036]],Querruder_L:[[470.78,-244.5,-29.76],[-.15924,.98724,-.00036]],Hoehenruder_innen_R:[[818.5,0,31.28],[0,1,0]],Hoehenruder_innen_L:[[818.5,0,31.28],[0,1,0]],Hoehenruder_aussen_R:[[818.5,0,31.28],[0,1,0]],Hoehenruder_aussen_L:[[818.5,0,31.28],[0,1,0]],Seitenruder:[[771.57,0,56],[.36597,0,.93063]]},
   CTL:/^(Querruder|Hoehenruder|Seitenruder|Riegel)/,MAT:{Haube:'schwarz',Haubenzunge:'schwarz',Impeller:'dark',Rotor:'dark',CFK_Rohr:'dark',Akku:'dark',Regler:'dark',Empfaenger:'dark',Servo_Hoehe:'dark',Servo_Seite:'dark'},props:[],
+  /* Die Querruderservos liegen unter dem Deckel in der Flügeloberseite, ihr Arm schaut durch den Schlitz. s: die beiden Senkkopfschrauben im Deckel, je Punkt und Richtung.
+     Die Servos für Höhe und Seite sitzen vorn unter der Haube. Von dort laufen zwei Bowdenzüge durch den Rumpf und kommen neben der Seitenflosse heraus. */
+  servos:[{an:'Fluegel_innen_R',zu:'Querruder_R',S:[406.9,213.7,-29.1],a:[0,1,0],l:[1,0,0],m:5.6,d:[0,0,1],r:13,h:6.05,w:1.7,H:[467.3,222.2,-13.1],z:[0,1,0],s:[[[392.7,205.7,-22.2],[-.085,.04,.995]],[[432.8,205.7,-21.95],[.055,0,.998]]]}],
+  zuege:[{an:'Rumpf_4',zu:'Hoehenruder_innen_R',P:[[650,-5.35,35.1],[660,-5.91,35.2],[672,-7.08,36.3],[686,-8.24,37.65]],H:[818.5,-16.5,47.1],z:[0,-1,0]},
+   {an:'Rumpf_4',zu:'Seitenruder',P:[[650,5.35,35.1],[660,5.91,35.2],[672,7.08,36.4],[684,8.1,38]],H:[770.4,16.1,51.3],z:[0,0,1]}],
+  drin:/^(Akku|Regler|Empfaenger|CFK_Rohr|Holmverbinder|Raststift)/,
+  innen:[{an:'Servo_Hoehe',S:[298.5,-20.1,24.5],a:[0,0,1],l:[1,0,0],m:5.6,d:[0,1,0],r:10,h:6.05},{an:'Servo_Seite',S:[298.5,20.1,24.5],a:[0,0,1],l:[1,0,0],m:5.6,d:[0,-1,0],r:10,h:6.05}],
+  fan:{an:'Rotor',p:[471.77,0,3.51],r:15,R:31.7,n:11},
   snd:{f0:112,f1:520,motors:1,detune:1,whine:2.01,rausch:2.6},
   controls:(set,r)=>{set('Querruder_R',-r.da);set('Querruder_L',r.da);for(const n of ['innen_R','innen_L','aussen_R','aussen_L'])set('Hoehenruder_'+n,-r.de);set('Seitenruder',-r.dr)}},
  {id:'busch',name:'Buschflugzeug',kn:'Busch\u00ADflugzeug',txt:'1.250 mm Spannweite, 2.421 g (berechnet)',pivot:[275,30],kipp:0.007,rest:0.82,hart:3.8,vS:13.5,vMax:56,twr:.8,roll:2.5,yaw:1.2,tq:.25,dih:.45,ar:6.5,wo:.02,wash:1,tail:true,
@@ -1656,7 +1664,10 @@ function makeWheel(R,w){
    Handelsübliche 9-g-Servos: blaues Gehäuse mit Laschen, Schrauben und Getriebedom, darauf ein weißer Arm mit Löchern. Ein 1,2-mm-Stahldraht mit zwei Biegungen führt zum Ruderhorn.
    Der Arm dreht sich immer genau so weit, wie der Draht es bei diesem Ruderausschlag verlangt. ---------- */
 const matServo=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.36,clearcoat:.45,clearcoatRoughness:.28,envMap:ENV,envMapIntensity:.6}),matArm=new T.MeshStandardMaterial({color:0xE6E3DA,roughness:.5,envMap:ENV,envMapIntensity:.4}),matDraht=new T.MeshStandardMaterial({vertexColors:true,color:0xC6C9CC,roughness:.26,metalness:.9,envMap:ENV,envMapIntensity:1.1});
-[matServo,matArm,matDraht].forEach(m=>keepSharp(m));ENVM.push(matServo,matArm,matDraht);
+const matFan=new T.MeshStandardMaterial({color:0x14161A,roughness:.32,metalness:0,envMap:ENV,envMapIntensity:.8});
+[matServo,matArm,matDraht,matFan].forEach(m=>keepSharp(m));ENVM.push(matServo,matArm,matDraht,matFan);
+/* Servo dicht unter der Haut: die Haut liegt in der Tiefe etwas weiter hinten, als sie ist (siehe build). Damit das Gehäuse von Weitem nicht durchschimmert, rückt es noch ein Stück weiter zurück */
+const matServoT=matServo.clone();matServoT.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nmvPosition.xyz*=1.018;gl_Position=projectionMatrix*mvPosition;')};keepSharp(matServoT,'tief');ENVM.push(matServoT);
 const SERVO=(()=>{const n=coarse?8:13,Y=new T.Vector3(0,1,0),M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Vector3(1,1,1);
   /* mehrere Körper zu einem Netz, jeder mit seiner Farbe */
   const eins=L=>{const T_=L.map(([g,f])=>{const p=g.attributes.position.array.map(v=>Math.round(v*1e4)/1e4),i=g.index?g.index.array:Uint32Array.from({length:p.length/3},(_,k)=>k);return [...creased(p,i,.79),new T.Color(f===undefined?0xffffff:f).convertSRGBToLinear()]});let c=0;for(const [q] of T_)c+=q.length;
@@ -1670,17 +1681,22 @@ const SERVO=(()=>{const n=coarse?8:13,Y=new T.Vector3(0,1,0),M=new T.Matrix4(),Q
   const BLAU=0x2350B8,FUGE=0x0E2566,TIEF=0x2A2C2F;
   /* Kreuzschlitzschraube mit Linsenkopf */
   const schraube=(x,y,z,r)=>{const L=[[dreh([[r,0],[r*.96,r*.34],[r*.7,r*.56],[0,r*.66]].map(q=>[q[0],q[1]+y]),x,z)]];for(const k of [0,1]){const g=new T.BoxGeometry(k?r*.24:r*1.15,.06,k?r*1.15:r*.24);g.rotateY(.6);g.translate(x,y+r*.655,z);L.push([g,TIEF])}return L};
+  /* Senkkopf, bündig in einem Deckel: Mitte auf der Haut und Richtung nach außen */
+  const senk=([p,q],r)=>{const m=new T.Matrix4().compose(new T.Vector3(...p),new T.Quaternion().setFromUnitVectors(Y,new T.Vector3(...q).normalize()),E),k=(a,b)=>{const g=new T.BoxGeometry(a,.06,b);g.rotateY(.6);g.translate(0,.06,0);return [g,TIEF]};
+    return [[dreh([[r,-.35],[r,.02],[r*.93,.08],[0,.08]],0)],k(r*1.15,r*.26),k(r*.26,r*1.15)].map(([g,f])=>{g.applyMatrix4(m);return [g,f]})};
   /* v: Angaben aus PLANES. Rückgabe: Gehäuse, Schrauben und Draht im Raum des Modells, dazu der Arm als eigener Körper */
-  return {bau:(v,h)=>{const V=q=>new T.Vector3(...q),a=V(v.a).normalize(),l=V(v.l).normalize(),d=V(v.d).normalize(),b=new T.Vector3().crossVectors(a,d),S=V(v.S),o=new T.Group(),m=v.m,x0=m-11.4,x1=m+11.4;
+  return {eins,dreh,bau:(v,h)=>{const V=q=>new T.Vector3(...q),a=V(v.a).normalize(),l=V(v.l).normalize(),d=V(v.d).normalize(),b=new T.Vector3().crossVectors(a,d),S=V(v.S),o=new T.Group(),m=v.m,x0=m-11.4,x1=m+11.4;
      const raum=(x,y,p)=>new T.Matrix4().makeBasis(x,y,new T.Vector3().crossVectors(x,y)).setPosition(p),mesh=(g,mt,mx)=>{const q=new T.Mesh(g,mt);q.castShadow=q.receiveShadow=true;if(mx){q.matrixAutoUpdate=false;q.matrix.copy(mx)}o.add(q);return q};
      /* Laschen mit offenem Schlitz an beiden Enden */
      const la=new T.Shape(),B=6.1,e=16.1,lo=14.1;la.moveTo(m-e,-B);la.lineTo(m+e,-B);la.lineTo(m+e,-.6);la.lineTo(m+lo+.8,-.6);la.absarc(m+lo,0,1,-.64,.64,true);la.lineTo(m+e,.6);la.lineTo(m+e,B);la.lineTo(m-e,B);la.lineTo(m-e,.6);la.lineTo(m-lo-.8,.6);la.absarc(m-lo,0,1,Math.PI-.64,Math.PI+.64,true);la.lineTo(m-e,-.6);la.closePath();
      const G=raum(l,a,S);
-     mesh(eins([[platte(eck(x0,x1,B,.9),-22.7,0,.35,4),BLAU],[platte(eck(x0-.03,x1+.03,B+.03,.9),-3.42,-3.26,.02,2),FUGE],[platte(la,-6.8,-4.3,.22,5),BLAU],[dreh([[5.9,0],[5.9,3.65],[5.55,4],[0,4]],0),BLAU],[dreh([[2.9,0],[2.9,3.65],[2.55,4],[0,4]],7),BLAU]]),matServo,G);
-     mesh(eins([...schraube(m-lo,-4.3,0,2),...schraube(m+lo,-4.3,0,2),...schraube(0,v.h+1.6,0,1.7),[dreh([[2.3,4],[2.3,v.h],[0,v.h]],0)]]),matDraht,G);
+     mesh(eins([[platte(eck(x0,x1,B,.9),-22.7,0,.35,4),BLAU],[platte(eck(x0-.03,x1+.03,B+.03,.9),-3.42,-3.26,.02,2),FUGE],[platte(la,-6.8,-4.3,.22,5),BLAU],[dreh([[5.9,0],[5.9,3.65],[5.55,4],[0,4]],0),BLAU],[dreh([[2.9,0],[2.9,3.65],[2.55,4],[0,4]],7),BLAU]]),v.s?matServoT:matServo,G);
+     mesh(eins([...(v.s?[]:[...schraube(m-lo,-4.3,0,2),...schraube(m+lo,-4.3,0,2)]),...schraube(0,v.h+1.6,0,1.7),[dreh([[2.3,4],[2.3,v.h],[0,v.h]],0)]]),matDraht,G);
+     if(v.s)mesh(eins(v.s.flatMap(q=>senk(q,2.05))),matDraht);
      /* Arm: Nabe und schlanker Hebel, die Löcher sind echt */
      const R=3.5,q=2.05,t=v.r+2.4-q,al=Math.acos((R-q)/t),sh=new T.Shape();sh.absarc(0,0,R,al,2*Math.PI-al,false);sh.absarc(t,0,q,-al,al,false);sh.closePath();for(let x=v.r;x>4.6;x-=2){const p=new T.Path();p.absarc(x,0,.62,0,2*Math.PI,true);sh.holes.push(p)}
-     const arm=new T.Mesh(eins([[platte(sh,-.8,.8,.18,7)],[dreh([[2.3,-1.9],[3.3,-1.9],[3.5,-1.6],[3.5,1.35],[3.25,1.6],[0,1.6]],0)]]),matArm);arm.castShadow=arm.receiveShadow=true;const aq=new T.Quaternion().setFromRotationMatrix(raum(d,a,new T.Vector3()));arm.position.copy(S).addScaledVector(a,v.h);o.add(arm);
+     const arm=new T.Mesh(eins([[platte(sh,-.8,.8,.18,7)],[dreh([[2.3,-1.9],[3.3,-1.9],[3.5,-1.6],[3.5,1.35],[3.25,1.6],[0,1.6]],0)]]),matArm);arm.castShadow=arm.receiveShadow=true;const aq=new T.Quaternion().setFromRotationMatrix(raum(d,a,new T.Vector3()));arm.position.copy(S).addScaledVector(a,v.h);arm.quaternion.copy(aq);o.add(arm);
+     if(!h)return {o};      /* Servo im Rumpf: sein Draht bleibt verborgen */
      /* Draht: ein starres Stück mit beiden Biegungen, gebaut in Mittelstellung */
      const C=S.clone().addScaledVector(a,v.h+v.w),A=C.clone().addScaledVector(d,v.r),H=V(v.H),z=a.clone().multiplyScalar(-Math.sign(v.w)*3.4),r=.62,N=new T.Vector3(),w=H.clone().sub(A),L=w.length(),w0=w.clone().divideScalar(L),hz=V(v.z).multiplyScalar(3.6);
      const draht=new T.Mesh(eins([[stab(N,w,r)],[stab(N,z,r)],[stab(w,w.clone().add(hz),r)],[kugel(N,r)],[kugel(w,r)],[kugel(z,r)],[kugel(w.clone().add(hz),r)]]),matDraht);draht.castShadow=draht.receiveShadow=true;draht.position.copy(A);o.add(draht);
@@ -1688,8 +1704,34 @@ const SERVO=(()=>{const n=coarse?8:13,Y=new T.Vector3(0,1,0),M=new T.Matrix4(),Q
      const stell=()=>{u.copy(rel).applyQuaternion(h.holder.quaternion).add(h.p).sub(C);const x=u.dot(d),y=u.dot(b),k=Math.acos(clamp((v.r*v.r+u.lengthSq()-L*L)/(2*v.r*Math.hypot(x,y)),-1,1)),f=Math.atan2(y,x);if(!s)s=Math.abs(f+k)<Math.abs(f-k)?1:-1;const w=f+s*k;
        arm.quaternion.setFromAxisAngle(a,w).multiply(aq);draht.position.copy(C).addScaledVector(d,v.r*Math.cos(w)).addScaledVector(b,v.r*Math.sin(w));draht.quaternion.setFromUnitVectors(w0,u.add(C).sub(draht.position).normalize())};
      stell();return {o,stell}},
+   /* Bowdenzug: P ist der Weg der Hülle bis an ihr Ende, von dort läuft der blanke Draht gerade zum Ruderhorn. Er gleitet in der Hülle vor und zurück, deshalb reicht er ein Stück hinein. */
+   zug:(v,h)=>{const o=new T.Group(),P=v.P.map(q=>new T.Vector3(...q)),F=P[P.length-1],H=new T.Vector3(...v.H),w=F.clone().sub(H),L=w.length(),w0=w.clone().divideScalar(L),N=new T.Vector3(),hz=new T.Vector3(...v.z).multiplyScalar(3.6),r=.62;
+     const huelle=new T.Mesh(eins([[new T.TubeGeometry(new T.CatmullRomCurve3(P),coarse?10:20,1.5,coarse?7:12,false),0x17191C],[kugel(F,1.44),0x17191C]]),matServo),draht=new T.Mesh(eins([[stab(N,w0.clone().multiplyScalar(L+11),r)],[stab(N,hz,r)],[kugel(N,r)],[kugel(hz,r)]]),matDraht);
+     for(const m of [huelle,draht]){m.castShadow=m.receiveShadow=true;o.add(m)}
+     const rel=H.clone().sub(h.p),u=new T.Vector3(),stell=()=>{draht.position.copy(rel).applyQuaternion(h.holder.quaternion).add(h.p);draht.quaternion.setFromUnitVectors(w0,u.copy(F).sub(draht.position).normalize())};
+     stell();return {o,stell}},
    /* linke Seite: dasselbe an der Mittelebene gespiegelt */
-   spiegel:v=>{const q=p=>[p[0],-p[1],p[2]];return Object.assign({},v,{an:v.an.replace('rechts','links'),zu:v.zu.replace('rechts','links'),S:q(v.S),a:q(v.a),l:q(v.l),d:q(v.d),H:q(v.H),z:q(v.z)})}}})();
+   spiegel:v=>{const q=p=>[p[0],-p[1],p[2]],n=t=>t.replace('rechts','links').replace(/_R$/,'_L');return Object.assign({},v,{an:n(v.an),zu:n(v.zu),S:q(v.S),a:q(v.a),l:q(v.l),d:q(v.d),H:q(v.H),z:q(v.z),s:v.s&&v.s.map(k=>k.map(q))})}}})();
+/* ---------- Impeller ----------
+   Verdrehte, gewölbte Blätter auf einer runden Nabe. Bei wenig Gas ziehen sie einzeln vorbei, mit mehr Gas verwischen sie zu einer Scheibe, in der noch Schlieren mitlaufen, so wie eine Kamera es sieht.
+   v.p: Mitte auf der Achse, r: Nabe, R: Blattspitze, n: Zahl der Blätter. ---------- */
+function makeFan(v){
+  const m=coarse?3:6,X=[-.5,-.3,0,.3],q=[],f=[],rad=new T.Group(),bl=new T.Group(),{r,R,n}=v;
+  for(let b=0;b<n;b++){const o=q.length/3;
+    for(let k=0;k<=m;k++){const t=k/m,ra=r-.6+(R-r+.6)*t,be=(49-21*t)*Math.PI/180,c=13.5+4.5*t,d=(2.1-1.1*t)/2,ring=[...X.map(x=>[x,1]),[.5,0],...X.slice(1).reverse().map(x=>[x,-1])];
+      for(const [x,s] of ring){const w=.055*c*(1-4*x*x),h=w+s*d*(x<=-.5?0:x<-.1?.86:x>.2?.62:1),a=x*c*Math.sin(be)-h*Math.cos(be),e=-x*c*Math.cos(be)-h*Math.sin(be),g=b*2*Math.PI/n+e/ra;q.push(a+1.6,ra*Math.cos(g),ra*Math.sin(g))}}
+    for(let k=0;k<m;k++)for(let j=0;j<8;j++){const a=o+k*8+j,c=o+k*8+(j+1)%8;f.push(a,c,c+8,a,c+8,a+8)}
+    const e=o+m*8;for(let j=1;j<7;j++)f.push(e,e+j,e+j+1)}
+  const [P_,N_]=creased(new Float32Array(q),new Uint32Array(f),.6),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P_,3));g.setAttribute('normal',new T.BufferAttribute(N_,3));
+  const nabe=new T.LatheGeometry([[0,-17.2],[2.4,-16.9],[5,-15.7],[7.8,-14],[10,-12.1],[12,-9.8],[13.6,-7.2],[14.6,-3.8],[r,0],[r,10.4],[0,10.4]].map(([a,b])=>new T.Vector2(a*r/15,b)),coarse?20:36);nabe.rotateZ(-Math.PI/2);
+  for(const [G,par] of [[g,bl],[nabe,rad]]){const o=new T.Mesh(G,matFan);o.receiveShadow=true;par.add(o)}
+  const U={uPh:{value:0},uA:{value:0}},sch=new T.Mesh(new T.RingGeometry(r-.2,R,48,1),new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,
+    vertexShader:'varying vec2 vP;void main(){vP=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader:`uniform float uPh,uA;varying vec2 vP;void main(){float r=length(vP),t=clamp((r-${r.toFixed(1)})/${(R-r).toFixed(1)},0.0,1.0),s=0.5+0.5*cos((atan(vP.y,vP.x)-uPh-0.3*t)*${n}.0);
+     gl_FragColor=vec4(vec3(0.014,0.016,0.021)*(2.4-1.8*s+0.3*t),uA*(0.955+0.04*s));}`}));
+  sch.rotation.set(Math.PI/2,Math.PI/2,0);sch.position.x=1.6;
+  const o=new T.Group();o.position.set(...v.p);rad.add(bl);o.add(rad);o.add(sch);return {o,rad,bl,sch,U};
+}
 /* Farbe des Bodenlichts je Untergrund (Gras, Raps, Acker, Weg, Bahn, Wasser), dazu das Licht, das den Boden trifft */
 const BNC={u:{value:new T.Color(0,0,0)},t:new T.Color(),g:new T.Color(SC.pal[0]).lerp(new T.Color(SC.pal[1]),.5),y:new T.Color(.62,.52,.05),a:new T.Color(.34,.25,.17),p:new T.Color(.5,.48,.42),r:new T.Color(.2,.2,.2),w:new T.Color(.1,.2,.28),
   l:new T.Color(SC.sunC).multiplyScalar(SC.sunI*Math.max(SUN.y,.12)).add(new T.Color(SC.hemi[0]).multiplyScalar(SC.hemi[2]))};
@@ -1759,7 +1801,7 @@ function lampen(fit,list){if(!LED.geo){LED.geo=new T.SphereGeometry(1,14,10)}
   fragmentShader:`varying vec2 vU;varying vec3 vC;void main(){float r=dot(vU,vU);if(r>1.0)discard;float a=1.0-r;gl_FragColor=vec4(vC*a*a*a,1.0);}`}));m.frustumCulled=false;m.renderOrder=5;m.userData.lamp=true;fit.add(m);return m}
 async function build(def){
   if(cache[def.id])return cache[def.id];
-  const r=await fetch('/data/'+def.id+'.json?v=5');if(!r.ok)throw new Error('Modell '+def.id+': '+r.status);
+  const r=await fetch('/data/'+def.id+'.json?v=6');if(!r.ok)throw new Error('Modell '+def.id+': '+r.status);
   const list=await decode(await r.json());
   const fit=new T.Group();fit.matrixAutoUpdate=false;
   fit.matrix.copy(BASIS).multiply(new T.Matrix4().makeScale(K,K,K)).multiply(new T.Matrix4().makeTranslation(-def.pivot[0],0,-def.pivot[1]));
@@ -1769,11 +1811,11 @@ async function build(def){
   /* die Linien ein Haar zur Kamera hin ziehen, sonst verschwinden sie stückweise in der Fläche */
   lineMat.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nmvPosition.xyz*=0.9982;gl_Position=projectionMatrix*mvPosition;')};
   const M0={},parts=[],hinge={},box=new T.Box3(),wheels=[],acc=ctl.clone();for(const [,g] of list)box.union(g.boundingBox);
-  const LU={uPa:{value:HEXL(filOf(L.a))},uPb:{value:HEXL(filOf(L.b))},uBnc:BNC.u,uYm:{value:(box.max.y+box.min.y)/2},uDn:{value:def.duenn||[34,1]}};
+  const LU={uPa:{value:HEXL(filOf(L.a))},uPb:{value:HEXL(filOf(L.b))},uBnc:BNC.u,uYm:{value:(box.max.y+box.min.y)/2},uDn:{value:def.duenn||[34,1,0]}};
   const paintJob=(m,kind)=>{m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,LU);
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 aLy;varying vec3 vMp,vMn,vLy,vLv,vLw;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMp=position;vMn=normal;vLy=aLy;vLv=normalMatrix*aLy;').replace('#include <project_vertex>','#include <project_vertex>\nvLw=(modelMatrix*vec4(transformed,1.0)).xyz;');
     let f=sh.fragmentShader.replace('#include <common>',`#include <common>
-     uniform vec3 uBnc,uPa,uPb;uniform vec2 uDn;uniform float uYm;varying vec3 vMp,vMn,vLy,vLv,vLw;
+     uniform vec3 uBnc,uPa,uPb;uniform vec3 uDn;uniform float uYm;varying vec3 vMp,vMn,vLy,vLv,vLw;
      float rippe(float v,float t,float b){float q=abs(fract(v/t)-0.5)*t,w=max(fwidth(v),0.02);return 1.0-smoothstep(b-w,b+w,q)*1.0;}`);
     f=f.replace('#include <color_fragment>','diffuseColor.rgb='+(kind==='body'?'uPa':'uPb')+';');
     /* Druckschichten: feine Rillen quer zur Druckrichtung, sie verschwinden, sobald sie feiner als ein Bildpunkt sind */
@@ -1782,8 +1824,8 @@ async function build(def){
     f=f.replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
      {vec3 nW=inverseTransformDirection(geometry.normal,viewMatrix);reflectedLight.indirectDiffuse+=uBnc*material.diffuseColor*max(-nW.y,0.0);
      #if NUM_DIR_LIGHTS > 0 && defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 1
-      /* Licht durch die dünne Haut: Flächen und Leitwerk leuchten im Gegenlicht, das Gitter und die Holme bleiben dunkel */
-      float ay=abs(vMp.y-uYm),fl=smoothstep(uDn.x*0.7,uDn.x*1.1,ay)*uDn.y,bk=max(dot(-geometry.normal,directionalLights[0].direction),0.0);
+      /* Licht durch die dünne Haut: Flächen und Leitwerk leuchten im Gegenlicht, das Gitter und die Holme bleiben dunkel. uDn.z = 1: nur, was nach oben oder unten zeigt, sonst blitzen Fugen und Deckelränder auf */
+      float ay=abs(vMp.y-uYm),fl=smoothstep(uDn.x*0.7,uDn.x*1.1,ay)*uDn.y*mix(1.0,smoothstep(0.45,0.75,abs(vMn.z)/max(length(vMn),0.001)),uDn.z),bk=max(dot(-geometry.normal,directionalLights[0].direction),0.0);
       if(bk*fl>0.001){vec2 g=vec2(vMp.x,ay+vMp.z*0.6);float w=fwidth(g.x)+fwidth(g.y),s=max(rippe(g.x+g.y,40.0,1.5),rippe(g.x-g.y,40.0,1.5)),k=mix(s,0.09,smoothstep(3.0,9.0,w));
        reflectedLight.directDiffuse+=directionalLights[0].color*directionalLightShadows[1].shadowRadius*pow(material.diffuseColor,vec3(0.8,1.15,1.7))*bk*fl*mix(0.62,0.17,k);}
      #endif
@@ -1805,6 +1847,12 @@ async function build(def){
   }
   /* Servos sitzen an ihrem Druckteil und fliegen mit ihm davon, wenn es kracht */
   const servos=[];for(const v0 of def.servos||[])for(const v of [v0,SERVO.spiegel(v0)]){const q=SERVO.bau(v,hinge[v.zu]);parts.find(p=>p.name===v.an).outer.children[0].add(q.o);servos.push(q)}
+  const halter=n=>parts.find(p=>p.name===n).outer.children[0],innen=[];
+  for(const v of def.zuege||[]){const q=SERVO.zug(v,hinge[v.zu]);halter(v.an).add(q.o);servos.push(q)}
+  /* Was im Rumpf und in den Flächen steckt, wird erst gezeichnet, wenn beim Absturz die Teile auseinanderfliegen. Die Servos im Rumpf stehen an der Stelle ihrer Platzhalter */
+  if(def.drin)for(const p of parts)if(p.name&&def.drin.test(p.name))innen.push(p.outer.children[0]);
+  for(const v of def.innen||[]){const h=halter(v.an),q=SERVO.bau(v);h.children[0].visible=false;h.add(q.o);innen.push(q.o)}
+  let fan=null;if(def.fan){const h=halter(def.fan.an);fan=makeFan(def.fan);h.children[0].visible=false;h.add(fan.o)}
   const props=def.props.map(a=>{const p=makeProp(...a);const o=new T.Group();p.g.position.set(0,0,0);o.position.set(a[1],a[2],a[3]);o.add(p.g);fit.add(o);parts.push({outer:o,c:new T.Vector3(a[1],a[2],a[3]),v:new T.Vector3(),w:new T.Vector3()});return p});
   /* Fahrwerk wie am großen Vorbild: Bugrad und Hauptfahrwerk. Federbeine tauchen beim Aufsetzen ein (der Kolben schiebt sich in die Hülse),
      ein Bügel aus Federstahl spreizt sich. Bei Modellen mit Einziehfahrwerk klappen die Beine nach dem Abheben weg. */
@@ -1865,7 +1913,7 @@ async function build(def){
    const nah=(R.y-L.y)*.003;for(const [nm,g] of haut){const q=g.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i);for(const t of [L,R])if(Math.abs(y-t.y)<nah){t.x+=x;t.z+=z;t.n++;t.v=Math.min(t.v,x)}
      if(Math.abs(y-yc)<9&&x>heck[0]&&!def.CTL.test(nm))heck=[x,yc,z]}}
    const ort=(t,s)=>{const x=t.x/t.n;return [box.max.y-R.y>4?lerp(t.v,x,.12):x-2,t.y+s*.4,t.z/t.n]};M0.lampe=lampen(fit,[[ort(L,-1),[1,.035,.012]],[ort(R,1),[.02,.8,.12]],[[heck[0]+.6,heck[1],heck[2]],[.6,.54,.44]]])}
-  const M={def,fit,parts,LU,hinge,props,servos,wheels,mounts,aero,lineMat,lampe:M0.lampe,low:lowAt,hull:hullAt,auge:auge*K,aTail,tipUp:(tipZ-def.pivot[1])*K,track,flex,setGear,retract:!!(def.gear&&def.gear.retract),trv:G0.trv,sag:G0.sag,kS,cS,imp:def.gear?Math.sqrt(kS/44)*G0.trv/.5:1,sprung:legs.length>0||gearLegs.length>0,span:(box.max.y-box.min.y)*K,gear:(def.pivot[1]-box.min.z)*K+.02,len:(box.max.x-box.min.x)*K,tailL:(box.max.x-def.pivot[0])*K,noseL:(def.pivot[0]-box.min.x)*K};
+  const M={def,fit,parts,LU,hinge,props,servos,innen,fan,wheels,mounts,aero,lineMat,lampe:M0.lampe,low:lowAt,hull:hullAt,auge:auge*K,aTail,tipUp:(tipZ-def.pivot[1])*K,track,flex,setGear,retract:!!(def.gear&&def.gear.retract),trv:G0.trv,sag:G0.sag,kS,cS,imp:def.gear?Math.sqrt(kS/44)*G0.trv/.5:1,sprung:legs.length>0||gearLegs.length>0,span:(box.max.y-box.min.y)*K,gear:(def.pivot[1]-box.min.z)*K+.02,len:(box.max.x-box.min.x)*K,tailL:(box.max.x-def.pivot[0])*K,noseL:(def.pivot[0]-box.min.x)*K};
   /* sich selbst beschattet das Flugzeug scharf; der weiche Schattenrand gilt nur für den Boden weit darunter */
   fit.traverse(o=>{const m=o.isMesh&&o.material;if(m&&m.isMeshStandardMaterial&&!(m.defines&&'EIGEN' in m.defines)){m.defines=Object.assign({},m.defines,{EIGEN:''});m.needsUpdate=true}});
   return cache[def.id]=M;
@@ -2367,7 +2415,7 @@ function flying(dt){
   if(V>1.5)acc.addScaledVector(va,-qd*CDb/V).addScaledVector(rgt,-qd*.9*beta);
   S.gl=lerp(S.gl===undefined?1:S.gl,acc.dot(upv)/G,1-Math.exp(-9*dt));
   {const m=acc.length();if(m>12*G)acc.multiplyScalar(12*G/m)}
-  acc.y-=G;acc.addScaledVector(fwd,d.aT0*S.pw*Math.max(0,1-uf/d.vP)*(HI.an?clamp((HI.v-V)/8+.5,0,1)*(HI.fig===2&&S.vel.y<-.3*V?.3:1):1));      /* mit Flughilfe nimmt die F2 bei gut 300 km/h das Gas zurück, so bleibt im Tal Platz zum Wenden */
+  acc.y-=G;acc.addScaledVector(fwd,d.aT0*S.pw*Math.max(0,1-uf/d.vP)*(HI.an?clamp((HI.v-V)/8+.5,0,1)*(HI.fig===2&&S.vel.y<-.3*V?.3:1):1));      /* mit Flughilfe nimmt die F2 bei gut 95 km/h auf der Anzeige das Gas zurück, so bleibt im Tal Platz zum Wenden */
   S.vel.addScaledVector(acc,dt);S.pos.addScaledVector(S.vel,dt);
   /* Drehung: Hebel der Flächenkräfte, dazu Dämpfung von Rumpf und Fläche, das Nachkippen der abgerissenen Fläche,
      und der Propeller: Gegendrehmoment, Drall des Strahls, P-Faktor bei hoher Nase und Kreiselwirkung */
@@ -2583,11 +2631,14 @@ function toggleSound(){SND.on=!SND.on;if(SND.on)audioInit();$('#b-snd').setAttri
 const PADR=$('#pad-r'),CK={el:$('#clock'),t:$('#ck-t'),g:$('#ck-g')};let hudT=0,spin=0;CK.el.hidden=!RUND;
 /* Fluganzeige: Fahrt, Lage und Höhe. Die Fahrt wird rot, wenn das Flugzeug bald zu langsam zum Fliegen ist */
 const ANZ={v:$('#h-v b'),vk:$('#h-v'),h:$('#h-a b'),r:$('#h-r'),g:$('#h-g'),tief:false,f:new T.Vector3(),q:new T.Vector3(),u:new T.Vector3()};
+/* Gezeigt wird, wie schnell das echte Modell in dieser Fluglage wäre. Im Spiel fliegt alles wie in Zeitlupe, sonst wäre der Platz in zwei Sekunden vorbei; die Fahrt aus dem Spiel mal 3,6 ergab
+   deshalb 300 km/h und mehr. Die Kurve ist an die Modelle angepasst (Gewicht, Flügelfläche und Antrieb von der Startseite): Abriss bei 31 bis 44 km/h, Vollgas geradeaus 72 bis 128 km/h. */
+const kmh=v=>.9*v+22*(1-Math.exp(-v/6.5));
 function anzeige(dt,alt){hudT+=dt;
   if(!coarse){const f=ANZ.f.set(0,0,-1).applyQuaternion(S.Q),r=ANZ.q.set(1,0,0).applyQuaternion(S.Q),u=ANZ.u.set(0,1,0).applyQuaternion(S.Q),ro=-Math.atan2(-r.y,u.y)*57.2958,ni=Math.asin(clamp(f.y,-1,1))*57.2958;
     ANZ.r.setAttribute('transform','rotate('+ro.toFixed(1)+' 50 50) translate(0 '+(clamp(ni,-60,60)*1.3).toFixed(1)+')');ANZ.g.style.transform='scaleX('+S.thr.toFixed(3)+')'}
   if(hudT<.1)return;hudT=0;touch.draw();if(coarse)PADR.classList.toggle('figur',HI.fig===1);LERN.update(.1);
-  ANZ.v.textContent=Math.round(S.crashed?0:S.va*3.6);ANZ.h.textContent=Math.round(alt);
+  ANZ.v.textContent=Math.round(S.crashed?0:kmh(S.va));ANZ.h.textContent=Math.round(alt);
   const tief=!HI.an&&!S.ground&&!S.crashed&&S.va<P.def.vS*1.2;if(tief!==ANZ.tief){ANZ.tief=tief;ANZ.vk.classList.toggle('tief',tief)}
   if(RUND){const run=S.lap0!==null;CK.t.textContent=run?fmtT(S.clock-S.lap0):S.last?fmtH(S.last):'0:00,0';CK.g.textContent=run?'Tor '+(S.next+1)+' von '+COL.gates.length:S.best?'Bestzeit '+fmtH(S.best):'Start an Tor 1'}}
 /* ---------- Kamera ----------
@@ -2675,6 +2726,9 @@ function frame(dt,still){
         if(S.ground||land)S.grT=0;else if(S.air>1.2&&a0>12&&!(to&&dA<680&&hR>-30&&hR<150&&S.va<1.95*vS&&vy<2.5))S.grT=1;
         if(S.ground)S.gr=0;else S.gr=S.grT>S.gr?Math.min(S.grT,S.gr+dt/1.5):Math.max(S.grT,S.gr-dt/1.0);P.setGear(S.gr)}else P.setGear(0)}
     spin+=(S.crashed?0:4+S.pw*70+S.va*.25)*dt;P.props.forEach((p,i)=>{p.prop.rotation.x=spin*(i%2?-1:1);const run=S.crashed?0:sstep(.06,.3,S.pw);p.bl.visible=run<.98;p.disc.material.opacity=run*(.45+.3*S.pw);p.disc.rotation.z=spin*.031*(i%2?-1:1)});
+    /* Impeller: die Blätter drehen höchstens so schnell, dass man die Richtung noch erkennt; darüber übernimmt die verwischte Scheibe */
+    if(P.fan){const f=P.fan,run=S.crashed?0:sstep(.1,.42,S.pw);f.rad.rotation.x+=(S.crashed?0:Math.min(4+S.pw*26+S.va*.05,13))*dt;f.bl.visible=run<.98;f.sch.visible=run>.01;f.U.uA.value=run;f.U.uPh.value+=(1+2.2*S.pw)*dt}
+    for(const o of P.innen)o.visible=!!S.crashed;
     craft.updateMatrixWorld();P.lampe.visible=!S.crashed;
     if(S.ground&&!S.crashed)P.wheels.forEach(q=>{q.w.rotation.y+=S.gs/q.R*dt});
     P.mounts.forEach(m=>{m.g.visible=!S.crashed});
