@@ -281,8 +281,8 @@ const K=.01;                       /* Maßstab: eine Einheit in der Welt sind 10
 const PLANES=[
  {id:'bf1',name:'BF1',txt:'748 mm Spannweite, 790 g (berechnet)',pivot:[173,35],auge:83.5,kipp:0.01,rest:0.76,hart:3.1,vS:16,vMax:68,twr:.85,roll:3.6,yaw:1.1,tq:.22,dih:.3,ar:7.5,wo:.008,wash:1,
   gear:{trv:.16,sag:.05,legs:[{t:'oleo',a:[42,0,-27],b:[38,0,-84],R:18,w:11,fork:1},{t:'bow',a:[206,20,-29],b:[210,100,-80],R:22,w:13,mir:1}]},
-  HINGE:{Querruder_rechts:[[229.8,125-7*S5,30+7*C5],[0,C5,S5]],Querruder_links:[[229.8,-(125-7*S5),30+7*C5],[0,-C5,S5]],Ruder_rechts:[[477.3,10.95,20.66],[0,.8192,.5736]],Ruder_links:[[477.3,-10.95,20.66],[0,-.8192,.5736]]},
-  CTL:/^(Querruder|Ruder)_/,MAT:{Motor_A2212:'dark'},props:[[80,-37,0,0,2,true]],
+  HINGE:{Querruder_rechts:[[231,125-7*S5,30+7*C5],[0,C5,S5]],Querruder_links:[[231,-(125-7*S5),30+7*C5],[0,-C5,S5]],Ruder_rechts:[[479.2,10.95,20.66],[0,.8192,.5736]],Ruder_links:[[479.2,-10.95,20.66],[0,-.8192,.5736]]},
+  CTL:/^(Querruder|Ruder)_/,MAT:{Motor_A2212:'dark',Scharnier_quer_rechts:'accent',Scharnier_quer_links:'accent',Scharnier_heck_rechts:'accent',Scharnier_heck_links:'accent'},drin:/^Akkuplatte/,props:[[80,-37,0,0,2,true]],
   /* Servos wie in der Konstruktion: Welle an der Gehäusefläche, Wellenrichtung, Gehäuse und sein Versatz, Armrichtung, Loch im Arm, Höhe von Arm und Draht, Loch im Ruderhorn und wohin die Biegung dort zeigt */
   servos:[{an:'Rumpf_hinten_VLeitwerk',zu:'Ruder_rechts',S:[352.4,24.6,11.8],a:[0,1,0],l:[-1,0,0],m:5.4,d:[0,0,1],r:10,h:6.5,w:1.7,H:[477.3,35.72,21.51],z:[0,-.8192,-.5736]},
    {an:'Fluegel_rechts',zu:'Querruder_rechts',S:[175,276.4,36.7],a:[0,S5,-C5],l:[0,C5,S5],m:3.6,d:[0,C5,S5],r:13,h:5.7,w:-1.5,H:[235.2,289.5,36.2],z:[0,-1,0]}],
@@ -1801,7 +1801,7 @@ function lampen(fit,list){if(!LED.geo){LED.geo=new T.SphereGeometry(1,14,10)}
   fragmentShader:`varying vec2 vU;varying vec3 vC;void main(){float r=dot(vU,vU);if(r>1.0)discard;float a=1.0-r;gl_FragColor=vec4(vC*a*a*a,1.0);}`}));m.frustumCulled=false;m.renderOrder=5;m.userData.lamp=true;fit.add(m);return m}
 async function build(def){
   if(cache[def.id])return cache[def.id];
-  const r=await fetch('/data/'+def.id+'.json?v=6');if(!r.ok)throw new Error('Modell '+def.id+': '+r.status);
+  const r=await fetch('/data/'+def.id+'.json?v=7');if(!r.ok)throw new Error('Modell '+def.id+': '+r.status);
   const list=await decode(await r.json());
   const fit=new T.Group();fit.matrixAutoUpdate=false;
   fit.matrix.copy(BASIS).multiply(new T.Matrix4().makeScale(K,K,K)).multiply(new T.Matrix4().makeTranslation(-def.pivot[0],0,-def.pivot[1]));
@@ -1810,7 +1810,7 @@ async function build(def){
   const L=LACK[def.id],body=new T.MeshPhysicalMaterial({side:T.DoubleSide,shadowSide:T.BackSide,color:0xffffff,roughness:.52,clearcoat:.28,clearcoatRoughness:.3,envMap:ENV,envMapIntensity:.5,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2}),ctl=new T.MeshPhysicalMaterial({side:T.DoubleSide,shadowSide:T.BackSide,color:0xffffff,roughness:.52,clearcoat:.28,clearcoatRoughness:.3,envMap:ENV,envMapIntensity:.45,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),lineMat=new T.LineBasicMaterial({color:0x4A4946,transparent:true,opacity:.3});      /* Ruder liegen sauber vor der Fläche, statt mit ihr zu flimmern */
   /* die Linien ein Haar zur Kamera hin ziehen, sonst verschwinden sie stückweise in der Fläche */
   lineMat.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nmvPosition.xyz*=0.9982;gl_Position=projectionMatrix*mvPosition;')};
-  const M0={},parts=[],hinge={},box=new T.Box3(),wheels=[],acc=ctl.clone();for(const [,g] of list)box.union(g.boundingBox);
+  const M0={},parts=[],hinge={},box=new T.Box3(),wheels=[],acc=ctl.clone();acc.polygonOffsetFactor=acc.polygonOffsetUnits=2;for(const [,g] of list)box.union(g.boundingBox);
   const LU={uPa:{value:HEXL(filOf(L.a))},uPb:{value:HEXL(filOf(L.b))},uBnc:BNC.u,uYm:{value:(box.max.y+box.min.y)/2},uDn:{value:def.duenn||[34,1,0]}};
   const paintJob=(m,kind)=>{m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,LU);
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 aLy;varying vec3 vMp,vMn,vLy,vLv,vLw;').replace('#include <begin_vertex>','#include <begin_vertex>\nvMp=position;vMn=normal;vLy=aLy;vLv=normalMatrix*aLy;').replace('#include <project_vertex>','#include <project_vertex>\nvLw=(modelMatrix*vec4(transformed,1.0)).xyz;');

@@ -97,14 +97,16 @@ vec3 CustomToneMapping(vec3 c){
   const ORT_VON={bf1:'felder',vektor64:'alpen',busch:'alpen',f2:'traeger',c160:'wueste',vl3:'kueste'};
   const MODELS=[
     {id:'bf1',name:'BF1',     S:.0082,pivot:[173,35],
-     OFF:{Rumpf_vorne:[0,0,0,0],Motor_A2212:[-75,0,0,.04],Prop:[-150,0,0,0],Haube:[0,0,85,0],
+     OFF:{Rumpf_vorne:[0,0,0,0],Motor_A2212:[-75,0,0,.04],Prop:[-150,0,0,0],Haube:[0,0,104,0],Haubenschieber:[42,0,104,.05],Akkuplatte:[0,0,66,.03],
       Rumpf_hinten_VLeitwerk:[105,0,0,.08],Ruder_rechts:[165,38,32,.16],Ruder_links:[165,-38,32,.16],
       Fluegel_Mitte:[0,0,135,.06],Holmverbinder_rechts:[-80,0,140,.12],Holmverbinder_links:[-80,0,140,.12],Raststift_rechts:[-150,0,140,.14],Raststift_links:[-150,0,140,.14],
-      Fluegel_rechts:[0,135,135,.1],Fluegel_links:[0,-135,135,.1],Querruder_rechts:[58,135,135,.18],Querruder_links:[58,-135,135,.18]},
-     /* Ruderachsen: Querruder an der Hinterkante des Außenflügels, Ruder an der Hinterkante des V-Leitwerks */
-     HINGE:{Querruder_rechts:[[229.8,125-7*S5,30+7*C5],[0,C5,S5]],Querruder_links:[[229.8,-(125-7*S5),30+7*C5],[0,-C5,S5]],
-      Ruder_rechts:[[477.3,10.95,20.66],[0,.8192,.5736]],Ruder_links:[[477.3,-10.95,20.66],[0,-.8192,.5736]]},
-     CTL:/^(Querruder|Ruder)_/, MAT:{Motor_A2212:'motor'},
+      Fluegel_rechts:[0,135,135,.1],Fluegel_links:[0,-135,135,.1],Querruder_rechts:[58,135,135,.18],Querruder_links:[58,-135,135,.18],
+      /* die Scharniere hängen fertig gedruckt an den Rudern, im Flug sitzt ihre vordere Hälfte fest im Flügel und im Leitwerk */
+      Scharnier_quer_rechts:[58,135,135,.18],Scharnier_quer_links:[58,-135,135,.18],Scharnier_heck_rechts:[165,38,32,.16],Scharnier_heck_links:[165,-38,32,.16]},
+     /* Ruderachsen: Mitte der gedruckten Scharniere an der Hinterkante von Außenflügel und V-Leitwerk */
+     HINGE:{Querruder_rechts:[[231,125-7*S5,30+7*C5],[0,C5,S5]],Querruder_links:[[231,-(125-7*S5),30+7*C5],[0,-C5,S5]],
+      Ruder_rechts:[[479.2,10.95,20.66],[0,.8192,.5736]],Ruder_links:[[479.2,-10.95,20.66],[0,-.8192,.5736]]},
+     CTL:/^(Querruder|Ruder)_/, MAT:{Motor_A2212:'motor',Scharnier_quer_rechts:'ruder',Scharnier_quer_links:'ruder',Scharnier_heck_rechts:'ruder',Scharnier_heck_links:'ruder'},
      prop:()=>makeProp(80,-37,true), propCenter:[-45,0,0],
      /* Achse rechts (0,.82,.57): + = Hinterkante runter. Achse links (0,-.82,.57): + = Hinterkante hoch.
         Höhe: beide Hinterkanten hoch. Seite links: beide Hinterkanten nach links. */
@@ -180,9 +182,9 @@ vec3 CustomToneMapping(vec3 c){
   /* dünne, durchscheinende Teile: Flügel, Leitwerke und Ruder */
   const DUENN=/^(Fluegel|HLW|SLW|W1|W2)(?!verbinder)/;
   const NAME={Rumpf_vorne:'Rumpf vorne',Rumpf_hinten_VLeitwerk:'Rumpf hinten mit V-Leitwerk',Fluegel_Mitte:'Flügel Mitte',Fluegel_rechts:'Außenflügel rechts',Fluegel_links:'Außenflügel links',Holmverbinder_rechts:'Holmverbinder rechts',Holmverbinder_links:'Holmverbinder links',Raststift_rechts:'Raststift rechts',Raststift_links:'Raststift links',
-    Ruder_rechts:'Ruder rechts',Ruder_links:'Ruder links',Querruder_rechts:'Querruder rechts',Querruder_links:'Querruder links',Motor_A2212:'Motor A2212',Prop:'Luftschraube',Prop_L:'Luftschraube links',HLW_R:'Höhenleitwerk rechts',HLW_L:'Höhenleitwerk links',SLW:'Seitenleitwerk',Seitenruder:'Seitenruder',Fluegel_M:'Flügel Mitte',R1_Nase:'Rumpf 1, Nase',R2_Akku:'Rumpf 2, Akkufach',R3_Einlauf:'Rumpf 3, Lufteinlauf',R4_Mitte:'Rumpf 4, Mitte',R5_Leitwerk:'Rumpf 5 mit Seitenleitwerk',R6_Motortraeger:'Rumpf 6, Motorträger',Haube_Druck:'Haube vorne',Haube_Heck:'Haube hinten',Haube_Glas_Druck:'Haubenglas',W1:'Flügel innen',W2:'Flügel außen',QR:'Querruder',HR:'Höhenruder',Schiene:'Startschiene',Rumpf_1_Nase:'Rumpf 1, Nase',Rumpf_2_Kabine:'Rumpf 2, Kabine',Rumpf_3_Mitte:'Rumpf 3, Mitte',Rumpf_4_Heck:'Rumpf 4, Heck',Servo_Quer:'Servo fürs Querruder',Servo_Hoehe:'Servo fürs Höhenruder',Servo_Seite:'Servo fürs Seitenruder',Servo_Heckklappe:'Servo für die Heckklappe',Servodeckel_Quer:'Servodeckel',
+    Ruder_rechts:'Ruder rechts',Ruder_links:'Ruder links',Querruder_rechts:'Querruder rechts',Querruder_links:'Querruder links',Haubenschieber:'Schieber der Haube',Akkuplatte:'Akkuplatte',Scharnier_quer_rechts:'Scharnier am Querruder rechts',Scharnier_quer_links:'Scharnier am Querruder links',Scharnier_heck_rechts:'Scharniere am Leitwerk rechts',Scharnier_heck_links:'Scharniere am Leitwerk links',Motor_A2212:'Motor A2212',Prop:'Luftschraube',Prop_L:'Luftschraube links',HLW_R:'Höhenleitwerk rechts',HLW_L:'Höhenleitwerk links',SLW:'Seitenleitwerk',Seitenruder:'Seitenruder',Fluegel_M:'Flügel Mitte',R1_Nase:'Rumpf 1, Nase',R2_Akku:'Rumpf 2, Akkufach',R3_Einlauf:'Rumpf 3, Lufteinlauf',R4_Mitte:'Rumpf 4, Mitte',R5_Leitwerk:'Rumpf 5 mit Seitenleitwerk',R6_Motortraeger:'Rumpf 6, Motorträger',Haube_Druck:'Haube vorne',Haube_Heck:'Haube hinten',Haube_Glas_Druck:'Haubenglas',W1:'Flügel innen',W2:'Flügel außen',QR:'Querruder',HR:'Höhenruder',Schiene:'Startschiene',Rumpf_1_Nase:'Rumpf 1, Nase',Rumpf_2_Kabine:'Rumpf 2, Kabine',Rumpf_3_Mitte:'Rumpf 3, Mitte',Rumpf_4_Heck:'Rumpf 4, Heck',Servo_Quer:'Servo fürs Querruder',Servo_Hoehe:'Servo fürs Höhenruder',Servo_Seite:'Servo fürs Seitenruder',Servo_Heckklappe:'Servo für die Heckklappe',Servodeckel_Quer:'Servodeckel',
     Fluegel_innen:'Flügel innen',Fluegel_aussen:'Flügel außen',Hoehenruder_innen:'Höhenruder innen',Hoehenruder_aussen:'Höhenruder außen',Holmverbinder:'Holmverbinder',Holmverbinder_aussen:'Holmverbinder außen',Raststift_Rumpf:'Raststift',Raststift_innen:'Raststift',Raststift_aussen:'Raststift',Haubenzunge:'Rastzunge der Haube',Riegel:'Hebel für die Haube',CFK_Rohr:'Kohlerohr',Impeller:'Impeller, Gehäuse mit Motor',Rotor:'Impeller, Laufrad mit elf Blättern'};
-  const PL={bf1:{Rumpf_vorne:1,Rumpf_hinten_VLeitwerk:2,Fluegel_Mitte:3,Fluegel_rechts:3,Fluegel_links:3,Holmverbinder_rechts:4,Holmverbinder_links:4,Raststift_rechts:4,Raststift_links:4,Haube:4,Ruder_rechts:4,Ruder_links:4,Querruder_rechts:5,Querruder_links:5}};
+  const PL={bf1:{Rumpf_vorne:1,Rumpf_hinten_VLeitwerk:2,Fluegel_Mitte:3,Fluegel_rechts:3,Fluegel_links:3,Holmverbinder_rechts:4,Holmverbinder_links:4,Raststift_rechts:4,Raststift_links:4,Haube:4,Haubenschieber:4,Akkuplatte:1,Ruder_rechts:5,Ruder_links:5,Querruder_rechts:5,Querruder_links:5,Scharnier_quer_rechts:5,Scharnier_quer_links:5,Scharnier_heck_rechts:5,Scharnier_heck_links:5}};
   /* bei der Vektor 64 heißen die Teile wie in der Konstruktion */
   const EIGEN={vektor64:{Rumpf_1:'Rumpf 1, Nase mit Akkuraum',Rumpf_2:'Rumpf 2, Lufteinlauf',Rumpf_3:'Rumpf 3, Impeller',Rumpf_4:'Rumpf 4, Heck',HLW_R:'Höhenflosse rechts',HLW_L:'Höhenflosse links',SLW:'Seitenflosse',Hoehenruder_innen_R:'Höhenruder innen rechts',Hoehenruder_innen_L:'Höhenruder innen links'}};
   const teilName=(id,n)=>{let s=(EIGEN[id]||NAME)[n]||NAME[n];if(!s){const m=n.match(/^(.*?)_([RL])(\d?)$/),q=m&&(NAME[m[1]]||m[1]);s=m?q+(m[3]?' '+m[3]:'')+(m[2]==='R'?' rechts':' links'):n}
@@ -212,11 +214,11 @@ vec3 CustomToneMapping(vec3 c){
     const add=(name,obj)=>{const g=new T.Group();g.add(obj);model.add(g);partG[name]=g;parts.push({name,obj:g,off:M.OFF[name]||[0,0,0,0]})};
     const P=M.prop();add('Prop',P.group);(P.more||[]).forEach(([n,o])=>add(n,o));
     Object.assign(M,{plane,model,parts,ctl,ziele,spin:P.prop,disc:P.disc});
-    return M.ready=fetch('/data/'+M.id+'.json?v=5').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(decode).then(async list=>{
+    return M.ready=fetch('/data/'+M.id+'.json?v=6').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(decode).then(async list=>{
       let t0=performance.now();
       for(const [name,g] of list){
         if(performance.now()-t0>8){await atem();t0=performance.now()}
-        const kind=M.MAT[name],isC=M.CTL.test(name),mat=kind==='motor'?M_.motor:kind==='dark'?M_.dunkel:isC?M_.ruder:DUENN.test(name)?M_.haut:name==='Rumpf_hinten_VLeitwerk'?M_.heck:M_.rumpf,m=new T.Group(),me=new T.Mesh(g,mat);me.userData.teil=name;m.add(me);ziele.push(me);
+        const kind=M.MAT[name],isC=M.CTL.test(name),mat=kind==='motor'?M_.motor:kind==='dark'?M_.dunkel:isC||kind==='ruder'?M_.ruder:DUENN.test(name)?M_.haut:name==='Rumpf_hinten_VLeitwerk'?M_.heck:M_.rumpf,m=new T.Group(),me=new T.Mesh(g,mat);me.userData.teil=name;m.add(me);ziele.push(me);
         if(!kind)m.add(new T.LineSegments(g.userData.edge||new T.EdgesGeometry(g,28),M_.kante));
         if(M.HINGE[name]){const [p,a]=M.HINGE[name],piv=new T.Group();piv.position.set(...p);m.position.set(-p[0],-p[1],-p[2]);piv.add(m);ctl[name]={piv,mesh:m,p:new T.Vector3(...p),axis:new T.Vector3(...a),ang:0};add(name,piv)}else add(name,m);
       }
