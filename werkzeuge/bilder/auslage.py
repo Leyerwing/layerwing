@@ -8,11 +8,18 @@ if was=='gedruckt':
     MB,MH=890,500
     leg('Fluegel_links',W,LIEGT,(-350,152),0,(5,'X'));leg('Fluegel_Mitte',W,LIEGT,(-184,152));leg('Fluegel_rechts',W,LIEGT,(-18,152),0,(-5,'X'))
     leg('Rumpf_hinten_VLeitwerk',W,LIEGT,(205,152));leg('Rumpf_vorne',W,LIEGT,(385,152),90)
-    for i,n in enumerate(('Querruder_links','Querruder_rechts')):leg(n,W,LIEGT,(-346,-68-i*70),90)
-    leg('Ruder_links',W,LIEGT,(-192,-76),90,(35,'X'));leg('Ruder_rechts',W,LIEGT,(-192,-130),90,(-35,'X'))
+    # Einzelteile in Druckform (Ruder ohne Gelenke, Hörner, Gelenke) aus dem privaten Netz der Druckplatten, siehe startfilme/py/platten.py
+    PL=laden('bf1-platten');such=lambda *w:[n for n in PL if any(q in n for q in w)]
+    def gruppe(name,teile,ort,dreh=0):
+        P,F,z=[],[],0
+        for p,f in teile:P.append(p);F.append(f+z);z+=len(p)
+        NETZ[name]=(np.vstack(P),np.vstack(F));return leg(name,W,LIEGT,ort,dreh)
+    for i,n in enumerate(('Querruder_links','Querruder_rechts')):gruppe(n+'_ganz',[NETZ[n],NETZ[n+'_Leiste']],(-346,-65-i*77),90)
+    for i,n in enumerate(('Ruder links','Ruder rechts')):gruppe(n,[PL[q] for q in such(n)],(-192,-66-i*78),90)
+    for i,n in enumerate(('Ruderhorn links','Ruderhorn rechts')):gruppe(n,[PL[q] for q in such(n)],(-214+i*44,-105))
     leg('Holmverbinder_rechts',W,SEITE,(-4,-76),0);leg('Holmverbinder_links',W,SEITE,(-4,-130),0)
-    leg('Raststift_rechts',W,SEITE,(137,-76),0);leg('Raststift_links',W,SEITE,(137,-130),0);leg('Haube',W,LIEGT,(222,-102))
-    for i in range(20):kiste((302+(i%5)*29,-62-(i//5)*22),(20,12,.8),W,.2)
+    leg('Raststift_rechts',W,SEITE,(137,-76),0);leg('Raststift_links',W,SEITE,(137,-130),0);leg('Haube',W,LIEGT,(222,-84));leg('Haubenschieber',W,LIEGT,(222,-141))
+    leg('Akkuplatte',W,LIEGT,(320,-103));gruppe('Gelenke',[PL[q] for q in such('Gelenke')],(400,-103),0)
 else:
     MB,MH=520,500
     blau=stoff('servo',(.012,.045,.19),.38);alu=stoff('alu',(.62,.62,.64),.26,1);draht=stoff('draht',(.50,.50,.50),.24,1);sw=stoff('schwarz',(.012,.012,.013),.45);gelb=stoff('akku',(.90,.53,.012),.36);rot=stoff('rot',(.45,.012,.008),.35);gold=stoff('gold',(.78,.52,.16),.25,1);weiss=stoff('weissp',(.8,.8,.78),.4);klett=stoff('klett',(.010,.010,.011),.92);gruen=stoff('gruen',(.02,.20,.06),.4);braun=stoff('braun',(.18,.06,.012),.5)

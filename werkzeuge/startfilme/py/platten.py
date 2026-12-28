@@ -1,4 +1,4 @@
-"""Druckplatte und die fünf Belegungen des BF1"""
+"""Druckplatte und die fünf Belegungen des BF1 (Version 3.5)"""
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from tisch import *
 def platte():
@@ -17,18 +17,13 @@ def platte():
     for sx in (1,-1):
         for sy in (1,-1):kiste((sx*108,sy*117),(18,1.6,.08),ge,0);kiste((sx*117,sy*108),(1.6,18,.08),ge,0)
 def teile(nr,M):
-    W=Y=M['weiss']
-    if nr==1:leg('Rumpf_vorne',W,NASE_UNTEN,(0,0),205)
+    W=M['weiss']
+    def echt(*w):
+        """Teile genau wie im Bambu-Projekt, Lage aus dem privaten Netz data/bf1-platten.json (Namen "Platte|Teil|Stück"). Es liegt nicht in diesem Verzeichnis"""
+        for n,(P,F) in laden('bf1-platten').items():
+            if int(n.split('|')[0])==nr and (not w or any(q in n for q in w)):objekt('P'+n,P,F,W,30)
+    if nr==1:leg('Rumpf_vorne',W,NASE_UNTEN,(0,0),205);echt('Akkuplatte')      # Rumpf für das Bild gedreht, damit man ins Akkufach sieht
     if nr==2:leg('Rumpf_hinten_VLeitwerk',W,HECK_UNTEN,(0,0),12)
     if nr==3:
         for n,A,o in (('Fluegel_links',WURZEL_L,(18,70)),('Fluegel_Mitte',WURZEL_R,(0,4)),('Fluegel_rechts',WURZEL_R,(-18,-62))):leg(n,W,A,o,16)
-    if nr==4:
-        leg('Haube',W,HECK_UNTEN,(74,58),200)
-        for i,n in enumerate(('Holmverbinder_rechts','Holmverbinder_links')):leg(n,W,SEITE,(-18+i*22,34-i*20),-32 if i==0 else 148)
-        leg('Ruder_rechts',Y,LIEGT,(-70,-44),-34,(-35,'X'));leg('Ruder_links',Y,LIEGT,(-34,-72),-34,(35,'X'))
-        for i,n in enumerate(('Raststift_rechts','Raststift_links')):leg(n,W,SEITE,(10+i*14,92),0)
-        for i in range(4):kiste((44+(i%2)*24,-64-(i//2)*13),(18,8,1.6),W,.5,-32)
-        for i in range(2):kiste((92,-10-i*16),(12,9,4),Y,.6,-32)
-    if nr==5:
-        leg('Querruder_rechts',Y,WURZEL_R,(30,44),24);leg('Querruder_links',Y,WURZEL_L,(58,-6),24)
-        for i in range(20):kiste((-104+(i%4)*24,74-(i//4)*20),(20,12,.7),W,.2,0)
+    if nr in (4,5):echt()

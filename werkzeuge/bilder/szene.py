@@ -99,7 +99,7 @@ def bf1(mats,prop=True,servos=True):
     w=bpy.data.objects.new('BF1',None);bpy.context.scene.collection.objects.link(w);k=bpy.data.objects.new('Koerper',None);bpy.context.scene.collection.objects.link(k);k.parent=w;k.location=-Vector(BF1['pivot'])*SK
     T={}
     for n,(P,F) in laden('bf1').items():
-        mat=mats['motor'] if 'Motor' in n else mats['gelb'] if n.startswith(('Querruder','Ruder')) else mats['weiss'] if n.startswith('Fluegel') else mats['innen'] if n.startswith(('Holm','Rast')) and 'innen' in mats else mats['heck'] if 'heck' in mats and 'hinten' in n else mats['rumpf']
+        mat=mats['motor'] if 'Motor' in n else mats['gelb'] if n.startswith(('Querruder','Ruder','Gelenke')) else mats['weiss'] if n.startswith('Fluegel') else mats['innen'] if n.startswith(('Holm','Rast')) and 'innen' in mats else mats['heck'] if 'heck' in mats and 'hinten' in n else mats['rumpf']
         o=objekt(n,P,F,mat);o.parent=k;T[n]=o
         if n in BF1['scharnier']:drehteil(o,*BF1['scharnier'][n])
     if prop:
