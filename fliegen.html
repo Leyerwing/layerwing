@@ -279,7 +279,7 @@ const K=.01;                       /* Maßstab: eine Einheit in der Welt sind 10
 
 /* Modelle: Schwerpunkt (x, z in mm), Ruderachsen und Luftschrauben wie in der 3D-Ansicht der Startseite, dazu Flugwerte: um wie viel früher eine Fläche abreißt, wie viel Auftrieb danach bleibt, härtestes Aufsetzen ohne Bruch (ohne Flughilfe), Abreißgeschwindigkeit, Höchstfahrt, Schub zu Gewicht, Roll- und Gierrate, Drehmoment der Luftschraube, Eigenstabilität um die Längsachse */
 const PLANES=[
- {id:'bf1',name:'BF1',txt:'748 mm Spannweite, 770 g (berechnet)',pivot:[173,35],auge:83.5,kipp:0.01,rest:0.76,hart:3.1,vS:16,vMax:68,twr:.85,roll:3.6,yaw:1.1,tq:.22,dih:.3,ar:7.5,wo:.008,wash:1,
+ {id:'bf1',name:'BF1',txt:'748 mm Spannweite, 790 g (berechnet)',pivot:[173,35],auge:83.5,kipp:0.01,rest:0.76,hart:3.1,vS:16,vMax:68,twr:.85,roll:3.6,yaw:1.1,tq:.22,dih:.3,ar:7.5,wo:.008,wash:1,
   gear:{trv:.16,sag:.05,legs:[{t:'oleo',a:[42,0,-27],b:[38,0,-84],R:18,w:11,fork:1},{t:'bow',a:[206,20,-29],b:[210,100,-80],R:22,w:13,mir:1}]},
   HINGE:{Querruder_rechts:[[229.8,125-7*S5,30+7*C5],[0,C5,S5]],Querruder_links:[[229.8,-(125-7*S5),30+7*C5],[0,-C5,S5]],Ruder_rechts:[[477.3,10.95,20.66],[0,.8192,.5736]],Ruder_links:[[477.3,-10.95,20.66],[0,-.8192,.5736]]},
   CTL:/^(Querruder|Ruder)_/,MAT:{Motor_A2212:'dark'},props:[[80,-37,0,0,2,true]],
