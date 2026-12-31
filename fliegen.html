@@ -91,7 +91,7 @@ body{--leg:0px}.con{--leg:48px}
 .blatt{max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;padding:18px max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) var(--rand);background:var(--tafel)}
 .wahlen{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr) auto;gap:clamp(20px,3vw,48px);align-items:end}
 .wahlen h2{margin-bottom:8px;font-size:14px;font-weight:600;color:var(--leise)}
-.reihe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#planes{grid-template-columns:repeat(6,minmax(0,1fr))}
+.reihe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#planes{grid-template-columns:repeat(7,minmax(0,1fr))}
 .kachel{position:relative;display:flex;flex-direction:column;gap:7px;padding:0 0 9px;border:0;background:none;font-size:14px;font-weight:600;line-height:1.2;text-align:center;hyphens:manual}
 .kachel img{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:8px;object-fit:cover}
 #planes .kachel img{object-fit:contain;padding:5px;background:rgba(243,242,236,.08)}
@@ -211,7 +211,7 @@ body{--leg:0px}.con{--leg:48px}
 </div>
 
 <div class="card" id="card">
-  <div class="titel"><h1 id="st-h">BF1</h1><p id="st-d"></p></div>
+  <div class="titel"><h1 id="st-h">BF2</h1><p id="st-d"></p></div>
   <section class="blatt" id="blatt" role="dialog" aria-modal="true" aria-label="Flugzeug und Flugplatz wählen">
     <div class="wahlen">
       <div><h2 id="pl-h">Flugzeug</h2><div class="reihe" id="planes" role="group" aria-labelledby="pl-h"></div></div>
@@ -225,7 +225,7 @@ body{--leg:0px}.con{--leg:48px}
         <p id="lade" role="status">Flugzeug lädt</p>
         <p class="recht"><a href="/#impressum">Impressum</a> <a href="/#datenschutz">Datenschutz</a></p>
       </div>
-      <p class="echt">Nur ein Spiel: Es zeigt nicht, wie die echten Modelle fliegen. Räder hat in echt nur das Buschflugzeug.</p>
+      <p class="echt">Nur ein Spiel: Es zeigt nicht, wie die echten Modelle fliegen. Beim BF2 sind die Flugwerte berechnet, aber noch nicht im echten Flug geprüft. Räder hat in echt nur das Buschflugzeug.</p>
     </div>
     <div id="mehr" hidden>
       <div>
@@ -279,7 +279,25 @@ const K=.01;                       /* Maßstab: eine Einheit in der Welt sind 10
 
 /* Modelle: Schwerpunkt (x, z in mm), Ruderachsen und Luftschrauben wie in der 3D-Ansicht der Startseite, dazu Flugwerte: um wie viel früher eine Fläche abreißt, wie viel Auftrieb danach bleibt, härtestes Aufsetzen ohne Bruch (ohne Flughilfe), Abreißgeschwindigkeit, Höchstfahrt, Schub zu Gewicht, Roll- und Gierrate, Drehmoment der Luftschraube, Eigenstabilität um die Längsachse */
 const PLANES=[
- {id:'bf1',name:'BF1',txt:'748 mm Spannweite, 790 g (berechnet)',pivot:[173,35],auge:83.5,kipp:0.01,rest:0.76,hart:3.1,vS:16,vMax:68,twr:.85,roll:3.6,yaw:1.1,tq:.22,dih:.3,ar:7.5,wo:.008,wash:1,
+ /* BF2, Testflug-Fassung 3 vom 31.12.2026. Ihr Flugverhalten ist nicht nach Gefühl eingestellt, sondern aus der Form (data/bf2.json) und 950 g Fluggewicht gerechnet: Flügel mit Traglinie und
+    XFOIL-Polaren, Leitwerk und Stabilität mit einem Wirbelgitter, Antrieb wie im BF1. Sobald eine gebaute BF2 gewogen ist, hier nur m ändern: Abriss, Steigen und Höchstfahrt rechnen sich daraus neu.
+    m: Gewicht mit Akku in kg, S: Flügelfläche in m², ca: höchster Auftrieb, caa: Auftrieb je Bogenmaß, a0: Rumpfwinkel ohne Auftrieb in Grad, cw und k: Widerstand ohne und je Auftrieb²,
+    leer: leer mitdrehende Luftschraube, stand: Schub im Stand in N, schub und steig: Schubgerade im Flug, in N und in m/s, reise: getrimmt auf diese Fahrt in m/s.
+    zeit: ein echtes m/s sind im Spiel so viele Einheiten je s. ae: Hebel und Flächen in m und m², Trägheit je kg um Längs-, Quer- und Hochachse */
+ {id:'bf2',name:'BF2',txt:'1.124 mm Spannweite, 950 g (berechnet)',pivot:[303,15],kipp:.004,rest:.95,hart:3,roll:3.2,yaw:1,tq:.25,dih:.3,ar:5.74,wo:.045,wash:1.6,lauf:[.16,.3],duenn:[42,1,1],
+  echt:{m:.95,S:.2203,ca:1.2,caa:4.2,a0:-4.4,cw:.034,k:.0678,leer:.016,stand:7.7,schub:9.47,steig:53.7,reise:12,zeit:2.3,
+   ae:{y:[-.36,-.127,.127,.36],h:.0004,lt:.353,hv:.085,at:2.34,st:.286,av:2.8,sv:.076,kR2:.0384,kP2:.04,kY2:.0763,da:.108,dr:.15,dih:.112,dihc:.136},
+   fl:{seite:.097,cq:8.5,cy:.05,ab:.59,sw:.92,riss:.5,gier:0,boe:1.35,voll:3,halt:[.62,.86,.5]}},
+  gear:{retract:1,trv:.16,sag:.05,legs:[{t:'oleo',a:[62,0,-26],b:[57,0,-98],R:18,w:11,fork:1,fold:['y',-1.5]},{t:'oleo',a:[334,17,-24],b:[338,86,-96],R:20,w:12,fold:['v',1.5],mir:1}]},
+  HINGE:{Querruder_rechts:[[403.35,392.9,52.21],[.0003,.9966,.0823]],Querruder_links:[[403.35,-392.9,52.21],[.0003,-.9966,.0823]],Ruder_rechts:[[710.75,98.21,73.78],[0,.7877,.6161]],Ruder_links:[[710.75,-98.21,73.78],[0,-.7877,.6161]],Ruderhorn_rechts:[[710.75,98.21,73.78],[0,.7877,.6161]],Ruderhorn_links:[[710.75,-98.21,73.78],[0,-.7877,.6161]]},
+  CTL:/^(Querruder|Ruder|Ruderhorn)_/,MAT:{Motor:'dark',Keilscheibe:'dark',Scharnier_quer_rechts:'accent',Scharnier_quer_links:'accent',Scharnier_heck_rechts:'accent',Scharnier_heck_links:'accent'},
+  drin:/^(Akkuplatte|Holmverbinder|Passstift|Leitwerksholm)/,props:[[80,-39,0,0,2,true]],
+  servos:[{an:'Rumpf_hinten',zu:'Ruder_rechts',S:[585.55,23.35,-3.25],a:[0,1,0],l:[-1,0,0],m:5.4,d:[0,0,1],r:12,h:6,w:1.7,H:[711.1,32.17,9.45],z:[0,-.6161,.7877]},
+   {an:'Fluegel_aussen_rechts',zu:'Querruder_rechts',S:[347.75,381.6,50.81],a:[0,1,0],l:[-1,0,0],m:5.5,d:[0,0,-1],r:14,h:4.2,w:1.66,H:[407.85,387.46,36.64],z:[0,1,0]}],
+  snd:{f0:56,f1:188,motors:1,detune:1,whine:4.02},
+  controls:(set,r)=>{set('Querruder_rechts',-r.da);set('Querruder_links',-r.da);for(const n of ['Ruder','Ruderhorn']){set(n+'_rechts',-(r.de+r.dr));set(n+'_links',r.de-r.dr)}}},
+ /* Spaß am Rande: den echten BF1 hat beim Testflug eine Böe umgeworfen. Hier passiert ihm das jedes Mal, sobald er in der Luft ist (umwurf, siehe Böe) */
+ {id:'bf1',name:'BF1',txt:'748 mm Spannweite, 790 g (berechnet)',umwurf:'Böe! Der BF1 kippt hier jedes Mal um. Nimm den BF2.',pivot:[173,35],auge:83.5,kipp:0.01,rest:0.76,hart:3.1,vS:16,vMax:68,twr:.85,roll:3.6,yaw:1.1,tq:.22,dih:.3,ar:7.5,wo:.008,wash:1,
   gear:{trv:.16,sag:.05,legs:[{t:'oleo',a:[42,0,-27],b:[38,0,-84],R:18,w:11,fork:1},{t:'bow',a:[206,20,-29],b:[210,100,-80],R:22,w:13,mir:1}]},
   HINGE:{Querruder_rechts:[[231,125-7*S5,30+7*C5],[0,C5,S5]],Querruder_links:[[231,-(125-7*S5),30+7*C5],[0,-C5,S5]],Ruder_rechts:[[479.2,10.95,20.66],[0,.8192,.5736]],Ruder_links:[[479.2,-10.95,20.66],[0,-.8192,.5736]]},
   CTL:/^(Querruder|Ruder)_/,MAT:{Motor_A2212:'dark',Scharnier_quer_rechts:'accent',Scharnier_quer_links:'accent',Scharnier_heck_rechts:'accent',Scharnier_heck_links:'accent'},drin:/^Akkuplatte/,props:[[80,-37,0,0,2,true]],
@@ -290,7 +308,7 @@ const PLANES=[
   controls:(set,r)=>{set('Querruder_rechts',-r.da);set('Querruder_links',-r.da);set('Ruder_rechts',-(r.de+r.dr));set('Ruder_links',r.de-r.dr)}},
  /* Vektor 64: der Impeller sitzt im Rumpf. Er dreht träger hoch als eine Luftschraube, bläst kein Ruder an und zieht nicht zur Seite, dafür läuft das Modell schnell.
     Am echten Modell wird auf dem Bauch gelandet; für die Bahn bekommt es ein Einziehfahrwerk. */
- {id:'vektor64',name:'Vektor 64',kn:'Vektor\u00A064',txt:'1.099 mm Spannweite, 1.286 g (berechnet)',pivot:[410,-5],kipp:0.012,rest:0.72,hart:2.9,vS:17.5,vMax:108,twr:.8,lauf:[.85,.75],roll:3.9,yaw:.9,tq:0,dih:.14,ar:7.3,wo:.01,wash:0,duenn:[130,1,1],
+ {id:'vektor64',name:'Vektor 64',kn:'Vektor 64',txt:'1.099 mm Spannweite, 1.286 g (berechnet)',pivot:[410,-5],kipp:0.012,rest:0.72,hart:2.9,vS:17.5,vMax:108,twr:.8,lauf:[.85,.75],roll:3.9,yaw:.9,tq:0,dih:.14,ar:7.3,wo:.01,wash:0,duenn:[130,1,1],
   gear:{retract:1,trv:.2,sag:.07,legs:[{t:'oleo',a:[156,0,-28],b:[150,0,-103],R:20,w:11,fork:1,fold:['y',-1.5]},{t:'oleo',a:[440,112,-36],b:[444,128,-105],R:24,w:12,fold:['x',1.42],mir:1}]},
   HINGE:{Querruder_R:[[470.78,244.5,-29.76],[.15924,.98724,.00036]],Querruder_L:[[470.78,-244.5,-29.76],[-.15924,.98724,-.00036]],Hoehenruder_innen_R:[[818.5,0,31.28],[0,1,0]],Hoehenruder_innen_L:[[818.5,0,31.28],[0,1,0]],Hoehenruder_aussen_R:[[818.5,0,31.28],[0,1,0]],Hoehenruder_aussen_L:[[818.5,0,31.28],[0,1,0]],Seitenruder:[[771.57,0,56],[.36597,0,.93063]]},
   CTL:/^(Querruder|Hoehenruder|Seitenruder|Riegel)/,MAT:{Haube:'schwarz',Haubenzunge:'schwarz',Impeller:'dark',Rotor:'dark',CFK_Rohr:'dark',Akku:'dark',Regler:'dark',Empfaenger:'dark',Servo_Hoehe:'dark',Servo_Seite:'dark'},props:[],
@@ -1739,7 +1757,7 @@ const BNC={u:{value:new T.Color(0,0,0)},t:new T.Color(),g:new T.Color(SC.pal[0])
    Gedruckt wird aus farbigem Filament: eine Farbe für Rumpf und Flächen, eine für die Ruder, beide frei wählbar. Die Haut ist dünn: Steht die Sonne dahinter,
    scheint sie durch, und man sieht das Gitter im Inneren. Ganz nah erkennt man die feinen Druckschichten. ---------- */
 const FIL=[['weiss','Weiß','#E3E0D8'],['grau','Lichtgrau','#A7ACB1'],['anthrazit','Anthrazit','#34373C'],['gelb','Gelb','#F4C61F'],['orange','Orange','#EE6C17'],['rot','Rot','#C5261C'],['blau','Blau','#1D59B4'],['hell','Himmelblau','#74B5E2'],['gruen','Grün','#2C8A4A'],['oliv','Oliv','#646A45']];
-const LACK={bf1:{a:'weiss',b:'gelb'},busch:{a:'weiss',b:'gelb'},f2:{a:'weiss',b:'gelb'},c160:{a:'weiss',b:'gelb'},vl3:{a:'weiss',b:'gelb'},vektor64:{a:'weiss',b:'gelb'}};
+const LACK={bf2:{a:'weiss',b:'gelb'},bf1:{a:'weiss',b:'gelb'},busch:{a:'weiss',b:'gelb'},f2:{a:'weiss',b:'gelb'},c160:{a:'weiss',b:'gelb'},vl3:{a:'weiss',b:'gelb'},vektor64:{a:'weiss',b:'gelb'}};
 const HEXL=h=>new T.Color(h).convertSRGBToLinear(),filOf=id=>(FIL.find(f=>f[0]===id)||FIL[0])[2];
 const farben=id=>{const L=LACK[id];let a=L.a,b=L.b;try{const s=(localStorage.getItem('lw-fliegen-farbe-'+id)||'').split(',');if(FIL.some(f=>f[0]===s[0]))a=s[0];if(FIL.some(f=>f[0]===s[1]))b=s[1]}catch(e){}return [a,b]};
 /* Farben ins Modell geben */
@@ -1856,7 +1874,7 @@ async function build(def){
   const props=def.props.map(a=>{const p=makeProp(...a);const o=new T.Group();p.g.position.set(0,0,0);o.position.set(a[1],a[2],a[3]);o.add(p.g);fit.add(o);parts.push({outer:o,c:new T.Vector3(a[1],a[2],a[3]),v:new T.Vector3(),w:new T.Vector3()});return p});
   /* Fahrwerk wie am großen Vorbild: Bugrad und Hauptfahrwerk. Federbeine tauchen beim Aufsetzen ein (der Kolben schiebt sich in die Hülse),
      ein Bügel aus Federstahl spreizt sich. Bei Modellen mit Einziehfahrwerk klappen die Beine nach dem Abheben weg. */
-  const gearLegs=[],gZ=new T.Vector3(0,0,1),gD=new T.Vector3(),gO=new T.Vector3(),gT=new T.Vector3();
+  const gearLegs=[],gX=new T.Vector3(1,0,0),gQ=new T.Quaternion(),gZ=new T.Vector3(0,0,1),gD=new T.Vector3(),gO=new T.Vector3(),gT=new T.Vector3();
   const aim=(m,from,to,sx,sy)=>{gD.copy(to).sub(from);const L=gD.length()||1;m.position.copy(from);m.scale.set(sx,sy,L);m.quaternion.setFromUnitVectors(gZ,gD.multiplyScalar(1/L))};
   if(def.gear){const cyl=new T.CylinderGeometry(1,1,1,14);cyl.rotateX(Math.PI/2);cyl.translate(0,0,.5);const bx=new T.BoxGeometry(1,1,1);bx.translate(0,0,.5);
     const mk=(geo,m,par)=>{const o=new T.Mesh(geo,m);o.castShadow=o.receiveShadow=true;par.add(o);return o},specs=[];
@@ -1871,10 +1889,10 @@ async function build(def){
       else{wheel(0);off.set(0,-side*(w/2+(q.t==='bow'?2.5:rs+1.5)),0);aim(mk(cyl,matHub,lo),off,new T.Vector3(0,side*(w/2+1),0),rs*.5,rs*.5)}                                 /* Rad außen am Bein */
       const strut=mk(q.t==='bow'?bx:cyl,q.t==='bow'?matStrut:matHub,sw);
       if(q.t!=='bow')aim(mk(cyl,matStrut,sw),gO,rel.clone().add(off).multiplyScalar(.56),rs,rs);
-      gearLegs.push({sw,lo,rel,off,side,strut,bow:q.t==='bow',rs,fold:q.fold?[q.fold[0],q.fold[0]==='x'?-side*q.fold[1]:q.fold[1]]:null,lift:q.lift||0,max:Math.abs(rel.z)*.9,y:B.y});
+      gearLegs.push({sw,lo,rel,off,side,strut,bow:q.t==='bow',rs,fold:q.fold&&q.fold[0]!=='v'?[q.fold[0],q.fold[0]==='x'?-side*q.fold[1]:q.fold[1]]:null,hin:q.fold&&q.fold[0]==='v'?new T.Quaternion().setFromUnitVectors(rel.clone().normalize(),gX):null,lift:q.lift||0,max:Math.abs(rel.z)*.9,y:B.y});
       parts.push({name:'Fahrwerk',outer,c:A.clone(),v:new T.Vector3(),w:new T.Vector3()});box.expandByPoint(gT.set(B.x,B.y,B.z-R))}}
   const gearFlex=cmp=>{for(const l of gearLegs){const dz=Math.min(cmp/K,l.max);gT.copy(l.rel);gT.z+=dz;if(l.bow){gT.y+=l.side*dz*.7;l.lo.rotation.x=-l.side*dz*.004}l.lo.position.copy(gT);gT.add(l.off);l.bow?aim(l.strut,gO,gT,15,3):aim(l.strut,gO,gT,l.rs*.62,l.rs*.62)}};
-  const setGear=r=>{const e=r*r*(3-2*r);for(const l of gearLegs){if(l.fold)l.sw.rotation[l.fold[0]]=l.fold[1]*e;if(l.lift)l.sw.position.z=l.lift*e;l.sw.visible=r<.985}};
+  const setGear=r=>{const e=r*r*(3-2*r);for(const l of gearLegs){if(l.fold)l.sw.rotation[l.fold[0]]=l.fold[1]*e;else if(l.hin)l.sw.quaternion.copy(gQ).slerp(l.hin,e);if(l.lift)l.sw.position.z=l.lift*e;l.sw.visible=r<.985}};
   gearFlex(0);
   /* wie tief reicht das Modell unter den Schwerpunkt, wenn die Nase um a angehoben ist? Tabelle in 3-Grad-Schritten aus den Eckpunkten */
   const lowT=new Float32Array(61).fill(-1e9),lowM=new Float32Array(61).fill(-1e9);
@@ -1896,7 +1914,7 @@ async function build(def){
      nur langsam mit (V-Form). Die Rolle selbst kommt vom Querruder. Losgelassen pendelt die Nase über das Seitenleitwerk zurück. */
   const aero={b:bm,c:cm,h:.04*cm,y:[-.34*bm,-.12*bm,.12*bm,.34*bm],s:[.22,.28,.28,.22],lt:Math.max(.22,(box.max.x-def.pivot[0])*K*.08),hv:.06*bm,
     at:3.4,st:.2,av:2.8,sv:.075,kR2:(.115*bm)*(.115*bm),kP2:(.185*lm)*(.185*lm),da:def.roll*bm/(5.08*def.vS),dr:.2*def.yaw,dih:.025*def.dih,wo:def.wo||0};
-  aero.tv=aero.at*aero.st*aero.lt;aero.kY2=(.16*bm)*(.16*bm)+aero.kP2;
+  aero.kY2=(.16*bm)*(.16*bm)+aero.kP2;if(def.echt)Object.assign(aero,def.echt.ae);aero.tv=aero.at*aero.st*aero.lt;
   /* Randbogen: wie hoch liegt die Flächenspitze über dem Drehpunkt? Daraus ergibt sich, bei welcher Schräglage sie den Boden berührt */
   let tipZ=1e9;{const yc=(box.max.y+box.min.y)/2,hy=(box.max.y-box.min.y)/2;for(const [,g] of list){const q=g.attributes.position;for(let i=0;i<q.count;i+=3)if(Math.abs(q.getY(i)-yc)>hy*.93&&q.getZ(i)<tipZ)tipZ=q.getZ(i)}}
   /* Fahrwerk: der Bügel aus Federstahl biegt sich unter Last auf, die Räder wandern dabei nach außen und oben und kippen leicht.
@@ -1926,6 +1944,7 @@ function updateWind(dt){
   WIND.speed=WIND.base*(1+.24*Math.sin(t*.23)+.1*Math.sin(t*.71+1.3)+.04*Math.sin(t*1.9+.4));
   WIND.ang=WIND.dir+.14*Math.sin(t*.11+.7)+.04*Math.sin(t*.53);
   WIND.v.set(Math.sin(WIND.ang)*WIND.speed,.45*Math.sin(t*.83+2)+.3*Math.sin(t*2.1),Math.cos(WIND.ang)*WIND.speed);   /* mit leichten Auf- und Abwinden */
+  if(S.umw){const k=15*Math.exp(-Math.pow((S.umw-.35)/.5,2));WIND.v.addScaledVector(BOE.q,k);WIND.speed+=k;WIND.ang=Math.atan2(WIND.v.x,WIND.v.z)}
   const s=scene.userData.sock;
   s.pivot.rotation.y=WIND.ang+.07*Math.sin(t*2.3)+.04*Math.sin(t*5.1);
   s.tilt.rotation.x=lerp(1.3,.07,clamp(WIND.speed/6.5,0,1))+.05*Math.sin(t*3.7);
@@ -1933,24 +1952,24 @@ function updateWind(dt){
 
 /* ---------- Flugzustand ---------- */
 const S={pos:new T.Vector3(),vel:new T.Vector3(),Q:new T.Quaternion(),w:new T.Vector3(),   /* w: Rollrate, Nickrate, Gierrate im Flugzeug */
-  thr:0,ground:true,gs:0,psi:0,pitchG:0,crashed:0,landings:0,air:0,started:false,alpha:0,stalled:0,drop:1,va:0,bounces:0,warn:0,gates:0,px:0,pz:0,tw:-9,gt:9,next:0,lap0:null,clock:0,best:null,pw:0,bob:0,bobV:0,tc:0,rk:0,shake:0,ramp:0,rampA:0,last:null,rank:0,st:[0,0,0,0],ti:0,upw:0};
+  thr:0,ground:true,gs:0,psi:0,pitchG:0,crashed:0,landings:0,air:0,started:false,alpha:0,stalled:0,drop:1,va:0,bounces:0,warn:0,gates:0,px:0,pz:0,tw:-9,gt:9,next:0,lap0:null,clock:0,best:null,pw:0,bob:0,bobV:0,tc:0,rk:0,shake:0,ramp:0,rampA:0,last:null,rank:0,st:[0,0,0,0],ti:0,upw:0,umw:0};      /* umw: Sekunden, seit die Böe den BF1 gepackt hat */
 const START={x:0,z:RW.len/2-22};      /* an der Schwelle, die Bahnnummer liegt vor dem Modell */
 const camPos=new T.Vector3(0,8,400),camLook=new T.Vector3();let camMode=0,camYaw=Math.PI;
 const touch={x:0,y:0,r:0,on:false,ron:false,thr:null,draw:()=>{}};
 function reset(){
   S.pos.set(START.x,P?P.gear:1,START.z);S.vel.set(0,0,0);S.w.set(0,0,0);S.Q.identity();
-  HI.fig=0;HI.sR=HI.sP=true;S.bh=undefined;S.gl=1;S.st.fill(0);Object.assign(S,{ramp:0,rampA:0,thr:0,pw:0,bob:0,bobV:0,tc:0,upw:0,th:0,gr:0,grT:0,ground:true,gs:0,psi:0,pitchG:P&&P.def.tail?P.aTail*.8:0,bankG:0,bankV:0,cmp:0,crashed:0,air:0,stalled:0,va:0,bounces:0,px:START.x,pz:START.z,gt:9,next:0,lap0:null,last:null});
+  HI.fig=0;HI.sR=HI.sP=true;S.bh=undefined;S.gl=1;S.st.fill(0);Object.assign(S,{umw:0,ramp:0,rampA:0,thr:0,pw:0,bob:0,bobV:0,tc:0,upw:0,th:0,gr:0,grT:0,ground:true,gs:0,psi:0,pitchG:P&&P.def.tail?P.aTail*.8:0,bankG:0,bankV:0,cmp:0,crashed:0,air:0,stalled:0,va:0,bounces:0,px:START.x,pz:START.z,gt:9,next:0,lap0:null,last:null});
   if(touch.thr!==null)touch.thr=0;
   if(P){S.Q.setFromEuler(eul.set(S.pitchG,0,0,'YXZ'));S.pos.y=ground(START.x,START.z)+P.low(S.pitchG)}      /* Spornradmodelle stehen von Anfang an mit dem Heck am Boden */
   if(P){P.parts.forEach(p=>{p.outer.position.copy(p.c);p.outer.rotation.set(0,0,0);p.outer.scale.set(1,1,1)});S.best=zeitBest()}
   camYaw=Math.PI;camPos.set(S.pos.x,S.pos.y+6,S.pos.z+30);stumm();ZS.reset();
   if(P){S.rk=P.mounts.length;P.mounts.forEach(m=>{m.rocket.visible=true});RK.pool.forEach(r=>{r.on=false;r.g.visible=false});$('#b-fire').hidden=!S.rk;$('#b-fire').disabled=false;$('#i-r').textContent=S.rk;$('#b-ramp').hidden=!P.def.ramp;$('#b-ramp').setAttribute('aria-pressed','false')}
 }
-/* Auswahl unten im Bild: sechs Flugzeuge, fünf Plätze. Ein anderes Flugzeug steht sofort da, ein anderer Platz lädt die Seite neu */
+/* Auswahl unten im Bild: sieben Flugzeuge, fünf Plätze. Ein anderes Flugzeug steht sofort da, ein anderer Platz lädt die Seite neu */
 const wahl=(box,id,src,text,label,f)=>{const b=document.createElement('button'),im=new Image();b.type='button';b.className='kachel';b.dataset.id=id;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',label);im.src=src;im.alt='';im.width=480;im.height=300;im.decoding='async';b.append(im,text);b.addEventListener('click',()=>f(id));$(box).appendChild(b);return b};
 PLANES.forEach(p=>wahl('#planes',p.id,'/images/oben/'+p.id+'.webp',p.kn||p.name,p.name,id=>choose(id)));
 for(const id of ['felder','alpen','kueste','wueste','traeger'])wahl('#places',id,'/images/plaetze/'+id+'.webp',id==='traeger'?'Flugzeug\u00ADträger':SCENES[id].name,SCENES[id].name+': '+SCENES[id].sub,q=>{if(q===SID){start();return}$('#lade').textContent=SCENES[q].name+' lädt';ladeNeu(q)}).setAttribute('aria-pressed',id===SID);
-const ladeNeu=q=>{try{localStorage.setItem('lw-fliegen-platz',q)}catch(e){}location.search='?platz='+q+(S.started||q!==SID?'&los=1':'')};
+const ladeNeu=q=>{try{localStorage.setItem('lw-fliegen-platz',q)}catch(e){}location.search='?platz='+q+(P&&P.def.umwurf?'&modell='+P.def.id:'')+(S.started||q!==SID?'&los=1':'')};
 document.title=SC.name+': Probefliegen | LayerWing';
 async function choose(id){
   const def=PLANES.find(p=>p.id===id);
@@ -2061,6 +2080,8 @@ const buzz=p=>{if(coarse)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
    Über dem kritischen Anstellwinkel reißt die Strömung ab: der Auftrieb bricht ein, eine Fläche kippt weg. */
 const G=9.81, A0=3*Math.PI/180, AS=12.5*Math.PI/180, CLA=4.8, AZ=.5/CLA-A0, XS=AS+AZ, CLMAX=CLA*XS, ATR=CLMAX/3.6/CLA-AZ;      /* ATR: getrimmt auf das 1,9-Fache der Abrissfahrt */
 PLANES.forEach(d=>{d.aT0=d.twr*G;const k=(d.vMax/d.vS)*(d.vMax/d.vS),cl=CLMAX/k,aD=G*k*(.048+.085*cl*cl)/CLMAX;d.vP=d.vMax/(1-aD/d.aT0)});
+/* Schub in Einheiten je s²: d Modell, p Drehzahl (0 bis 1), u Fahrt. Bei der BF2 wächst er wie in echt mit dem Quadrat der Drehzahl, und wer bei hoher Fahrt das Gas wegnimmt, wird vom Propeller gebremst */
+const zug=(d,p,u)=>d.echt?Math.min(d.stand*p*p,d.aT0*p*(p-u/d.vP)):d.aT0*p*Math.max(0,1-u/d.vP);
 const fwd=new T.Vector3(),rgt=new T.Vector3(),upv=new T.Vector3(),va=new T.Vector3(),lift=new T.Vector3(),acc=new T.Vector3(),tmp=new T.Vector3(),fH=new T.Vector3(),rH=new T.Vector3();
 const eul=new T.Euler(),dq=new T.Quaternion();
 let ctl={da:0,de:0,dr:0},inR=0,inP=0,inY=0;
@@ -2128,7 +2149,7 @@ function luft(durch,kopf){
     if(los>0)los-=h;else{
       if(s>-.84&&q<.999&&!(durch&&q<.2)){const w=Math.acos(q),n=Math.min(w,wr);kX.copy(kV).multiplyScalar(1/v).cross(kL);const sg=kX.dot(kU)<0?-1:1;kL.multiplyScalar(Math.cos(n)).addScaledVector(kX,sg*Math.sin(n));q=Math.cos(w-n)}
       if(s>.42&&q>.6)a=G*c;else if(s<=-.84||q>.6||durch)a=G*Math.min(.74*k,durch?10:5)}
-    kV.multiplyScalar(1+((d.aT0*S.pw*Math.max(0,1-v/d.vP)*(s<-.3?.4:1)-G*k*(a>G*1.5?.09:.033))*h)/v);
+    kV.multiplyScalar(1+((zug(d,S.pw,v)*(s<-.3?.4:1)-G*k*(a>G*1.5?.09:.033))*h)/v);
     kV.addScaledVector(kL,a*h);kV.y-=G*h;kP.addScaledVector(kV,h);kL.addScaledVector(kV,-kL.dot(kV)/Math.max(kV.lengthSq(),1)).normalize();
     const b=Math.max(ground(kP.x,kP.z),WATER),y=kP.y-P.gear-2-hs*c*Math.sqrt(Math.max(1-q*q,0));min=Math.min(min,y-oben(kP.x,kP.z,hs*.8,kP.y,b));if(min<-60)break}
   return min}
@@ -2142,7 +2163,7 @@ function figur(V,agl,bk,ga,dt){
     if(zu)HI.fig=2}
   else if(HI.tR>0&&!HI.sR||HI.tP>0&&!HI.sP){
     /* für den Looping muss der Schwung bis oben reichen: Fahrt und Schub gegen die Höhe von zwei Radien */
-    const fr=S.air>2&&HI.wegT<=0&&HI.vor<.3&&luft(false)>0,r=d.vS*d.vS/(.74*G),sw=V*V+5*r*d.aT0*S.pw*Math.max(0,1-V/d.vP)>4*G*r+1.6*d.vS*d.vS;
+    const fr=S.air>2&&HI.wegT<=0&&HI.vor<.3&&luft(false)>0,r=d.vS*d.vS/(.74*G),sw=V*V+5*r*zug(d,S.pw,V)>4*G*r+1.6*d.vS*d.vS;
     if(HI.tR>0&&!HI.sR){if(!fr||V<1.3*d.vS||HI.vor>.04+agl*.005||Math.min(HI.rR,HI.rL)<P.span*.5+4||luft(false,true)<0)HI.sR=true;else if(HI.tR>am)HI.fig=1}
     if(HI.tP>am&&!HI.sP&&fr&&sw&&agl>8+r*.15)HI.fig=1}
   if(HI.fig===2){if(HI.dz&&Math.abs(bk)<1.2)HI.dz=false;if(Math.abs(bk)<(HI.vor>.2?.35:.9)&&Math.abs(ga)<.6)HI.fig=0}}
@@ -2248,6 +2269,7 @@ function aimUpdate(){const el=AIM.el;
 function touchdown(sink){const rw=onRunway(S.pos.x,S.pos.z),sp=S.vel.length(),k=clamp(.25+sink*.25+sp*.012,.2,1);pad.rumble(clamp(sink*.22,.12,.9),.35,150);
   chirp(k,!rw);if(sink>(rw?.45:.8)&&sp>8){rgt.set(1,0,0).applyQuaternion(S.Q);for(const s of [-1,1]){tmp.copy(S.pos).addScaledVector(rgt,s*P.track*.8);tmp.y=ground(tmp.x,tmp.z)+.12;burst(rw?Math.min(4,1+Math.round(sink*1.4)):2,rw?1:2,.5+sp*.03,.25,tmp,.25)}}}
 function crash(text,inAir){
+  if(P.def.umwurf&&(S.umw||!S.ground)){if(!S.umw)boeLos();text=P.def.umwurf}
   buzz([40,50,90]);pad.rumble(1,.8,480);
   if(S.ground){fH.set(-Math.sin(S.psi),0,-Math.cos(S.psi));S.vel.copy(fH).multiplyScalar(S.gs)}
   const sp=S.vel.length(),kick=clamp(sp/28,.3,1.7);
@@ -2286,10 +2308,10 @@ function rolling(dt){
   /* Spornradmodelle stehen mit dem Heck am Boden; mit zunehmender Fahrt hebt das Leitwerk das Heck an */
   const rest=d.tail?P.aTail*.8*(1-clamp(ua*ua/(.3*d.vS*d.vS),0,1))*(inP<0?1+inP*.7:1):0;
   S.pitchG=lerp(S.pitchG,Math.max(rest,Math.max(inP,heb)*Math.min(.23,P.aTail)*effG),1-Math.exp(-3.2*dt));      /* weiter als bis zum Heck lässt sich die Nase am Boden nicht heben */
-  const CL=Math.min(CLA*(S.pitchG+AZ)*1.12,CLMAX*.97),CD=.048+.085*CL*CL+(S.pw<.12?.05*(1-S.pw/.12):0);
+  const b=d.fl||FL,CL=Math.min(b.cla*(S.pitchG+b.az)*1.12,CLMAX*.97),CD=b.cb+b.ki*CL*CL+(S.pw<.12?b.leer*(1-S.pw/.12):0);
   /* Reibung: Räder rollen leicht, Rumpflander rutschen auf dem Bauch. Je mehr die Fläche trägt, desto weniger Last liegt am Boden */
   const wow=clamp(1-qd*CL/G,0,1),fr=(d.belly?(rw?2.3:3.1):(rw?.45:1.5))*wow+(S.thr<.03&&!d.belly?(rw?3.6:2.6)*wow:0);
-  let a=d.aT0*S.pw*Math.max(0,1-ua/d.vP)-Math.max(qd,0)*CD;
+  let a=zug(d,S.pw,ua)-Math.max(qd,0)*CD;
   if(S.gs<.05&&a<fr){a=0;S.gs=0}else a-=fr;                        /* erst wenn der Schub die Reibung überwindet, setzt sich das Modell in Bewegung */
   S.gs=Math.max(0,S.gs+a*dt);
   /* Fahrwerk federt, auf der Wiese rumpelt es. Der Federstahlbügel gibt weit nach und schwingt aus, ein Rumpf auf dem Bauch sitzt hart auf */
@@ -2324,12 +2346,25 @@ function tipDip(flat){      /* beim Rollen zählt die Höhe unter dem Rumpf: ein
   for(const sgn of [-1,1]){tipV.copy(S.pos).addScaledVector(rgt,sgn*P.span*.5).addScaledVector(upv,P.tipUp);const dip=(flat!==undefined?flat:Math.max(ground(tipV.x,tipV.z),WATER))-tipV.y;if(dip>worst)worst=dip}
   return worst}
 const CQ=6,CY=4.6;      /* zusätzliche Nick- und Gierdämpfung von Rumpf und Fläche */
+/* Beiwerte des Flugmodells. Die meisten Modelle teilen sich diese abgestimmten Zahlen, ein Modell mit echten Daten (echt) bringt seine eigenen mit.
+   cla: Auftrieb je Bogenmaß, xs: Winkel bis zum Abriss, az: Winkel ohne Auftrieb, as: Abriss gegen die Rumpfachse, a0 und atr: Reise und Trimmung, ki: Widerstand je Auftrieb²,
+   cw: Rumpf, cb: Rumpf und Leitwerk am Boden, leer: leer mitdrehende Luftschraube, seite: Seitenkraft beim Schieben, cq und cy: Dämpfung, ab: Abwind am Höhenleitwerk, sw: Anteil der Schiebeluft am Seitenleitwerk,
+   dreh: wie viel stärker die Drehung die Anströmung ändert, riss: Widerstand am Abriss, gier: Bremse des Querruders, boe: Böen, voll: bis zu welcher Fahrt das Querruder voll ausschlägt,
+   halt: wie fest es losgelassen die Linie hält (langsam, schnell, auf dem Rücken) */
+const FL={cla:CLA,xs:XS,az:AZ,as:AS,a0:A0,atr:ATR,ki:.085,cw:.043,cb:.048,leer:.05,seite:.9,cq:CQ,cy:CY,ab:.35,sw:1,dreh:1,riss:2,gier:.09,boe:1,voll:2.3,halt:[.75,.94,.6]};
+/* Aus den echten Daten eines Modells werden Abriss, Höchstfahrt, Schub und Beiwerte des Spiels. Die Fahrt läuft im Spiel langsamer als in echt, die Verhältnisse bleiben gleich:
+   Abriss zu Reise zu Vollgas, Steigwinkel, Gleitwinkel und wie weit die Nase hochsteht. Gedreht wird in echter Zeit. */
+PLANES.forEach(d=>{const e=d.echt;if(!e)return;const q=.61*e.S/e.m,f=CLMAX/e.ca,vs=Math.sqrt(G/(q*e.ca)),cla=e.caa*f,xs=CLMAX/cla,az=-e.a0*Math.PI/180;let v=3*vs;      /* q: Beschleunigung je Beiwert und (m/s)², vs: Abriss in m/s, v: Vollgas geradeaus */
+  for(let i=0;i<80;i++){const c=G/(q*v*v);v+=.4*(Math.min(e.stand,e.schub*(1-v/e.steig))/e.m-q*v*v*(e.cw+e.k*c*c))}
+  d.vS=vs*e.zeit;d.vMax=v*e.zeit;d.vP=e.steig*e.zeit;d.aT0=e.schub/e.m;d.stand=e.stand/e.m;
+  d.fl=Object.assign({},FL,{cla,az,xs,as:xs-az,a0:.5/cla-az,atr:CLMAX*vs*vs/(e.reise*e.reise)/cla-az,ki:e.k/f,cw:e.cw*f-.0055,cb:e.cw*f,leer:e.leer*f,dreh:e.zeit},e.fl);
+  d.flh=Object.assign({},d.fl,{ab:.1})});      /* mit Flughilfe folgt die Nase dem Ruder schneller als in echt, sonst käme die Automatik in Bodennähe zu spät */
 function flying(dt){
-  const d=P.def,frei=!HI.an;S.air+=dt;
+  const d=P.def,frei=!HI.an,b=(frei?d.fl:d.flh)||FL;S.air+=dt;
   const agl=S.pos.y-P.gear-Math.max(ground(S.pos.x,S.pos.z),WATER);
   va.copy(S.vel).addScaledVector(WIND.v,-lerp(.35,1,clamp(agl/40,0,1)));      /* am Boden weht es deutlich schwächer als in der Höhe */
   /* Böen kommen auch von unten und oben: über dem Platz ruhig, in der Höhe und bei viel Wind unruhiger */
-  const boe=clamp(WIND.speed/4.2,0,1.6)*(frei?clamp(agl/12,.2,1):clamp(agl/18,0,1));
+  const boe=clamp(WIND.speed/4.2,0,1.6)*(frei?clamp(agl/12,.2,1):clamp(agl/18,0,1))*b.boe;
   if(frei){const t=WIND.t;va.x-=(vnoise(t*.8,23.1)-.5)*2.6*boe;va.y-=(vnoise(t*1.1,11.7)-.5)*1.6*boe;va.z-=(vnoise(t*.8,37.9)-.5)*2.6*boe}
   else va.y-=(Math.sin(WIND.t*1.3+2)+Math.sin(WIND.t*2.9+.7)+Math.sin(WIND.t*6.1))*.17*boe;
   /* Hangwind: wo der Wind auf einen Hang trifft, steigt die Luft, im Lee fällt sie */
@@ -2353,34 +2388,34 @@ function flying(dt){
      über eine Fläche und Trudeln entstehen so von selbst.
      Achsen im Modell: x nach rechts, y nach oben, z nach hinten; Längen in Metern. */
   const ae=P.aero,A=G/(d.vS*d.vS*CLMAX),qd=A*V*V,ge=clamp(1-agl/(P.span*.5),0,1);
-  const ox=S.w.y,oy=S.w.z,oz=-S.w.x,Vs=Math.max(V,6);
+  const ox=S.w.y,oy=S.w.z,oz=-S.w.x,wx=ox*b.dreh,wy=oy*b.dreh,wz=oz*b.dreh,Vs=Math.max(V,6);
   /* Trimmung und Höhenruder: der Knüppel gibt einen Anstellwinkel vor, das Ruder stellt sich so, dass die Fläche ihn im Gleichgewicht erreicht */
-  let aN=A0;
+  let aN=b.a0;
   if(V>1.5){lift.copy(rgt).cross(va).normalize();
     /* im steilen Sturzflug fängt das Modell von selbst ab, wie es ein auf Reiseflug getrimmtes Flugzeug tut */
     /* Knüppel in Ruhe: das Modell hält seinen Weg. In der Kurve trägt die Fläche so viel mehr, dass es kaum Höhe verliert; nach dem Steigen oder Sinken
        kehrt es von selbst langsam zum Geradeausflug zurück, mit viel Gas steigt es sanft. Rückenflug, Messerflug und Looping bleiben ohne diese Hilfe. */
     const c=lift.y,ga=Math.asin(clamp(S.vel.y/Math.max(S.vel.length(),1),-1,1)),still=1-clamp(Math.abs(inP)*3.5,0,1),g0=(S.pw-.5)*.15;
     const nL=c>0?c+sstep(.2,.55,c)*(1/Math.max(c,.42)-c)*.9*(S.ground?0:1)-sstep(.15,.6,c)*(1-sstep(.75,1.15,Math.abs(ga)))*clamp(ga-g0,-.35,.35)*(.35+.6*still):c;
-    aN=lerp(A0,clamp(G*nL/qd/CLA-AZ,-.105,AS-.035),c>0?lerp(.5,1,clamp((V/d.vS-1.2)/.6,0,1))*(1-.6*clamp((-va.y/V-.3)/.5,0,1)):.2);
+    aN=lerp(b.a0,clamp(G*nL/qd/b.cla-b.az,-.105,b.as-.035),c>0?lerp(.5,1,clamp((V/d.vS-1.2)/.6,0,1))*(1-.6*clamp((-va.y/V-.3)/.5,0,1)):.2);
     /* Ohne Flughilfe steht das Ruder dort, wo der Knüppel steht. In der Mitte fliegt das Modell die Linie weiter, auf die seine Nase zeigt, auch in den Boden.
        In der Kurve trägt die Fläche nicht mehr als geradeaus, da muss man ziehen. Wird es langsam, sinkt die Nase, wird es schnell, steigt sie etwas */
-    if(frei)aN=lerp(ATR,clamp(G*c/qd/CLA-AZ,-.12,AS-.03),c>0?lerp(.75,.94,sstep(1.15,2,V/d.vS)):.6)}
+    if(frei)aN=lerp(b.atr,clamp(G*c/qd/b.cla-b.az,-.12,b.as-.03),c>0?lerp(b.halt[0],b.halt[1],sstep(1.15,2,V/d.vS)):b.halt[2])}
   if(HI.an){const bk=Math.atan2(-rgt.y,upv.y);S.qs=-qd*.9*beta*Math.max(upv.y,0);lage(V,agl,bk,dt);if(V>1.5){const c=lift.y,ga=Math.asin(clamp(S.vel.y/Math.max(S.vel.length(),1),-1,1)),cg=Math.cos(ga);figur(V,agl,bk,ga,dt);
     const zi=clamp(HI.vor,.04,.7),bahn=c=>G*clamp(cg+V*(Math.min(zi,.25)-ga)/(.6*G),.2,2.4)*c/(c*c+.12);      /* so viel Auftrieb, dass die Rolle auf ihrer Bahn bleibt, auch auf dem Rücken */
-    if(HI.fig===1){const w=1-sstep(.45,.9,Math.abs(ga));aN=clamp((w*bahn(c)+(1-w)*G*c*.6)/qd/CLA-AZ,-.16,AS-.035)}
-    else if(HI.fig===2){const cq=cg>.25?c/cg:1;aN=ga<-1||HI.dz?AS-.04:clamp((cq>.4?G*clamp((cg*cg+V*(zi-ga)/(.45*G))/Math.max(c,.3),-3,9):Math.abs(ga)<1?bahn(c):.15*G)/qd/CLA-AZ,-.2,AS-.035)}
-    else aN=clamp(G*(c>.05?clamp((cg*cg+V*(HI.gz-ga)/(.6*G)+qd*.9*beta*rgt.y/G)/Math.max(c,.3),-1,5):.3)/qd/CLA-AZ,-.105,AS-.035)}}
+    if(HI.fig===1){const w=1-sstep(.45,.9,Math.abs(ga));aN=clamp((w*bahn(c)+(1-w)*G*c*.6)/qd/b.cla-b.az,-.16,b.as-.035)}
+    else if(HI.fig===2){const cq=cg>.25?c/cg:1;aN=ga<-1||HI.dz?b.as-.04:clamp((cq>.4?G*clamp((cg*cg+V*(zi-ga)/(.45*G))/Math.max(c,.3),-3,9):Math.abs(ga)<1?bahn(c):.15*G)/qd/b.cla-b.az,-.2,b.as-.035)}
+    else aN=clamp(G*(c>.05?clamp((cg*cg+V*(HI.gz-ga)/(.6*G)+qd*.9*beta*rgt.y/G)/Math.max(c,.3),-1,5):.3)/qd/b.cla-b.az,-.105,b.as-.035)}}
   /* wer langsam fliegt und zieht, reißt die Strömung ab: unter etwa dem Anderthalbfachen der Abrissfahrt reicht voller Höhenruderausschlag über den kritischen Winkel */
   /* ohne Hilfe geht das auch schneller: voll gezogen reißt die Strömung ab, bis die Kraft des Servos nicht mehr reicht. Dann ist bei nMax g Schluss */
-  const pull=(frei?Math.min(AS+lerp(.12,-.012,sstep(1.2,1.95,V/d.vS)),(d.nMax||8)*G/Math.max(qd*CLA,1e-3)-AZ):lerp(AS+.09,AS-.04,clamp((V/d.vS-1)/.65,0,1)))-aN,aT=frei?aN+(inP>0?inP*Math.max(pull,.03):inP*.2):HI.an?(HI.fig===1?aN+(inP>0?inP*(AS-.04-aN):inP*.17):aN):aN+(inP>0?inP*pull:inP*.17);
-  const qc=V>4?clamp((qd*CLA*(aT+AZ)-G*upv.y)/V,-1.5,3):0;                    /* Nickrate, die zu diesem Anstellwinkel gehört */
+  const pull=(frei?Math.min(b.as+lerp(.12,-.012,sstep(1.2,1.95,V/d.vS)),(d.nMax||8)*G/Math.max(qd*b.cla,1e-3)-b.az):lerp(b.as+.09,b.as-.04,clamp((V/d.vS-1)/.65,0,1)))-aN,aT=frei?aN+(inP>0?inP*Math.max(pull,.03):inP*.2):HI.an?(HI.fig===1?aN+(inP>0?inP*(b.as-.04-aN):inP*.17):aN):aN+(inP>0?inP*pull:inP*.17);
+  const qc=V>4?clamp((qd*b.cla*(aT+b.az)-G*upv.y)/V,-1.5,3):0;                    /* Nickrate, die zu diesem Anstellwinkel gehört */
   /* im Propellerstrahl ist das Leitwerk wirksamer und flacher angeströmt; das Ruder rechnet das mit ein */
   const wash=d.wash*S.pw*1.3*d.vS*d.vS,ft=uf>0?Math.sqrt(uf*uf+wash):uf,ftc=Math.max(ft,.6),tr=uf>1?clamp(uf/ft,.3,1):1;
-  const de=clamp(ae.h*CLA*(aT+AZ)/ae.tv*tr*tr-aT*tr+.35*(aT+AZ)-qc*(ae.lt/Vs*tr+CQ*ae.kP2/(Vs*ae.tv)*tr*tr),-.42,.42);
+  const de=clamp(ae.h*b.cla*(aT+b.az)/ae.tv*tr*tr-aT*tr+b.ab*(aT+b.az)-qc*(ae.lt*b.dreh/Vs*tr+b.cq*ae.kP2/(Vs*ae.tv)*tr*tr),-.42,.42);
   /* eine Fläche reißt immer etwas früher ab: mit Gas die linke, gegen das Drehmoment, sonst die, zu der das Modell gerade hängt oder schiebt */
   if(frei&&S.stalled<.05)S.kipp=d.tq*S.pw>.08&&V<1.5*d.vS?-1:rgt.y>.03?-1:rgt.y<-.03?1:beta>0?1:-1;
-  let Fx=0,Fy=0,Fz=0,Mx=0,My=0,Mz=0,stS=0,bufS=0,quer=inR*Math.min(1,2.3*d.vS/Math.max(V,1)),dB=0,fl=1;
+  let Fx=0,Fy=0,Fz=0,Mx=0,My=0,Mz=0,stS=0,bufS=0,quer=inR*Math.min(1,b.voll*d.vS/Math.max(V,1)),dB=0,fl=1;
   if(HI.an){let soll=inR*d.roll*1.15;
     if(HI.fig!==1){dB=(HI.fig?0:HI.zb)-Math.atan2(-rgt.y,upv.y);dB-=Math.round(dB/6.2832)*6.2832;
       if(HI.fig){if(HI.dz)dB=0;if(Math.abs(dB)>1.7&&dB*S.w.x<0&&Math.abs(S.w.x)>.6)dB+=Math.sign(S.w.x)*6.2832;fl=clamp(2.4*Math.hypot(rgt.y,upv.y)-.6,0,1)}      /* angefangene Rollen dreht es zu Ende; steil nach oben oder unten gibt es kein Schräg */
@@ -2388,46 +2423,48 @@ function flying(dt){
     quer=HI.eR=clamp(soll/(d.roll*Math.max(V/d.vS,1)*.7)+(soll-S.w.x)*.1,-1,1)}
   /* Fläche: vier Stücke. Die äußeren tragen die Querruder und sind leicht geschränkt, Böen treffen links und rechts verschieden */
   const gst=frei?((vnoise(WIND.t*.45,3.1)-.5)*.0024+(vnoise(WIND.t*1.6,5.3)-.5)*.004)*boe:(Math.sin(WIND.t*1.7+1)+Math.sin(WIND.t*4.3))*.0007*clamp(WIND.speed/4.2,0,1.6);
+  const vf=ae.dih+(ae.dihc?ae.dihc*b.cla*clamp(alpha+b.az,0,b.xs):0);      /* V-Form: sie dreht das Modell aus der Böe heraus, bei der BF2 mit mehr Auftrieb stärker */
   for(let i=0;i<4;i++){const y=ae.y[i],sg=y>0?1:-1,out=i===0||i===3;
-    const lx=ur-oy*ae.h,ly=uu+oz*y+ox*ae.h,f=uf+oy*y,Vl2=f*f+ly*ly,Vl=Math.sqrt(Vl2)||1e-3;
-    let a=Math.atan2(-ly,Math.max(f,.6))+AZ+sg*ae.dih*clamp(lx/Math.max(f,3),-.5,.5)+sg*gst;
+    const lx=ur-wy*ae.h,ly=uu+wz*y+wx*ae.h,f=uf+wy*y,Vl2=f*f+ly*ly,Vl=Math.sqrt(Vl2)||1e-3;
+    let a=Math.atan2(-ly,Math.max(f,.6))+b.az+sg*vf*clamp(lx/Math.max(f,3),-.5,.5)+sg*gst;
     a+=out?-.56*ae.wo-sg*quer*ae.da:.44*ae.wo;                      /* Schränkung: außen flacher angestellt, damit die Fläche innen zuerst abreißt */
     /* Profilkurve: linear bis zum kritischen Winkel, dann bricht der Auftrieb schlagartig ein; die Strömung legt sich erst verzögert wieder an */
-    const hy=(S.st[i]>.5?.055:0)+(frei&&sg===S.kipp?d.kipp:0),st=f>1?sstep(XS-hy,XS-hy+.05,Math.abs(a)):1;S.st[i]=st;
+    const hy=(S.st[i]>.5?.055:0)+(frei&&sg===S.kipp?d.kipp:0),st=f>1?sstep(b.xs-hy,b.xs-hy+.05,Math.abs(a)):1;S.st[i]=st;
     /* wie viel Auftrieb nach dem Abreißen bleibt, hängt vom Profil ab: der BF1 sackt und kippt, die VL3 schnappt weg */
-    const CL=lerp(CLA*clamp(a,-XS,XS),frei?Math.sign(a)*lerp(CLMAX*d.rest,1.05*Math.abs(Math.sin(2*a)),sstep(XS,XS+.3,Math.abs(a))):1.05*Math.sin(2*a),st)*(1+.12*ge),sa=Math.sin(a-AZ),bf=sstep(.6*XS,XS,Math.abs(a)),CD=.085*CL*CL+(st*1.15+bf*2)*sa*sa+(frei&&out?.09*Math.max(0,-sg*quer)*Math.abs(CL):0);      /* das Ruder, das nach unten steht, bremst: die Nase wandert gegen die Kurve */
+    const CL=lerp(b.cla*clamp(a,-b.xs,b.xs),frei?Math.sign(a)*lerp(CLMAX*d.rest,1.05*Math.abs(Math.sin(2*a)),sstep(b.xs,b.xs+.3,Math.abs(a))):1.05*Math.sin(2*a),st)*(1+.12*ge),sa=Math.sin(a-b.az),bf=sstep(.6*b.xs,b.xs,Math.abs(a)),CD=b.ki*CL*CL+(st*1.15+bf*b.riss)*sa*sa+(frei&&out?b.gier*Math.max(0,-sg*quer)*Math.abs(CL):0);      /* das Ruder, das nach unten steht, bremst: die Nase wandert gegen die Kurve */
     const q=ae.s[i]*A*Vl2,fy=q*(CL*f-CD*ly)/Vl,fz=q*(CL*ly+CD*f)/Vl;
     Fy+=fy;Fz+=fz;Mx+=ae.h*fy;My-=y*fz;Mz+=y*fy;stS+=st*ae.s[i];bufS+=bf*ae.s[i]}
   /* Leitwerke: der Propellerstrahl erhöht dort die Anströmung, deshalb bleiben sie bei wenig Fahrt und viel Leistung wirksam */
-  {const ly=uu-ox*ae.lt,Vl2=ft*ft+ly*ly,Vl=Math.sqrt(Vl2)||1e-3;
-    const at=Math.atan2(-ly,ftc)-.35*clamp(alpha+AZ,-XS,XS)*(1-stS)+de,ts=sstep(.24,.32,Math.abs(at));     /* die Fläche lenkt die Luft vor dem Leitwerk nach unten ab */
+  {const ly=uu-wx*ae.lt,Vl2=ft*ft+ly*ly,Vl=Math.sqrt(Vl2)||1e-3;
+    const at=Math.atan2(-ly,ftc)-b.ab*clamp(alpha+b.az,-b.xs,b.xs)*(1-stS)+de,ts=sstep(.24,.32,Math.abs(at));     /* die Fläche lenkt die Luft vor dem Leitwerk nach unten ab */
     const CL=lerp(ae.at*clamp(at,-.24,.24),.8*Math.sin(2*at),ts),CD=.015+.1*CL*CL+ts*Math.sin(at)*Math.sin(at);
     const q=ae.st*A*Vl2,fy=q*(CL*ft-CD*ly)/Vl,fz=q*(CL*ly+CD*ft)/Vl;
     Fy+=fy;Fz+=fz;Mx-=ae.lt*fy}
-  {const lx=ur+oy*ae.lt-oz*ae.hv,Vl2=ft*ft+lx*lx,Vl=Math.sqrt(Vl2)||1e-3;
+  {const lx=ur*b.sw+wy*ae.lt-wz*ae.hv,Vl2=ft*ft+lx*lx,Vl=Math.sqrt(Vl2)||1e-3;
     const af=Math.atan2(-lx,ftc)-inY*ae.dr,fs=sstep(.3,.4,Math.abs(af));
     const CL=lerp(ae.av*clamp(af,-.3,.3),.8*Math.sin(2*af),fs),CD=.012+.1*CL*CL+fs*Math.sin(af)*Math.sin(af);
     const q=ae.sv*A*Vl2,fx=q*(CL*ft-CD*lx)/Vl,fz=q*(CL*lx+CD*ft)/Vl;
     Fx+=fx;Fz+=fz;My+=ae.lt*fx;Mz-=ae.hv*fx}
   /* Kräfte: Flächen und Leitwerke, Rumpf (Widerstand, Seitenkraft beim Schieben, leer mitdrehende Luftschraube), Schub, Schwerkraft */
-  const sb=Math.sin(beta),CDb=.043+.035*S.rampA+.4*sb*sb+(S.pw<.12?.05*(1-S.pw/.12):0);
+  const sb=Math.sin(beta),CDb=b.cw+.035*S.rampA+.4*sb*sb+(S.pw<.12?b.leer*(1-S.pw/.12):0);
   acc.set(0,0,0).addScaledVector(rgt,Fx).addScaledVector(upv,Fy).addScaledVector(fwd,-Fz);
-  if(V>1.5)acc.addScaledVector(va,-qd*CDb/V).addScaledVector(rgt,-qd*.9*beta);
+  if(V>1.5)acc.addScaledVector(va,-qd*CDb/V).addScaledVector(rgt,-qd*b.seite*beta);
   S.gl=lerp(S.gl===undefined?1:S.gl,acc.dot(upv)/G,1-Math.exp(-9*dt));
   {const m=acc.length();if(m>12*G)acc.multiplyScalar(12*G/m)}
-  acc.y-=G;acc.addScaledVector(fwd,d.aT0*S.pw*Math.max(0,1-uf/d.vP)*(HI.an?clamp((HI.v-V)/8+.5,0,1)*(HI.fig===2&&S.vel.y<-.3*V?.3:1):1));      /* mit Flughilfe nimmt die F2 bei gut 95 km/h auf der Anzeige das Gas zurück, so bleibt im Tal Platz zum Wenden */
+  acc.y-=G;acc.addScaledVector(fwd,zug(d,S.pw,uf)*(HI.an?clamp((HI.v-V)/8+.5,0,1)*(HI.fig===2&&S.vel.y<-.3*V?.3:1):1));      /* mit Flughilfe nimmt die F2 bei gut 95 km/h auf der Anzeige das Gas zurück, so bleibt im Tal Platz zum Wenden */
   S.vel.addScaledVector(acc,dt);S.pos.addScaledVector(S.vel,dt);
   /* Drehung: Hebel der Flächenkräfte, dazu Dämpfung von Rumpf und Fläche, das Nachkippen der abgerissenen Fläche,
      und der Propeller: Gegendrehmoment, Drall des Strahls, P-Faktor bei hoher Nase und Kreiselwirkung */
   const slow=1-clamp(V/(2.2*d.vS),0,1),tq=d.tq*S.pw,shake=clamp((V/d.vMax-.97)/.2,0,1);      /* Flattern nur im Überfahrtbereich, im roten Bogen des Fahrtmessers */
-  const aP=Mx/ae.kP2-CQ*A*V*ox-stS*2.6*clamp(qd/G,0,1.5)*Math.sign(alpha)+(Math.random()-.5)*shake*7;
-  const aY=My/ae.kY2-CY*A*V*oy+tq*(frei?1.8:1)*(2.2*slow+1.4*clamp(alpha*4,-1,1)*(1-clamp(V/(3*d.vS),0,1)))-tq*2*ox;
+  const aP=Mx/ae.kP2-b.cq*A*V*ox-stS*2.6*clamp(qd/G,0,1.5)*Math.sign(alpha)+(Math.random()-.5)*shake*7;
+  const aY=My/ae.kY2-b.cy*A*V*oy+tq*(frei?1.8:1)*(2.2*slow+1.4*clamp(alpha*4,-1,1)*(1-clamp(V/(3*d.vS),0,1)))-tq*2*ox;
   /* nur mit Flughilfe hält und richtet etwas die Schräglage. Ohne sie bleibt das Modell liegen, wo man es hingelegt hat, und jede Böe schiebt es weiter */
   const bk=Math.atan2(-rgt.y,upv.y);let lev=0;if(frei)S.bh=undefined;else if(HI.fig!==1){S.bh=undefined;lev=fl*clamp(dB,-.3,.3)*16*clamp((V/d.vS-.7)*1.7,0,1)}
   const aR=-Mz/ae.kR2-tq*(frei?4.5:.8)*slow+lev+(Math.random()-.5)*shake*10+(vnoise(WIND.t*1.7,7.3)-.5)*bufS*(1-.6*stS)*clamp(qd/G,0,1)*6;
   S.w.x=clamp(S.w.x+aR*dt,-14,14);S.w.y=clamp(S.w.y+aP*dt,-9,9);S.w.z=clamp(S.w.z+aY*dt,-7,7);
+  if(d.umwurf&&(S.umw||S.air>.5&&agl>5||S.air>1.2))umwerfen(dt);
   S.Q.multiply(dq.setFromEuler(eul.set(S.w.y*dt,S.w.z*dt,-S.w.x*dt,'XYZ'))).normalize();
-  S.stalled=stS;S.alpha=alpha;S.va=V;S.shake=shake;const st=stS;
+  S.stalled=stS;S.alpha=alpha;S.va=V;S.shake=S.umw?Math.max(shake,.8):shake;const st=stS;
   if(st>.5&&agl>4&&S.air>1.5&&WIND.t-S.warn>6){S.warn=WIND.t;say(V>1.35*d.vS?'Zu stark gezogen: nachlassen':'Zu langsam: Nase runter, Gas rein')}
   /* Bodenberührung */
   const h=ground(S.pos.x,S.pos.z);
@@ -2509,7 +2546,7 @@ function step(dt){
   if(touch.thr!==null){if(pad.g)touch.thr=clamp(touch.thr+pad.g*.75*dt,0,1);S.thr=touch.thr}else S.thr=clamp(S.thr+((keys.w?1:0)-(keys.s?1:0)+pad.g)*.75*dt,0,1);
   {const h=d.lauf||[.32,.55];S.pw=lerp(S.pw,S.crashed?0:S.thr,1-Math.exp(-dt/(S.thr>S.pw?h[0]:h[1])))}      /* der Motor braucht einen Moment, bis er hochgedreht hat oder ausläuft */
   rockets(dt);
-  if(S.crashed){S.crashed+=dt;
+  if(S.crashed){S.crashed+=dt;if(S.umw)S.umw+=dt;
     const agl=S.pos.y-ground(S.pos.x,S.pos.z),px=d.pivot[0],pz=d.pivot[1];
     P.parts.forEach(q=>{q.v.addScaledVector(dwn,981*dt);q.outer.position.addScaledVector(q.v,dt);q.outer.rotation.x+=q.w.x*dt;q.outer.rotation.y+=q.w.y*dt;q.outer.rotation.z+=q.w.z*dt;
       const hgt=agl-dwn.dot(off.set(q.outer.position.x-px,q.outer.position.y,q.outer.position.z-pz))*K-.2;      /* Höhe des Teils über dem Boden */
@@ -2562,6 +2599,33 @@ function burst(n,kind,speed,up,at,eng){const o=at||S.pos,w=eng||1.6;for(let j=0;
   SM.vel[i*3]=Math.cos(a)*r+WIND.v.x*.5;SM.vel[i*3+1]=up*(.3+Math.random());SM.vel[i*3+2]=Math.sin(a)*r+WIND.v.z*.5}}
 /* Bruch: ein Elektroflugzeug brennt nicht. Es wirbelt Staub auf, der Rest sind die Teile */
 function explode(sp){if(S.pos.y-ground(S.pos.x,S.pos.z)<P.gear+6&&ground(S.pos.x,S.pos.z)>WATER)burst(coarse?6:10,2,2.5+sp*.12,1.6)}
+
+/* ---------- Böe: nur beim BF1 ----------
+   Sie kommt von links, reißt Laub und Staub mit, hebt die linke Fläche und dreht ihn auf den Rücken. Kein Ruder hilft dagegen, der Boden ist immer schneller. */
+const BOE={n:coarse?20:34,t:9,q:new T.Vector3(1,0,0),o:null,p:[],h:new T.Object3D()};
+{const g=new T.BufferGeometry(),c=new T.Color();g.setAttribute('position',new T.BufferAttribute(new Float32Array([0,0,-.34,.09,.03,-.2,.14,.05,0,.1,.03,.18,0,0,.34,-.1,.03,.18,-.14,.05,0,-.09,.03,-.2]),3));g.setIndex([0,1,7,1,2,7,2,6,7,2,3,6,3,5,6,3,4,5]);g.computeVertexNormals();
+ const o=BOE.o=new T.InstancedMesh(g,new T.MeshStandardMaterial({color:0xffffff,roughness:.85,emissive:0x2E2410,side:T.DoubleSide}),BOE.n);
+ for(let i=0;i<BOE.n;i++){BOE.p.push({x:0,y:0,z:0,vx:0,vy:0,vz:0,a:0,b:0,w:0,g:1});o.setColorAt(i,c.set(['#C79A45','#D8B457','#98A552','#B0743A'][i%4]).convertSRGBToLinear())}
+ o.frustumCulled=false;o.visible=false;scene.add(o)}
+function boeLos(){
+  S.umw=1e-3;BOE.t=0;fH.set(fwd.x,0,fwd.z).normalize();BOE.q.set(-fH.z,0,fH.x);buzz([25,40,60]);pad.rumble(.5,.9,420);boeTon();
+  const y0=Math.max(ground(S.pos.x,S.pos.z),WATER),v=S.vel.length(),at=new T.Vector3(),wo=(l,r,h)=>at.set(S.pos.x+fH.x*l-BOE.q.x*r,y0+h,S.pos.z+fH.z*l-BOE.q.z*r);
+  for(const b of BOE.p){wo(-6+Math.random()*(12+v*1.2),3+Math.random()*24,.3+Math.random()*6);const k=22+Math.random()*16;Object.assign(b,{x:at.x,y:at.y,z:at.z,vx:BOE.q.x*k,vy:Math.random()*5,vz:BOE.q.z*k,a:Math.random()*6.3,b:Math.random()*6.3,w:(Math.random()-.5)*22,g:.7+Math.random()*.6})}
+  /* Staub fegt über den Boden */
+  for(let j=0;j<(coarse?22:44);j++){wo(-8+Math.random()*(12+v*1.1),2+Math.random()*16,.2+Math.random()*1.4);const i=SM.i=(SM.i+1)%SM.n,k=26+Math.random()*16;
+    SM.pos[i*3]=at.x;SM.pos[i*3+1]=at.y;SM.pos[i*3+2]=at.z;SM.age[i]=(.06+Math.random()*.34)*SM.life;SM.kind[i]=SC.ship?1:2;SM.vel[i*3]=BOE.q.x*k;SM.vel[i*3+1]=.6+Math.random()*2.4;SM.vel[i*3+2]=BOE.q.z*k}}
+/* wirft das Modell um: erst hebt es die linke Fläche, dann liegt es auf dem Rücken und fällt mit der Nase voran */
+function umwerfen(dt){
+  if(!S.umw){boeLos();return}
+  const t=S.umw+=dt,k=sstep(0,.2,t),n=Math.asin(clamp(fwd.y,-1,1));let bk=Math.atan2(-rgt.y,upv.y);if(bk<-1.4)bk+=6.2832;
+  S.w.x=lerp(S.w.x,clamp((2.85-bk)*7,-3,6.4),Math.min(1,k*15*dt));S.w.y=lerp(S.w.y,clamp((-.5-n)*4,-2.6,2.6)*Math.cos(bk),Math.min(1,k*sstep(.25,.5,t)*10*dt));
+  S.vel.y-=11*sstep(.25,.6,t)*dt}
+function boe(dt){
+  const o=BOE.o;if(BOE.t>2.8){o.visible=false;return}
+  BOE.t+=dt;o.visible=!SC.ship;const h=BOE.h,aus=1-sstep(2.1,2.8,BOE.t),br=1-Math.min(1,.9*dt);let i=0;
+  for(const b of BOE.p){b.vx*=br;b.vz*=br;b.vy+=(Math.sin(b.a+BOE.t*7)*16-2.5)*dt;b.x+=b.vx*dt;b.y=Math.max(b.y+b.vy*dt,Math.max(ground(b.x,b.z),WATER)+.08);b.z+=b.vz*dt;b.a+=b.w*dt;b.b+=b.w*.6*dt;
+    h.position.set(b.x,b.y,b.z);h.rotation.set(b.a,b.b,0);h.scale.setScalar(b.g*aus);h.updateMatrix();o.setMatrixAt(i++,h.matrix)}
+  o.instanceMatrix.needsUpdate=true}
 
 function toggleSmoke(){SM.on=!SM.on;say(SM.on?'Rauch an':'Rauch aus')}
 
@@ -2625,6 +2689,11 @@ function whoosh(){
   n.buffer=SND.noise;n.loop=true;f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(2800,t);f.frequency.exponentialRampToValueAtTime(480,t+.95);
   g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.36,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+1.05);n.connect(f);f.connect(g);g.connect(SND.master);n.start(t,Math.random());n.stop(t+1.1);
 }
+function boeTon(){
+  const c=SND.ctx;if(!c||!SND.on)return;const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;
+  n.buffer=SND.noise;n.loop=true;f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(220,t);f.frequency.exponentialRampToValueAtTime(820,t+.4);f.frequency.exponentialRampToValueAtTime(190,t+1.7);
+  g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.62,t+.3);g.gain.exponentialRampToValueAtTime(.001,t+1.8);n.connect(f);f.connect(g);g.connect(SND.master);n.start(t,Math.random());n.stop(t+1.9);
+}
 function toggleSound(){SND.on=!SND.on;if(SND.on)audioInit();$('#b-snd').setAttribute('aria-pressed',SND.on);say(SND.on?'Ton an':'Ton aus');try{localStorage.setItem('lw-fliegen-ton',SND.on?'1':'0')}catch(e){}}
 
 /* ---------- Bild ---------- */
@@ -2638,7 +2707,7 @@ function anzeige(dt,alt){hudT+=dt;
   if(!coarse){const f=ANZ.f.set(0,0,-1).applyQuaternion(S.Q),r=ANZ.q.set(1,0,0).applyQuaternion(S.Q),u=ANZ.u.set(0,1,0).applyQuaternion(S.Q),ro=-Math.atan2(-r.y,u.y)*57.2958,ni=Math.asin(clamp(f.y,-1,1))*57.2958;
     ANZ.r.setAttribute('transform','rotate('+ro.toFixed(1)+' 50 50) translate(0 '+(clamp(ni,-60,60)*1.3).toFixed(1)+')');ANZ.g.style.transform='scaleX('+S.thr.toFixed(3)+')'}
   if(hudT<.1)return;hudT=0;touch.draw();if(coarse)PADR.classList.toggle('figur',HI.fig===1);LERN.update(.1);
-  ANZ.v.textContent=Math.round(S.crashed?0:kmh(S.va));ANZ.h.textContent=Math.round(alt);
+  ANZ.v.textContent=Math.round(S.crashed?0:P.def.echt?S.va*3.6/P.def.echt.zeit:kmh(S.va));ANZ.h.textContent=Math.round(alt);
   const tief=!HI.an&&!S.ground&&!S.crashed&&S.va<P.def.vS*1.2;if(tief!==ANZ.tief){ANZ.tief=tief;ANZ.vk.classList.toggle('tief',tief)}
   if(RUND){const run=S.lap0!==null;CK.t.textContent=run?fmtT(S.clock-S.lap0):S.last?fmtH(S.last):'0:00,0';CK.g.textContent=run?'Tor '+(S.next+1)+' von '+COL.gates.length:S.best?'Bestzeit '+fmtH(S.best):'Start an Tor 1'}}
 /* ---------- Kamera ----------
@@ -2754,7 +2823,7 @@ function frame(dt,still){
     if(FX.t<.45){FX.t+=dt;const k=clamp(FX.t/.4,0,1);flash.visible=true;flash.scale.setScalar(FX.size*(1+2.4*Math.sqrt(k)));flash.material.opacity=(1-k)*(1-k)}else if(flash.visible){flash.visible=false}
     anzeige(dt,agl<.3?0:Math.max(0,S.pos.y-P.gear));
   }
-  smoke(dt);if(ZS.on)ZS.update(dt);audioUpdate(dt);
+  smoke(dt);boe(dt);if(ZS.on)ZS.update(dt);audioUpdate(dt);
   QL.n++;for(const f of WELT.upd)f(WIND.t,dt);VORH.update(dt);WOOD.update();WOOD.grassUpdate();if(SHD)SHD.update();else if(!coarse||(QL.n&1)===0)renderer.shadowMap.needsUpdate=true;
   aimUpdate();mirror();POST.render(dt,still||!S.started||!card.hidden);
 }
@@ -2936,7 +3005,8 @@ window.__flug={HI,VORH,WELT,CV,SM,snapCam:()=>{CV.blend=1;CV.snap=true;CV.hero=f
   for(let i=0;i<n;i+=3){v(a,i);v(b,i+1);v(c,i+2);if(Math.max(a.distanceToSquared(b),b.distanceToSquared(c),c.distanceToSquared(a))>1600){q.defines=Object.assign({},q.defines,{PIXDUNST:''});q.needsUpdate=true;break}}})}
 /* die Vektor 64 hat die Vektor 7 abgelöst: alte Links und die gemerkte Wahl führen zu ihr */
 const wer=s=>s==='vektor7'?'vektor64':s;
-let first='bf1';try{const s=wer(localStorage.getItem('lw-fliegen-modell'));if(PLANES.some(p=>p.id===s))first=s}catch(e){}
+/* der BF2 steht vorn. Die gemerkte Wahl gilt weiter, nur der BF1 nicht: er war bisher voreingestellt, und jetzt stürzt er immer ab */
+let first='bf2';try{const s=wer(localStorage.getItem('lw-fliegen-modell'));if(s!=='bf1'&&PLANES.some(p=>p.id===s))first=s}catch(e){}
 /* von der Startseite kommt das Modell in der Adresse mit: fliegen.html?modell=f2 */
 try{const q=wer(new URLSearchParams(location.search).get('modell'));if(PLANES.some(p=>p.id===q))first=q}catch(e){}
 updateWind(0);cam.position.copy(camPos);cam.lookAt(0,2,300);
