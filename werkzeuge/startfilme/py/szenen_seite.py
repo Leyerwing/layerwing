@@ -80,6 +80,23 @@ def foto_(wer,hk=36*10/16):
     return s,setz,{}
 for _w in FOTOS:einstellung((lambda q:type(foto_)(foto_.__code__,foto_.__globals__,'foto_'+q,(q,36*10/16)))(_w))
 
+BF2_BILD={'quer':(True,25.5,126,TA,0.,15.,None,(4.15,1.05,20.5,137,4,33,1.2,-2.7)),'hoch':(False,27.,126,TA,0.,15.,None,(.1,3.4,23.5,137,4,40,0.,-1.6)),
+ 'schluss':(True,27.,40,8.,0.,25.,dict(saat=11,fluss=[(215.,50.,9.)],kamm=(1500.,46.)),(2.9,-.25,17.5,26,3,20,-2.,-7.2))}
+def bild_bf2(art):
+    """Standbilder mit dem BF2 an der Stelle der Filme: Startbild quer und hoch, Schlussbild. Erstes Bild der alten Filme, nur steht der BF2 darin"""
+    quer,mm,flug,ta,basis,tempo,land,(X,Y,A,ri,na,ro,ks,kh)=BF2_BILD[art];k=dict(schleife=__import__('landschaft_s').Schleife(flug,tempo*ta,**land)) if land else {}
+    s,r,w,kk,T,D,K,e=abend(mm=mm,hoch=20.25 if quer else 36.,wer='bf2',**k);v=Vector(r(flug+basis,0))*tempo;FE=bpy.data.objects.get('Ferne')
+    def setz(i):
+        bl=r(ks+math.sin(1)*.10,kh,1);re=bl.cross(Vector((0,0,1))).normalized();ob=re.cross(bl);c=v*(-ta*.5)
+        FE and setattr(FE,'location',(c.x,c.y,0));w.location=c+bl*A+re*X+ob*Y;lage(w,r(ri,na),math.radians(ro));MO.stellung('bf2',T,.07,.07,0);K(c,c+bl*10)
+    return s,setz,dict(schwelle=.03)
+@einstellung
+def bf2_quer():return bild_bf2('quer')
+@einstellung
+def bf2_hoch():return bild_bf2('hoch')
+@einstellung
+def bf2_schluss():return bild_bf2('schluss')
+
 # ---------------------------------------------------------------- Drucken und Bauen, Querformat
 HKF=88.        # so hoch ist der Flügel am Ende des Films gedruckt
 @einstellung

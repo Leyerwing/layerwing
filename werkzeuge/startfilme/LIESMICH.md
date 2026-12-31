@@ -43,3 +43,5 @@ Am Mac den Pfad zu Blender mit `LW_BLENDER` angeben, gerechnet wird dort mit Met
 Im Film zum Flugspiel ist die Szene `felder` vom 26.12.2026 (Flügel des BF1 20 mm weiter hinten). Die vier anderen Szenen sind auf das Flugverhalten vom 24.12. abgestimmt, dafür `SEITE` auf eine Kopie des Stands `9aea5a4` setzen.
 
 Die Landschaft steht in `landschaft.py` und für die Schleifen in `landschaft_s.py`, die Kamerafahrten stehen in `szenen_seite.py`, die Datenblattbilder in `szenen_blatt.py`, die übrigen Bauteile in `szenen.py`.
+
+Seit dem 31.12.2026 stehen oben und am Seitenende statt der Filme `auftakt` und `schluss` Standbilder mit dem BF2 (`images/start`, Einstellungen `bf2_quer`, `bf2_hoch`, `bf2_schluss`, Stufe `flug2`). Die alten Filme zeigen den BF1 und werden nicht mehr abgespielt.

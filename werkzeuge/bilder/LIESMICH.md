@@ -19,6 +19,6 @@ Die Filme, die Fotos der sechs Modelle und die Druckplatten entstehen in [`start
 3. **Licht für die 3D-Ansicht**: `pano.py felder felder 180 95 620 1024` holt ein Rundumbild aus dem Flugspiel (ebenso `kueste kueste -900 70 -600 1024`,
    `alpen alpen -60 170 420 1024`, `wueste wueste -200 120 -100 1024`, `traeger traeger -170 85 430 1024`), `boden.py <ort>` nimmt den grünen Schein von unten weg,
    `rundum.py` schreibt `images/rundum/<ort>-licht.webp`. Den Hintergrund der 3D-Ansicht zeichnet `schauraum.js` selbst.
-4. **Vorschaubild für geteilte Links**: `teilen.py` macht aus dem ersten Bild des Eröffnungsfilms `og.jpg`.
+4. **Vorschaubild für geteilte Links**: `teilen.py` macht aus dem Startbild mit dem BF2 `og-bf2.jpg`.
 
 Jedes Skript beschreibt in der ersten Zeile seine Angaben. Zum Ausprobieren reichen kleine Größen und 12 bis 16 Durchgänge.
