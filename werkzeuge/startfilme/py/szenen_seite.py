@@ -69,10 +69,10 @@ def auftakt_sh():return auftakt_(False,tempo=25.,land=dict(saat=saat_(31),fluss=
 def schluss_s():
     """Schlussbild über dem Fluss, der Sonne entgegen"""
     return auftakt_(True,flug=40,TA=8.,mm=27,tempo=25.,land=dict(saat=saat_(11),fluss=[(215.,50.,9.)],kamm=(1500.,46.)),bahn=[(0.,2.2,-.15,11.2,26,3,20,-2.,-7.2),(1.6,2.6,.05,10.9,33,5,29,-1.4,-6.9),(3.1,2.8,.10,11.2,28,3,10,-1.0,-6.6),(4.7,2.4,-.10,11.9,15,1,-13,-1.6,-7.0),(6.2,1.9,-.25,11.9,14,2,-7,-2.3,-7.4)])
-FOTOS={'busch':(150,5,-16,25.,-14.,60),'f2':(146,6,-26,21.5,-13.,58),'c160':(148,4,-15,29.,-13.5,60),'vl3':(150,5,-17,25.,-13.,60),'vektor64':(148,6,-20,24.0,-13.5,60),'bf1':(148,3,-16,15.5,-15.,58)}
+FOTOS={'bf2':(148,4,-16,23.,-15.,60),'busch':(150,5,-16,25.,-14.,60),'f2':(146,6,-26,21.5,-13.,58),'c160':(148,4,-15,29.,-13.5,60),'vl3':(150,5,-17,25.,-13.,60),'vektor64':(148,6,-20,24.0,-13.5,60),'bf1':(148,3,-16,15.5,-15.,58)}
 def foto_(wer,hk=36*10/16):
     """Standbild eines Modells in derselben Landschaft und im selben Licht wie die Bühne"""
-    ri,na,ro,A,kh,mm=FOTOS[wer];s,r,w,k,T,D,K,e=abend(mm=mm,hoch=hk,wer=wer,schleife=__import__('landschaft_s').Schleife(150,240.,**BUEHNE_LAND()),**FOTO);X={'busch':(0,-.35),'f2':(0,-.1),'c160':(0,-.3),'vl3':(0,-.1),'vektor64':(-.5,-.15),'bf1':(0,0)}[wer]
+    ri,na,ro,A,kh,mm=FOTOS[wer];s,r,w,k,T,D,K,e=abend(mm=mm,hoch=hk,wer=wer,schleife=__import__('landschaft_s').Schleife(150,240.,**BUEHNE_LAND()),**FOTO);X={'bf2':(0,-.1),'busch':(0,-.35),'f2':(0,-.1),'c160':(0,-.3),'vl3':(0,-.1),'vektor64':(-.5,-.15),'bf1':(0,0)}[wer]
     if wer=='vektor64':
         import szenen_blatt as SB;SB.servos(wer,k,0,{})      # die Servos sitzen oben im Flügel, Hebel und Gestänge sind zu sehen
     def setz(i):
