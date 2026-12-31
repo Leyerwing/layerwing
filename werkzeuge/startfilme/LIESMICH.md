@@ -40,7 +40,7 @@ Am Mac den Pfad zu Blender mit `LW_BLENDER` angeben, gerechnet wird dort mit Met
 5. `seitenprobe.py chrome 2545 1300 1 0` geht im echten Browser alle Filme durch: welche Datei, wie groß, wie gleichmäßig. `seitenprobe.py edge 390 844 3 1` macht dasselbe in Handygröße.
    `laufprobe.py` misst einen einzelnen Film länger.
 
-Im Film zum Flugspiel ist die Szene `felder` vom 26.12.2026 (Flügel des BF1 20 mm weiter hinten). Die vier anderen Szenen sind auf das Flugverhalten vom 24.12. abgestimmt, dafür `SEITE` auf eine Kopie des Stands `9aea5a4` setzen.
+Im Film zum Flugspiel ist die Szene `felder` vom 31.12.2026 (BF2, Testflug-Fassung 3). Die vier anderen Szenen sind auf das Flugverhalten vom 24.12. abgestimmt, dafür `SEITE` auf eine Kopie des Stands `9aea5a4` setzen.
 
 Die Landschaft steht in `landschaft.py` und für die Schleifen in `landschaft_s.py`, die Kamerafahrten stehen in `szenen_seite.py`, die Datenblattbilder in `szenen_blatt.py`, die übrigen Bauteile in `szenen.py`.
 
