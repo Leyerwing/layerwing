@@ -14,8 +14,8 @@ RAPS="""()=>{const F=__flug,L=F.LAKE;let b=null;for(let x=-1500;x<=1500;x+=30)fo
 T=lambda k,an:"()=>{__flug.keys."+k+"="+("true" if an else "false")+"}"
 # Name: (Adresse, Zahl der Bilder, Aufbau, Handgriffe je Bild)
 SZENEN={
- # BF1 tief über dem Raps, die Sonne schräg voraus
- 'felder':('?platz=felder&modell=bf1',72,"""()=>{const S=__flug.S,L=window.RAPS;SETZ(L[0],L[1]-1,L[2],L[3],25,{thr:.7});STUMM(()=>LAUF(.5,1/30));const f=V(-Math.sin(L[3]),0,-Math.cos(L[3])),r=V(Math.cos(L[3]),0,-Math.sin(L[3]));let y=S.pos.y;
+ # BF2 tief über dem Raps, die Sonne schräg voraus
+ 'felder':('?platz=felder&modell=bf2',72,"""()=>{const S=__flug.S,L=window.RAPS;SETZ(L[0],L[1]-1,L[2],L[3],25,{thr:.7});STUMM(()=>LAUF(.5,1/30));const f=V(-Math.sin(L[3]),0,-Math.cos(L[3])),r=V(Math.cos(L[3]),0,-Math.sin(L[3]));let y=S.pos.y;
    KAM(t=>{y+=(S.pos.y-y)*.06;const k=weich(t/2.6),a=mix(-13.5,-10.5,k),q=mix(8.5,3.2,k);return [[S.pos.x+f.x*a+r.x*q,y+mix(1.7,3.1,k),S.pos.z+f.z*a+r.z*q],[S.pos.x+f.x*9-r.x*mix(2,0,k),y+.7,S.pos.z+f.z*9-r.z*mix(2,0,k)],mix(44,50,k)]})}""",{6:T('ArrowDown',1),9:T('ArrowDown',0),26:T('ArrowLeft',1),33:T('ArrowLeft',0),40:T('ArrowRight',1),47:T('ArrowRight',0),56:T('ArrowLeft',1),62:T('ArrowLeft',0)}),
  # Buschflugzeug über dem Bergsee
  'alpen':('?platz=alpen&modell=busch',72,"""()=>{const F=__flug,S=F.S,L=F.LAKE;SETZ(L.x+330,L.y+11,L.z-10,1.62,21,{thr:.62});STUMM(()=>LAUF(.5,1/30));let y=S.pos.y;
@@ -29,7 +29,7 @@ SZENEN={
  'traeger':('?platz=traeger&modell=f2',102,"""()=>{const S=__flug.S;SETZ(1,6.4,279,0,33,{thr:.86,gr:0});STUMM(()=>LAUF(.4,1/30));KAM(t=>[[-15.5,2.7,206-t*2.5],[S.pos.x,S.pos.y+.5,S.pos.z],mix(40,50,weich((t-1.2)/2))])}""",{64:T('ArrowDown',1),78:T('ArrowDown',0),84:T('ArrowLeft',1),90:T('ArrowLeft',0)}),
  # nur für die Kacheln
  'k-traeger':('?platz=traeger&modell=f2',8,"""()=>{const S=__flug.S;SETZ(-96,63,322,-.3,33,{thr:.9,pitch:.12,roll:-.25});STUMM(()=>LAUF(.3,1/30));KAM(()=>[[-128,58,352],[4,16,90],44])}""",{}),
- 'k-felder':('?platz=felder&modell=bf1',8,"""()=>{const S=__flug.S;SETZ(-24,34,482,-.35,24,{thr:.6,roll:.3,pitch:.06});STUMM(()=>LAUF(.2,1/30));KAM(()=>[[-39,30.5,508],[26,15,400],46])}""",{}),
+ 'k-felder':('?platz=felder&modell=bf2',8,"""()=>{const S=__flug.S;SETZ(-24,34,482,-.35,24,{thr:.6,roll:.3,pitch:.06});STUMM(()=>LAUF(.2,1/30));KAM(()=>[[-39,30.5,508],[26,15,400],46])}""",{}),
  'k-alpen':('?platz=alpen&modell=busch',8,"""()=>{const S=__flug.S;SETZ(-150,96,120,.12,24,{thr:.6,roll:-.28});STUMM(()=>LAUF(.3,1/30));KAM(()=>[[S.pos.x+7,S.pos.y+6.5,S.pos.z+20],[S.pos.x-7,S.pos.y+2.5,S.pos.z-20],50])}""",{}),
  'k-wueste':('?platz=wueste&modell=c160',8,"""()=>{const S=__flug.S;SETZ(-330,64,-250,.55,26,{thr:.6,roll:.26});STUMM(()=>LAUF(.3,1/30));KAM(()=>[[S.pos.x+15,S.pos.y+6,S.pos.z+16],[S.pos.x-10,S.pos.y+2,S.pos.z-18],50])}""",{}),
 }
