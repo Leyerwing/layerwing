@@ -1,7 +1,9 @@
-"""Alle sechs Modelle für die Fotos: Netze, Werkstoffe, Ruder, Luftschrauben"""
+"""Alle Modelle für die Fotos: Netze, Werkstoffe, Ruder, Luftschrauben"""
 import sys,re;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from szene import *
 CFG={
+ 'bf2':dict(pivot=(323,0,10),ctl=r'^(Querruder|Ruder_|Ruderhorn|Scharnier_)',mat={'Motor':'motor','Keilscheibe':'dunkel','Servo_rechts':'dunkel','Servo_links':'dunkel'},duenn=r'^(Fluegel|Flosse)',git=(42,1.8),prop=[(80,-39,0,0,1)],spin=1,
+   schar={'Querruder_rechts':((403.35,392.9,52.21),(.0003,.9966,.0823)),'Querruder_links':((403.35,-392.9,52.21),(.0003,-.9966,.0823)),**{n+s:((710.75,v*98.21,73.78),(0,v*.7877,.6161)) for n in ('Ruder_','Ruderhorn_') for s,v in (('rechts',1),('links',-1))}},vz=dict(Querruder_rechts=('a',-1),Querruder_links=('a',-1),Ruder_rechts=('e',-1),Ruderhorn_rechts=('e',-1),Ruder_links=('e',1),Ruderhorn_links=('e',1))),
  'busch':dict(pivot=(300,0,40),ctl=r'^(Querruder|Hoehenruder|Seitenruder)',mat={'Motor':'motor','Rad_R':'dunkel','Rad_L':'dunkel'},duenn=r'^(Fluegel|HLW|SLW)',git=(46,2.0),prop=[(152,-17,0,0,1)],spin=0,
    schar={'Querruder_R':((373.5,0,108),(0,1,0)),'Querruder_L':((373.5,0,108),(0,1,0)),'Hoehenruder_R':((815,0,40),(0,1,0)),'Hoehenruder_L':((815,0,40),(0,1,0)),'Seitenruder':((815,0,0),(0,0,1))},vz=dict(Querruder_R=('a',-1),Querruder_L=('a',1),Hoehenruder_R=('e',-1),Hoehenruder_L=('e',-1),Seitenruder=('r',-1))),
  'f2':dict(pivot=(610,0,0),ctl=r'^(QR|HR)_',mat={'Motor':'motor','Spinner':'dunkel','Schiene_R':'dunkel','Schiene_L':'dunkel','Haube_Glas_Druck':'glas'},duenn=r'^(W1|W2|HLW)',git=(34,1.8),prop=[(101.6,1124,0,0,-1)],spin=0,

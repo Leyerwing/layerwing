@@ -1,4 +1,4 @@
-/* LayerWing Schauraum: die sechs Modelle in Echtzeit, aus den Netzen der Konstruktion.
+/* LayerWing Schauraum: die sieben Modelle in Echtzeit, aus den Netzen der Konstruktion.
    Die Seite lädt diese Datei erst, wenn jemand „In 3D“ antippt. Das Licht stammt aus den Rundumbildern des Flugspiels, der Hintergrund wird gezeichnet und ist deshalb immer scharf.
    Die Sonne steht fest, das Flugzeug fliegt eine weite Kurve. Steht sie hinter den Flügeln, scheint sie durch die dünne Wand und zeigt das Gitter.
    Benutzung: const S=LWSchau(canvas,{an,teil,fehler}); await S.zeige('bf1'); S.zerlege(0..1); S.farbe('#hex','#hex'); S.an(true|false) */
@@ -94,8 +94,32 @@ vec3 CustomToneMapping(vec3 c){
     return {group:a.group,prop:{rotation:{get x(){return a.prop.rotation.x},set x(v){a.prop.rotation.x=v;b.prop.rotation.x=-v}},set visible(v){a.prop.visible=b.prop.visible=v}},disc:a.disc,more:[['Prop_L',b.group]]};
   }
   const C5=Math.cos(5*Math.PI/180),S5=Math.sin(5*Math.PI/180);
-  const ORT_VON={bf1:'felder',vektor64:'alpen',busch:'alpen',f2:'traeger',c160:'wueste',vl3:'kueste'};
+  const ORT_VON={bf2:'felder',bf1:'felder',vektor64:'alpen',busch:'alpen',f2:'traeger',c160:'wueste',vl3:'kueste'};
   const MODELS=[
+    {id:'bf2',name:'BF2',     S:.0058,pivot:[323,10],
+     OFF:{Rumpf_vorne:[-70,0,0,.05],Keilscheibe:[-115,0,0,.1],Motor:[-165,0,0,.08],Prop:[-250,0,0,0],Haube:[-70,0,115,.05],Haubenschieber:[10,0,115,.1],Akkuplatte:[-70,0,62,.1],
+      Rumpf_Mitte:[0,0,0,0],Rumpf_hinten:[80,0,0,.05],Leitwerksholm_rechts:[80,57,44,.12],Leitwerksholm_links:[80,-57,44,.12],
+      Flosse_rechts:[80,120,94,.1],Flosse_links:[80,-120,94,.1],Ruder_rechts:[155,120,94,.18],Ruder_links:[155,-120,94,.18],
+      Scharnier_heck_rechts:[118,120,94,.2],Scharnier_heck_links:[118,-120,94,.2],Ruderhorn_rechts:[155,137,60,.24],Ruderhorn_links:[155,-137,60,.24],
+      Holmverbinder_Mitte:[0,0,150,.12],Passstift_Mitte:[0,0,150,.16],Fluegel_innen_rechts:[0,100,150,.06],Fluegel_innen_links:[0,-100,150,.06],
+      Holmverbinder_rechts:[0,160,150,.14],Holmverbinder_links:[0,-160,150,.14],Passstift_innen_rechts:[0,160,150,.18],Passstift_innen_links:[0,-160,150,.18],
+      Fluegel_aussen_rechts:[0,220,150,.1],Fluegel_aussen_links:[0,-220,150,.1],Servodeckel_rechts:[0,220,95,.2],Servodeckel_links:[0,-220,95,.2],
+      Passstift_aussen_v_rechts:[0,245,150,.2],Passstift_aussen_h_rechts:[0,245,150,.2],Passstift_aussen_v_links:[0,-245,150,.2],Passstift_aussen_h_links:[0,-245,150,.2],
+      Fluegelende_rechts:[0,270,150,.14],Fluegelende_links:[0,-270,150,.14],
+      Querruder_rechts:[85,220,150,.18],Querruder_links:[85,-220,150,.18],Scharnier_quer_rechts:[45,220,150,.2],Scharnier_quer_links:[45,-220,150,.2]},
+     /* Ruderachsen wie beim BF1: Mitte der gedruckten Scharniere */
+     HINGE:{Querruder_rechts:[[403.35,392.9,52.21],[.0003,.9966,.0823]],Querruder_links:[[403.35,-392.9,52.21],[.0003,-.9966,.0823]],
+      Ruder_rechts:[[710.75,98.21,73.78],[0,.7877,.6161]],Ruder_links:[[710.75,-98.21,73.78],[0,-.7877,.6161]],
+      /* die Ruderhörner am Leitwerk sind eigene Teile und gehen mit dem Ruder mit */
+      Ruderhorn_rechts:[[710.75,98.21,73.78],[0,.7877,.6161]],Ruderhorn_links:[[710.75,-98.21,73.78],[0,-.7877,.6161]]},
+     CTL:/^(Querruder|Ruder|Ruderhorn)_/, MAT:{Motor:'motor',Scharnier_quer_rechts:'ruder',Scharnier_quer_links:'ruder',Scharnier_heck_rechts:'ruder',Scharnier_heck_links:'ruder',Keilscheibe:'dark'},
+     prop:()=>makeProp(80,-39,true), propCenter:[-47,0,0],
+     controls:(set,r)=>{set('Querruder_rechts',-r.da);set('Querruder_links',-r.da);for(const n of ['Ruder','Ruderhorn']){set(n+'_rechts',-(r.de+r.dr));set(n+'_links',r.de-r.dr)}},
+     SERVOS:[
+      {host:'Fluegel_aussen_rechts',ctl:'Querruder_rechts',c:[342.25,367.3,50.81],s:[22.8,28.5,12.2],a:[0,1,0],S:[347.75,381.6,50.81],d:[0,0,-1],r:14,H:[407.85,387.46,36.64]},
+      {host:'Fluegel_aussen_links',ctl:'Querruder_links',c:[342.25,-367.3,50.81],s:[22.8,28.5,12.2],a:[0,-1,0],S:[347.75,-381.6,50.81],d:[0,0,-1],r:14,H:[407.85,-387.46,36.64]},
+      {host:'Rumpf_hinten',ctl:'Ruder_rechts',c:[580.15,12,-3.25],s:[22.8,22.7,12.2],a:[0,1,0],S:[585.55,23.35,-3.25],d:[0,0,1],r:12,g:4,H:[711.1,32.17,9.45]},
+      {host:'Rumpf_hinten',ctl:'Ruder_links',c:[580.15,-12,-3.25],s:[22.8,22.7,12.2],a:[0,-1,0],S:[585.55,-23.35,-3.25],d:[0,0,1],r:12,g:4,H:[711.1,-32.17,9.45]}]},
     {id:'bf1',name:'BF1',     S:.0082,pivot:[173,35],
      OFF:{Rumpf_vorne:[0,0,0,0],Motor_A2212:[-75,0,0,.04],Prop:[-150,0,0,0],Haube:[0,0,104,0],Haubenschieber:[42,0,104,.05],Akkuplatte:[0,0,66,.03],
       Rumpf_hinten_VLeitwerk:[105,0,0,.08],Ruder_rechts:[165,38,32,.16],Ruder_links:[165,-38,32,.16],
@@ -180,13 +204,13 @@ vec3 CustomToneMapping(vec3 c){
      SERVOS:[]}
   ];
   /* dünne, durchscheinende Teile: Flügel, Leitwerke und Ruder */
-  const DUENN=/^(Fluegel|HLW|SLW|W1|W2)(?!verbinder)/;
+  const DUENN=/^(Fluegel|Flosse|HLW|SLW|W1|W2)(?!verbinder)/;
   const NAME={Rumpf_vorne:'Rumpf vorne',Rumpf_hinten_VLeitwerk:'Rumpf hinten mit V-Leitwerk',Fluegel_Mitte:'Flügel Mitte',Fluegel_rechts:'Außenflügel rechts',Fluegel_links:'Außenflügel links',Holmverbinder_rechts:'Holmverbinder rechts',Holmverbinder_links:'Holmverbinder links',Raststift_rechts:'Raststift rechts',Raststift_links:'Raststift links',
     Ruder_rechts:'Ruder rechts',Ruder_links:'Ruder links',Querruder_rechts:'Querruder rechts',Querruder_links:'Querruder links',Haubenschieber:'Schieber der Haube',Akkuplatte:'Akkuplatte',Scharnier_quer_rechts:'Scharnier am Querruder rechts',Scharnier_quer_links:'Scharnier am Querruder links',Scharnier_heck_rechts:'Scharniere am Leitwerk rechts',Scharnier_heck_links:'Scharniere am Leitwerk links',Motor_A2212:'Motor A2212',Prop:'Luftschraube',Prop_L:'Luftschraube links',HLW_R:'Höhenleitwerk rechts',HLW_L:'Höhenleitwerk links',SLW:'Seitenleitwerk',Seitenruder:'Seitenruder',Fluegel_M:'Flügel Mitte',R1_Nase:'Rumpf 1, Nase',R2_Akku:'Rumpf 2, Akkufach',R3_Einlauf:'Rumpf 3, Lufteinlauf',R4_Mitte:'Rumpf 4, Mitte',R5_Leitwerk:'Rumpf 5 mit Seitenleitwerk',R6_Motortraeger:'Rumpf 6, Motorträger',Haube_Druck:'Haube vorne',Haube_Heck:'Haube hinten',Haube_Glas_Druck:'Haubenglas',W1:'Flügel innen',W2:'Flügel außen',QR:'Querruder',HR:'Höhenruder',Schiene:'Startschiene',Rumpf_1_Nase:'Rumpf 1, Nase',Rumpf_2_Kabine:'Rumpf 2, Kabine',Rumpf_3_Mitte:'Rumpf 3, Mitte',Rumpf_4_Heck:'Rumpf 4, Heck',Servo_Quer:'Servo fürs Querruder',Servo_Hoehe:'Servo fürs Höhenruder',Servo_Seite:'Servo fürs Seitenruder',Servo_Heckklappe:'Servo für die Heckklappe',Servodeckel_Quer:'Servodeckel',
     Fluegel_innen:'Flügel innen',Fluegel_aussen:'Flügel außen',Hoehenruder_innen:'Höhenruder innen',Hoehenruder_aussen:'Höhenruder außen',Holmverbinder:'Holmverbinder',Holmverbinder_aussen:'Holmverbinder außen',Raststift_Rumpf:'Raststift',Raststift_innen:'Raststift',Raststift_aussen:'Raststift',Haubenzunge:'Rastzunge der Haube',Riegel:'Hebel für die Haube',CFK_Rohr:'Kohlerohr',Impeller:'Impeller, Gehäuse mit Motor',Rotor:'Impeller, Laufrad mit elf Blättern'};
   const PL={bf1:{Rumpf_vorne:1,Rumpf_hinten_VLeitwerk:2,Fluegel_Mitte:3,Fluegel_rechts:3,Fluegel_links:3,Holmverbinder_rechts:4,Holmverbinder_links:4,Raststift_rechts:4,Raststift_links:4,Haube:4,Haubenschieber:4,Akkuplatte:1,Ruder_rechts:5,Ruder_links:5,Querruder_rechts:5,Querruder_links:5,Scharnier_quer_rechts:5,Scharnier_quer_links:5,Scharnier_heck_rechts:5,Scharnier_heck_links:5}};
   /* bei der Vektor 64 heißen die Teile wie in der Konstruktion */
-  const EIGEN={vektor64:{Rumpf_1:'Rumpf 1, Nase mit Akkuraum',Rumpf_2:'Rumpf 2, Lufteinlauf',Rumpf_3:'Rumpf 3, Impeller',Rumpf_4:'Rumpf 4, Heck',HLW_R:'Höhenflosse rechts',HLW_L:'Höhenflosse links',SLW:'Seitenflosse',Hoehenruder_innen_R:'Höhenruder innen rechts',Hoehenruder_innen_L:'Höhenruder innen links'}};
+  const EIGEN={bf2:{Rumpf_Mitte:'Rumpf Mitte',Rumpf_hinten:'Rumpf hinten',Fluegel_innen_rechts:'Flügel innen rechts',Fluegel_innen_links:'Flügel innen links',Fluegel_aussen_rechts:'Flügel außen rechts',Fluegel_aussen_links:'Flügel außen links',Fluegelende_rechts:'Flügelende rechts',Fluegelende_links:'Flügelende links',Flosse_rechts:'Flosse rechts',Flosse_links:'Flosse links',Holmverbinder_Mitte:'Holmverbinder Mitte',Leitwerksholm_rechts:'Holm der rechten Flosse',Leitwerksholm_links:'Holm der linken Flosse',Passstift_Mitte:'Passstift',Passstift_innen_rechts:'Passstift',Passstift_innen_links:'Passstift',Passstift_aussen_v_rechts:'Passstift',Passstift_aussen_h_rechts:'Passstift',Passstift_aussen_v_links:'Passstift',Passstift_aussen_h_links:'Passstift',Servodeckel_rechts:'Servodeckel rechts',Servodeckel_links:'Servodeckel links',Keilscheibe:'Keilscheibe für den Motor',Motor:'Motor'},vektor64:{Rumpf_1:'Rumpf 1, Nase mit Akkuraum',Rumpf_2:'Rumpf 2, Lufteinlauf',Rumpf_3:'Rumpf 3, Impeller',Rumpf_4:'Rumpf 4, Heck',HLW_R:'Höhenflosse rechts',HLW_L:'Höhenflosse links',SLW:'Seitenflosse',Hoehenruder_innen_R:'Höhenruder innen rechts',Hoehenruder_innen_L:'Höhenruder innen links'}};
   const teilName=(id,n)=>{let s=(EIGEN[id]||NAME)[n]||NAME[n];if(!s){const m=n.match(/^(.*?)_([RL])(\d?)$/),q=m&&(NAME[m[1]]||m[1]);s=m?q+(m[3]?' '+m[3]:'')+(m[2]==='R'?' rechts':' links'):n}
     s=s.replace(/Hoehen/g,'Höhen').replace(/Fluegel/g,'Flügel').replace(/fluegel/g,'flügel').replace(/Empfaenger/g,'Empfänger').replace(/buegel/g,'bügel').replace(/flaechen/g,'flächen').replace(/Flaechen/g,'Flächen').replace(/_/g,' ');return PL[id]&&PL[id][n]?s+', Platte '+PL[id][n]:s};
 

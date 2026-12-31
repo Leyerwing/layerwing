@@ -15,10 +15,10 @@ from shapely.geometry import Polygon
 Q=.1          # ein Schritt der gespeicherten Koordinaten in mm
 TOL=.4        # erlaubte Abweichung in mm
 GEKAUFT=('Motor','Akku','Regler','Empfaenger','Servo','CFK','Impeller','Rotor','Spinner')      # Kaufteile: einfache Körper, bleiben wie sie sind; Impellerklappe und Servodeckel sind gedruckt
-# Rümpfe, Hauben und Klappen sind offen: man schaut hinein, deshalb bleibt dort stehen, was man von innen sieht. Beim BF1, der verkauft wird, fällt auch das weg
+# Rümpfe, Hauben und Klappen sind offen: man schaut hinein, deshalb bleibt dort stehen, was man von innen sieht. Bei BF1 und BF2 fällt auch das weg
 HOHL=('Rumpf','R1_','R2_','R3_','R4_','R5_','R6_','Haube','Gondel','Akkuklappe','Revisionsklappe','Heckklappe','Motorspant','Motorhalter','Flaechenauflage','Fahrwerksschuh')
-STRENG=lambda mo,n:mo=='bf1' or mo=='vektor64' and n.startswith('Rumpf')      # hier kommen mehr Nähte dazu: beim BF1 überall, bei der Vektor 64 in den Rümpfen mit ihren Luftkanälen
-gekauft=lambda n:n.startswith(GEKAUFT) and not n.startswith(('Motorhalter','Motorspant','Impellerklappe','Servodeckel'))
+STRENG=lambda mo,n:mo in ('bf1','bf2') or mo=='vektor64' and n.startswith('Rumpf')      # hier kommen mehr Nähte dazu: bei BF1 und BF2 überall, bei der Vektor 64 in den Rümpfen mit ihren Luftkanälen
+gekauft=lambda n:n.startswith(GEKAUFT) and not n.startswith(('Motorhalter','Motorspant','Impellerklappe','Servodeckel','Akkuplatte'))
 # ---------------------------------------------------------------- Lesen
 def lies(p):
     X=json.load(open(p));b=zlib.decompress(base64.b64decode(X['d']));at=0;T=[]
@@ -222,7 +222,7 @@ def teil(a):
     if gekauft(n):hauts=[m];L=linien(m,alt);b=m;info=''
     elif n.startswith(('Rad_','Felge_')):b=drehkoerper(m);hauts=[b];L=np.zeros((0,2),int);info=f'{n:24s} {len(m.faces):6d} -> Drehkörper {len(b.faces)}'
     else:
-        f=frei(m);w=taschen(m,f,*((.05,.12,.1) if mo!='bf1' and n.startswith(HOHL) else (.2,.6,.4)));k=m.copy();k.update_faces(~w);k.remove_unreferenced_vertices()
+        f=frei(m);w=taschen(m,f,*((.05,.12,.1) if mo not in ('bf1','bf2') and n.startswith(HOHL) else (.2,.6,.4)));k=m.copy();k.update_faces(~w);k.remove_unreferenced_vertices()
         b=genug(k,TOL);b=trimesh.Trimesh(np.round(b.vertices/Q)*Q,b.faces,process=False);b.merge_vertices();b.update_faces(b.nondegenerate_faces(height=1e-6));b.remove_unreferenced_vertices()
         L=linien(b,alt);hauts,rest=schuppen(b,m,.15,4) if STRENG(mo,n) else schuppen(b,m);info=f'{n:24s} {len(m.faces):6d} -> Haut {len(k.faces):6d} -> {len(b.faces):5d} -> {sum(len(h.faces) for h in hauts):5d} in {len(hauts):2d} Schuppen, druckbar {100*rest:3.0f} %  weg {m.area_faces[w].sum()/100:5.0f} von {m.area/100:5.0f} cm²  {time.time()-z0:4.1f} s'
     vs=[];fs=[];at=0
