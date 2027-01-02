@@ -96,8 +96,8 @@ vec3 CustomToneMapping(vec3 c){
   const C5=Math.cos(5*Math.PI/180),S5=Math.sin(5*Math.PI/180);
   const ORT_VON={bf2:'felder',bf1:'felder',vektor64:'alpen',busch:'alpen',f2:'traeger',c160:'wueste',vl3:'kueste'};
   const MODELS=[
-    {id:'bf2',name:'BF2',     S:.0058,pivot:[323,10],
-     OFF:{Rumpf_vorne:[-70,0,0,.05],Keilscheibe:[-115,0,0,.1],Motor:[-165,0,0,.08],Prop:[-250,0,0,0],Haube:[-70,0,115,.05],Haubenschieber:[10,0,115,.1],Akkuplatte:[-70,0,62,.1],
+    {id:'bf2',name:'BF2',     S:.0058,pivot:[333,10],
+     OFF:{Rumpf_vorne:[-70,0,0,.05],Motor:[-165,0,0,.08],Prop:[-250,0,0,0],Haube:[-70,0,115,.05],Haubenschieber:[10,0,115,.1],Akkuplatte:[-70,0,62,.1],
       Rumpf_Mitte:[0,0,0,0],Rumpf_hinten:[80,0,0,.05],Leitwerksholm_rechts:[80,57,44,.12],Leitwerksholm_links:[80,-57,44,.12],
       Flosse_rechts:[80,120,94,.1],Flosse_links:[80,-120,94,.1],Ruder_rechts:[155,120,94,.18],Ruder_links:[155,-120,94,.18],
       Scharnier_heck_rechts:[118,120,94,.2],Scharnier_heck_links:[118,-120,94,.2],Ruderhorn_rechts:[155,137,60,.24],Ruderhorn_links:[155,-137,60,.24],
@@ -108,18 +108,18 @@ vec3 CustomToneMapping(vec3 c){
       Fluegelende_rechts:[0,270,150,.14],Fluegelende_links:[0,-270,150,.14],
       Querruder_rechts:[85,220,150,.18],Querruder_links:[85,-220,150,.18],Scharnier_quer_rechts:[45,220,150,.2],Scharnier_quer_links:[45,-220,150,.2]},
      /* Ruderachsen wie beim BF1: Mitte der gedruckten Scharniere */
-     HINGE:{Querruder_rechts:[[403.35,392.9,52.21],[.0003,.9966,.0823]],Querruder_links:[[403.35,-392.9,52.21],[.0003,-.9966,.0823]],
-      Ruder_rechts:[[710.75,98.21,73.78],[0,.7877,.6161]],Ruder_links:[[710.75,-98.21,73.78],[0,-.7877,.6161]],
+     HINGE:{Querruder_rechts:[[413,392.9,52.24],[0,.9969,.0785]],Querruder_links:[[413,-392.9,52.24],[0,-.9969,.0785]],
+      Ruder_rechts:[[714.7,98.19,74.73],[0,.788,.6157]],Ruder_links:[[714.7,-98.19,74.73],[0,-.788,.6157]],
       /* die Ruderhörner am Leitwerk sind eigene Teile und gehen mit dem Ruder mit */
-      Ruderhorn_rechts:[[710.75,98.21,73.78],[0,.7877,.6161]],Ruderhorn_links:[[710.75,-98.21,73.78],[0,-.7877,.6161]]},
-     CTL:/^(Querruder|Ruder|Ruderhorn)_/, MAT:{Motor:'motor',Scharnier_quer_rechts:'ruder',Scharnier_quer_links:'ruder',Scharnier_heck_rechts:'ruder',Scharnier_heck_links:'ruder',Keilscheibe:'dark'},
-     prop:()=>makeProp(80,-39,true), propCenter:[-47,0,0],
+      Ruderhorn_rechts:[[714.7,98.19,74.73],[0,.788,.6157]],Ruderhorn_links:[[714.7,-98.19,74.73],[0,-.788,.6157]]},
+     CTL:/^(Querruder|Ruder|Ruderhorn)_/, MAT:{Motor:'motor',Scharnier_quer_rechts:'ruder',Scharnier_quer_links:'ruder',Scharnier_heck_rechts:'ruder',Scharnier_heck_links:'ruder'},
+     prop:()=>makeProp(80,-37,true), propCenter:[-45,0,0],
      controls:(set,r)=>{set('Querruder_rechts',-r.da);set('Querruder_links',-r.da);for(const n of ['Ruder','Ruderhorn']){set(n+'_rechts',-(r.de+r.dr));set(n+'_links',r.de-r.dr)}},
      SERVOS:[
-      {host:'Fluegel_aussen_rechts',ctl:'Querruder_rechts',c:[342.25,367.3,50.81],s:[22.8,28.5,12.2],a:[0,1,0],S:[347.75,381.6,50.81],d:[0,0,-1],r:14,H:[407.85,387.46,36.64]},
-      {host:'Fluegel_aussen_links',ctl:'Querruder_links',c:[342.25,-367.3,50.81],s:[22.8,28.5,12.2],a:[0,-1,0],S:[347.75,-381.6,50.81],d:[0,0,-1],r:14,H:[407.85,-387.46,36.64]},
-      {host:'Rumpf_hinten',ctl:'Ruder_rechts',c:[580.15,12,-3.25],s:[22.8,22.7,12.2],a:[0,1,0],S:[585.55,23.35,-3.25],d:[0,0,1],r:12,g:4,H:[711.1,32.17,9.45]},
-      {host:'Rumpf_hinten',ctl:'Ruder_links',c:[580.15,-12,-3.25],s:[22.8,22.7,12.2],a:[0,-1,0],S:[585.55,-23.35,-3.25],d:[0,0,1],r:12,g:4,H:[711.1,-32.17,9.45]}]},
+      {host:'Fluegel_aussen_rechts',ctl:'Querruder_rechts',c:[351.9,367.3,50],s:[22.8,28.5,12.2],a:[0,1,0],S:[357.1,383,51.3],d:[0,0,-1],r:14,H:[417.2,385.7,36.63]},
+      {host:'Fluegel_aussen_links',ctl:'Querruder_links',c:[351.9,-367.3,50],s:[22.8,28.5,12.2],a:[0,-1,0],S:[357.1,-383,51.3],d:[0,0,-1],r:14,H:[417.2,-385.7,36.63]},
+      {host:'Rumpf_hinten',ctl:'Ruder_rechts',c:[580.15,12,-3.25],s:[22.8,22.7,12.2],a:[0,1,0],S:[585.55,23.35,-3.25],d:[0,0,1],r:12,g:4,H:[712.8,33.54,7.09]},
+      {host:'Rumpf_hinten',ctl:'Ruder_links',c:[580.15,-12,-3.25],s:[22.8,22.7,12.2],a:[0,-1,0],S:[585.55,-23.35,-3.25],d:[0,0,1],r:12,g:4,H:[712.8,-33.54,7.09]}]},
     {id:'bf1',name:'BF1',     S:.0082,pivot:[173,35],
      OFF:{Rumpf_vorne:[0,0,0,0],Motor_A2212:[-75,0,0,.04],Prop:[-150,0,0,0],Haube:[0,0,104,0],Haubenschieber:[42,0,104,.05],Akkuplatte:[0,0,66,.03],
       Rumpf_hinten_VLeitwerk:[105,0,0,.08],Ruder_rechts:[165,38,32,.16],Ruder_links:[165,-38,32,.16],
@@ -210,7 +210,7 @@ vec3 CustomToneMapping(vec3 c){
     Fluegel_innen:'Flügel innen',Fluegel_aussen:'Flügel außen',Hoehenruder_innen:'Höhenruder innen',Hoehenruder_aussen:'Höhenruder außen',Holmverbinder:'Holmverbinder',Holmverbinder_aussen:'Holmverbinder außen',Raststift_Rumpf:'Raststift',Raststift_innen:'Raststift',Raststift_aussen:'Raststift',Haubenzunge:'Rastzunge der Haube',Riegel:'Hebel für die Haube',CFK_Rohr:'Kohlerohr',Impeller:'Impeller, Gehäuse mit Motor',Rotor:'Impeller, Laufrad mit elf Blättern'};
   const PL={bf1:{Rumpf_vorne:1,Rumpf_hinten_VLeitwerk:2,Fluegel_Mitte:3,Fluegel_rechts:3,Fluegel_links:3,Holmverbinder_rechts:4,Holmverbinder_links:4,Raststift_rechts:4,Raststift_links:4,Haube:4,Haubenschieber:4,Akkuplatte:1,Ruder_rechts:5,Ruder_links:5,Querruder_rechts:5,Querruder_links:5,Scharnier_quer_rechts:5,Scharnier_quer_links:5,Scharnier_heck_rechts:5,Scharnier_heck_links:5}};
   /* bei der Vektor 64 heißen die Teile wie in der Konstruktion */
-  const EIGEN={bf2:{Rumpf_Mitte:'Rumpf Mitte',Rumpf_hinten:'Rumpf hinten',Fluegel_innen_rechts:'Flügel innen rechts',Fluegel_innen_links:'Flügel innen links',Fluegel_aussen_rechts:'Flügel außen rechts',Fluegel_aussen_links:'Flügel außen links',Fluegelende_rechts:'Flügelende rechts',Fluegelende_links:'Flügelende links',Flosse_rechts:'Flosse rechts',Flosse_links:'Flosse links',Holmverbinder_Mitte:'Holmverbinder Mitte',Leitwerksholm_rechts:'Holm der rechten Flosse',Leitwerksholm_links:'Holm der linken Flosse',Passstift_Mitte:'Passstift',Passstift_innen_rechts:'Passstift',Passstift_innen_links:'Passstift',Passstift_aussen_v_rechts:'Passstift',Passstift_aussen_h_rechts:'Passstift',Passstift_aussen_v_links:'Passstift',Passstift_aussen_h_links:'Passstift',Servodeckel_rechts:'Servodeckel rechts',Servodeckel_links:'Servodeckel links',Keilscheibe:'Keilscheibe für den Motor',Motor:'Motor'},vektor64:{Rumpf_1:'Rumpf 1, Nase mit Akkuraum',Rumpf_2:'Rumpf 2, Lufteinlauf',Rumpf_3:'Rumpf 3, Impeller',Rumpf_4:'Rumpf 4, Heck',HLW_R:'Höhenflosse rechts',HLW_L:'Höhenflosse links',SLW:'Seitenflosse',Hoehenruder_innen_R:'Höhenruder innen rechts',Hoehenruder_innen_L:'Höhenruder innen links'}};
+  const EIGEN={bf2:{Rumpf_Mitte:'Rumpf Mitte',Rumpf_hinten:'Rumpf hinten',Fluegel_innen_rechts:'Flügel innen rechts',Fluegel_innen_links:'Flügel innen links',Fluegel_aussen_rechts:'Flügel außen rechts',Fluegel_aussen_links:'Flügel außen links',Fluegelende_rechts:'Flügelende rechts',Fluegelende_links:'Flügelende links',Flosse_rechts:'Flosse rechts',Flosse_links:'Flosse links',Holmverbinder_Mitte:'Holmverbinder Mitte',Leitwerksholm_rechts:'Holm der rechten Flosse',Leitwerksholm_links:'Holm der linken Flosse',Passstift_Mitte:'Passstift',Passstift_innen_rechts:'Passstift',Passstift_innen_links:'Passstift',Passstift_aussen_v_rechts:'Passstift',Passstift_aussen_h_rechts:'Passstift',Passstift_aussen_v_links:'Passstift',Passstift_aussen_h_links:'Passstift',Servodeckel_rechts:'Servodeckel rechts',Servodeckel_links:'Servodeckel links',Scharnier_heck_rechts:'Scharnier am Leitwerk rechts',Scharnier_heck_links:'Scharnier am Leitwerk links',Motor:'Motor'},vektor64:{Rumpf_1:'Rumpf 1, Nase mit Akkuraum',Rumpf_2:'Rumpf 2, Lufteinlauf',Rumpf_3:'Rumpf 3, Impeller',Rumpf_4:'Rumpf 4, Heck',HLW_R:'Höhenflosse rechts',HLW_L:'Höhenflosse links',SLW:'Seitenflosse',Hoehenruder_innen_R:'Höhenruder innen rechts',Hoehenruder_innen_L:'Höhenruder innen links'}};
   const teilName=(id,n)=>{let s=(EIGEN[id]||NAME)[n]||NAME[n];if(!s){const m=n.match(/^(.*?)_([RL])(\d?)$/),q=m&&(NAME[m[1]]||m[1]);s=m?q+(m[3]?' '+m[3]:'')+(m[2]==='R'?' rechts':' links'):n}
     s=s.replace(/Hoehen/g,'Höhen').replace(/Fluegel/g,'Flügel').replace(/fluegel/g,'flügel').replace(/Empfaenger/g,'Empfänger').replace(/buegel/g,'bügel').replace(/flaechen/g,'flächen').replace(/Flaechen/g,'Flächen').replace(/_/g,' ');return PL[id]&&PL[id][n]?s+', Platte '+PL[id][n]:s};
 
@@ -238,7 +238,7 @@ vec3 CustomToneMapping(vec3 c){
     const add=(name,obj)=>{const g=new T.Group();g.add(obj);model.add(g);partG[name]=g;parts.push({name,obj:g,off:M.OFF[name]||[0,0,0,0]})};
     const P=M.prop();add('Prop',P.group);(P.more||[]).forEach(([n,o])=>add(n,o));
     Object.assign(M,{plane,model,parts,ctl,ziele,spin:P.prop,disc:P.disc});
-    return M.ready=fetch('/data/'+M.id+'.json?v=6').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(decode).then(async list=>{
+    return M.ready=fetch('/data/'+M.id+'.json?v=8').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(decode).then(async list=>{
       let t0=performance.now();
       for(const [name,g] of list){
         if(performance.now()-t0>8){await atem();t0=performance.now()}
