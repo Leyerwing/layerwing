@@ -279,21 +279,21 @@ const K=.01;                       /* Maßstab: eine Einheit in der Welt sind 10
 
 /* Modelle: Schwerpunkt (x, z in mm), Ruderachsen und Luftschrauben wie in der 3D-Ansicht der Startseite, dazu Flugwerte: um wie viel früher eine Fläche abreißt, wie viel Auftrieb danach bleibt, härtestes Aufsetzen ohne Bruch (ohne Flughilfe), Abreißgeschwindigkeit, Höchstfahrt, Schub zu Gewicht, Roll- und Gierrate, Drehmoment der Luftschraube, Eigenstabilität um die Längsachse */
 const PLANES=[
- /* BF2, Testflug-Fassung 3 vom 31.12.2026. Ihr Flugverhalten ist nicht nach Gefühl eingestellt, sondern aus der Form (data/bf2.json) und 950 g Fluggewicht gerechnet: Flügel mit Traglinie und
+ /* BF2, Version 1.0. Sein Flugverhalten ist nicht nach Gefühl eingestellt, sondern aus der Form (data/bf2.json) und 950 g Fluggewicht gerechnet: Flügel mit Traglinie und
     XFOIL-Polaren, Leitwerk und Stabilität mit einem Wirbelgitter, Antrieb wie im BF1. Sobald eine gebaute BF2 gewogen ist, hier nur m ändern: Abriss, Steigen und Höchstfahrt rechnen sich daraus neu.
     m: Gewicht mit Akku in kg, S: Flügelfläche in m², ca: höchster Auftrieb, caa: Auftrieb je Bogenmaß, a0: Rumpfwinkel ohne Auftrieb in Grad, cw und k: Widerstand ohne und je Auftrieb²,
     leer: leer mitdrehende Luftschraube, stand: Schub im Stand in N, schub und steig: Schubgerade im Flug, in N und in m/s, reise: getrimmt auf diese Fahrt in m/s.
     zeit: ein echtes m/s sind im Spiel so viele Einheiten je s. ae: Hebel und Flächen in m und m², Trägheit je kg um Längs-, Quer- und Hochachse */
- {id:'bf2',name:'BF2',txt:'1.124 mm Spannweite, 950 g (berechnet)',pivot:[303,15],kipp:.004,rest:.95,hart:3,roll:3.2,yaw:1,tq:.25,dih:.3,ar:5.74,wo:.045,wash:1.6,lauf:[.16,.3],duenn:[42,1,1],
+ {id:'bf2',name:'BF2',txt:'1.124 mm Spannweite, 950 g (berechnet)',pivot:[313,15],kipp:.004,rest:.95,hart:3,roll:3.2,yaw:1,tq:.25,dih:.3,ar:5.74,wo:.045,wash:1.6,lauf:[.16,.3],duenn:[42,1,1],
   echt:{m:.95,S:.2203,ca:1.2,caa:4.2,a0:-4.4,cw:.034,k:.0678,leer:.016,stand:7.7,schub:9.47,steig:53.7,reise:12,zeit:2.3,
    ae:{y:[-.36,-.127,.127,.36],h:.0004,lt:.353,hv:.085,at:2.34,st:.286,av:2.8,sv:.076,kR2:.0384,kP2:.04,kY2:.0763,da:.108,dr:.15,dih:.112,dihc:.136},
    fl:{seite:.097,cq:8.5,cy:.05,ab:.59,sw:.92,riss:.5,gier:0,boe:1.35,voll:3,halt:[.62,.86,.5]}},
   gear:{retract:1,trv:.16,sag:.05,legs:[{t:'oleo',a:[62,0,-26],b:[57,0,-98],R:18,w:11,fork:1,fold:['y',-1.5]},{t:'oleo',a:[334,17,-24],b:[338,86,-96],R:20,w:12,fold:['v',1.5],mir:1}]},
-  HINGE:{Querruder_rechts:[[403.35,392.9,52.21],[.0003,.9966,.0823]],Querruder_links:[[403.35,-392.9,52.21],[.0003,-.9966,.0823]],Ruder_rechts:[[710.75,98.21,73.78],[0,.7877,.6161]],Ruder_links:[[710.75,-98.21,73.78],[0,-.7877,.6161]],Ruderhorn_rechts:[[710.75,98.21,73.78],[0,.7877,.6161]],Ruderhorn_links:[[710.75,-98.21,73.78],[0,-.7877,.6161]]},
-  CTL:/^(Querruder|Ruder|Ruderhorn)_/,MAT:{Motor:'dark',Keilscheibe:'dark',Scharnier_quer_rechts:'accent',Scharnier_quer_links:'accent',Scharnier_heck_rechts:'accent',Scharnier_heck_links:'accent'},
-  drin:/^(Akkuplatte|Holmverbinder|Passstift|Leitwerksholm)/,props:[[80,-39,0,0,2,true]],
-  servos:[{an:'Rumpf_hinten',zu:'Ruder_rechts',S:[585.55,23.35,-3.25],a:[0,1,0],l:[-1,0,0],m:5.4,d:[0,0,1],r:12,h:6,w:1.7,H:[711.1,32.17,9.45],z:[0,-.6161,.7877]},
-   {an:'Fluegel_aussen_rechts',zu:'Querruder_rechts',S:[347.75,381.6,50.81],a:[0,1,0],l:[-1,0,0],m:5.5,d:[0,0,-1],r:14,h:4.2,w:1.66,H:[407.85,387.46,36.64],z:[0,1,0]}],
+  HINGE:{Querruder_rechts:[[413,392.9,52.24],[0,.9969,.0785]],Querruder_links:[[413,-392.9,52.24],[0,-.9969,.0785]],Ruder_rechts:[[714.7,98.19,74.73],[0,.788,.6157]],Ruder_links:[[714.7,-98.19,74.73],[0,-.788,.6157]],Ruderhorn_rechts:[[714.7,98.19,74.73],[0,.788,.6157]],Ruderhorn_links:[[714.7,-98.19,74.73],[0,-.788,.6157]]},
+  CTL:/^(Querruder|Ruder|Ruderhorn)_/,MAT:{Motor:'dark',Scharnier_quer_rechts:'accent',Scharnier_quer_links:'accent',Scharnier_heck_rechts:'accent',Scharnier_heck_links:'accent'},
+  drin:/^(Akkuplatte|Holmverbinder|Passstift|Leitwerksholm)/,props:[[80,-37,0,0,2,true]],
+  servos:[{an:'Rumpf_hinten',zu:'Ruder_rechts',S:[585.55,23.35,-3.25],a:[0,1,0],l:[-1,0,0],m:5.4,d:[0,0,1],r:12,h:6,w:1.7,H:[712.8,33.54,7.09],z:[0,-.6161,.7877]},
+   {an:'Fluegel_aussen_rechts',zu:'Querruder_rechts',S:[357.1,383,51.3],a:[0,1,0],l:[-1,0,0],m:5.5,d:[0,0,-1],r:14,h:4.2,w:1.66,H:[417.2,385.7,36.63],z:[0,1,0]}],
   snd:{f0:56,f1:188,motors:1,detune:1,whine:4.02},
   controls:(set,r)=>{set('Querruder_rechts',-r.da);set('Querruder_links',-r.da);for(const n of ['Ruder','Ruderhorn']){set(n+'_rechts',-(r.de+r.dr));set(n+'_links',r.de-r.dr)}}},
  /* Spaß am Rande: den echten BF1 hat beim Testflug eine Böe umgeworfen. Hier passiert ihm das jedes Mal, sobald er in der Luft ist (umwurf, siehe Böe) */
@@ -1819,7 +1819,7 @@ function lampen(fit,list){if(!LED.geo){LED.geo=new T.SphereGeometry(1,14,10)}
   fragmentShader:`varying vec2 vU;varying vec3 vC;void main(){float r=dot(vU,vU);if(r>1.0)discard;float a=1.0-r;gl_FragColor=vec4(vC*a*a*a,1.0);}`}));m.frustumCulled=false;m.renderOrder=5;m.userData.lamp=true;fit.add(m);return m}
 async function build(def){
   if(cache[def.id])return cache[def.id];
-  const r=await fetch('/data/'+def.id+'.json?v=7');if(!r.ok)throw new Error('Modell '+def.id+': '+r.status);
+  const r=await fetch('/data/'+def.id+'.json?v=8');if(!r.ok)throw new Error('Modell '+def.id+': '+r.status);
   const list=await decode(await r.json());
   const fit=new T.Group();fit.matrixAutoUpdate=false;
   fit.matrix.copy(BASIS).multiply(new T.Matrix4().makeScale(K,K,K)).multiply(new T.Matrix4().makeTranslation(-def.pivot[0],0,-def.pivot[1]));
